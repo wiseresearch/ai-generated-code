@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Réserver : {{ room.name }}</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-secondary mb-4">
+                    <i class="fa-solid fa-info-circle"></i> <strong>Capacité :</strong> {{ room.capacity }} personnes<br>
+                    <i class="fa-solid fa-plug"></i> <strong>Équipements :</strong> {{ room.equipment or 'Aucun' }}
+                </div>
+
+                <form method="POST" action="">
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label for="start_date" class="form-label">Date de réservation</label>
+                            <input type="date" class="form-control" id="start_date" name="start_date" required>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="start_time" class="form-label">Heure de début</label>
+                            <input type="time" class="form-control" id="start_time" name="start_time" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="end_time" class="form-label">Heure de fin</label>
+                            <input type="time" class="form-control" id="end_time" name="end_time" required>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">Retour</a>
+                        <button type="submit" class="btn btn-success">Confirmer la réservation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set min date to today
+    document.addEventListener('DOMContentLoaded', function() {
+        var today = new Date().toISOString().split('T')[0];
+        document.getElementById("start_date").setAttribute('min', today);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+
+    <a href="/">Accueil</a>
+    <a href="/products">Catalogue</a>
+
+    {% if user %}
+        <a href="/profile">Profil</a>
+        <a href="/cart">Panier</a>
+        <a href="/orders">Commandes</a>
+        <a href="/logout">Déconnexion</a>
+
+        {% if user.role == 'admin' %}
+            <a href="/admin/products">Admin Produits</a>
+            <a href="/admin/users">Admin Utilisateurs</a>
+        {% endif %}
+
+    {% else %}
+        <a href="/login">Connexion</a>
+        <a href="/register">Inscription</a>
+    {% endif %}
+
+</nav>
+
+<hr>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

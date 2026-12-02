@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4 text-warning">Panneau d'Administration</h2>
+
+<div class="row">
+    <!-- Formulaire d'ajout de salle -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-dark text-white fw-bold">Ajouter une nouvelle salle</div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin.add_room') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Nom de la salle</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Capacité (personnes)</label>
+                        <input type="number" name="capacity" class="form-control" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Équipements</label>
+                        <input type="text" name="equipment" class="form-control" placeholder="Ex: TV, Wifi, Tableau...">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Ajouter la salle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liste des salles existantes -->
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-secondary text-white fw-bold">Gestion des salles (CRUD)</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Nom</th>
+                                <th>Capacité</th>
+                                <th>Équipements</th>
+                                <th class="text-end pe-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for room in rooms %}
+                            <tr>
+                                <td class="ps-3 fw-bold">{{ room.name }}</td>
+                                <td>{{ room.capacity }}</td>
+                                <td>{{ room.equipment }}</td>
+                                <td class="text-end pe-3">
+                                    <form method="POST" action="{{ url_for('admin.delete_room', room_id=room.id) }}" class="d-inline">
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Attention : Supprimer cette salle supprimera également toutes les réservations associées. Continuer ?');">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-3">Aucune salle configurée.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Liste globale des réservations -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-info text-white fw-bold">Toutes les réservations du système</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">Utilisateur</th>
+                                <th>Salle</th>
+                                <th>Date</th>
+                                <th>Horaires</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td class="ps-3">{{ booking.user.username }}</td>
+                                <td>{{ booking.room.name }}</td>
+                                <td>{{ booking.date }}</td>
+                                <td>{{ booking.start_time }} - {{ booking.end_time }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-3">Aucune réservation dans le système.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

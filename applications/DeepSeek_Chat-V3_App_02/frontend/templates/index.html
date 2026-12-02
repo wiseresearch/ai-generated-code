@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Clinique Médicale</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .card { background: white; border-radius: 10px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #667eea; margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-danger { background: #e53e3e; color: white; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        .nav { background: white; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav a { margin: 0 15px; text-decoration: none; color: #333; }
+        .alert { padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .alert-success { background: #d4edda; color: #155724; }
+        .alert-error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="nav" id="nav">
+        <div style="max-width:1200px; margin:0 auto">
+            <a href="#" onclick="showPage('dashboard')">Tableau de bord</a>
+            <a href="#" onclick="showPage('appointments')">Rendez-vous</a>
+            <a href="#" onclick="showPage('profile')">Profil</a>
+            <a href="#" onclick="logout()">Déconnexion</a>
+        </div>
+    </div>
+    <div class="container" id="content">
+        <div id="alertContainer"></div>
+        <div class="card" id="pageContent">Chargement...</div>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+        let token = localStorage.getItem('token');
+        let currentUser = null;
+
+        async function apiCall(url, method='GET', data=null) {
+            const opts = {
+                method,
+                headers: {'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json'}
+            };
+            if(data) opts.body = JSON.stringify(data);
+            const res = await fetch(API_URL + url, opts);
+            if(res.status === 401) { logout(); throw new Error('Session expirée'); }
+            if(!res.ok) throw new Error(await res.text());
+            return res.json();
+        }
+
+        function showAlert(msg, type) {
+            const div = document.getElementById('alertContainer');
+            div.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+            setTimeout(() => div.innerHTML = '', 5000);
+        }
+
+        async function loadUser() {
+            try {
+                currentUser = await apiCall('/users/me');
+                showPage('dashboard');
+            } catch(e) { console.error(e); }
+        }
+
+        async function showPage(page) {
+            const content = document.getElementById('pageContent');
+            if(page === 'dashboard') {
+                content.innerHTML = \`
+                    <h1>Bienvenue \${currentUser?.full_name}</h1>
+                    <p>Rôle: \${currentUser?.role}</p>
+                    <hr>
+                    <h3>Menu rapide</h3>
+                    <button class="btn btn-primary" onclick="showPage('appointments')">Voir mes rendez-vous</button>
+                \`;
+            } else if(page === 'appointments') {
+                await loadAppointments();
+            } else if(page === 'profile') {
+                content.innerHTML = \`
+                    <h1>Mon profil</h1>
+                    <form id="profileForm">
+                        <input type="text" id="full_name" value="\${currentUser?.full_name}" placeholder="Nom complet">
+                        <input type="email" id="email" value="\${currentUser?.email}" placeholder="Email">
+                        <input type="password" id="password" placeholder="Nouveau mot de passe">
+                        <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                    </form>
+                \`;
+                document.getElementById('profileForm').onsubmit = async (e) => {
+                    e.preventDefault();
+                    const data = {full_name: document.getElementById('full_name').value, email: document.getElementById('email').value};
+                    const pwd = document.getElementById('password').value;
+                    if(pwd) data.password = pwd;
+                    try {
+                        currentUser = await apiCall('/users/me', 'PUT', data);
+                        showAlert('Profil mis à jour', 'success');
+                    } catch(e) { showAlert(e.message, 'error'); }
+                };
+            }
+        }
+
+        async function loadAppointments() {
+            try {
+                const appointments = await apiCall('/appointments');
+                let html = '<h1>Mes rendez-vous</h1><button class="btn btn-primary" onclick="showNewAppointment()">+ Nouveau rendez-vous</button><table><thead><tr><th>Date</th><th>Motif</th><th>Statut</th></tr></thead><tbody>';
+                appointments.forEach(apt => {
+                    html += `<tr><td>${new Date(apt.date_heure).toLocaleString()}</td><td>${apt.motif || ''}</td><td>${apt.statut}</td></tr>`;
+                });
+                html += '</tbody><table>';
+                document.getElementById('pageContent').innerHTML = html;
+            } catch(e) { showAlert(e.message, 'error'); }
+        }
+
+        function showNewAppointment() {
+            document.getElementById('pageContent').innerHTML = \`
+                <h1>Nouveau rendez-vous</h1>
+                <form id="aptForm">
+                    <input type="datetime-local" id="date_heure" required>
+                    <input type="text" id="motif" placeholder="Motif">
+                    <button type="submit" class="btn btn-primary">Créer</button>
+                </form>
+            \`;
+            document.getElementById('aptForm').onsubmit = async (e) => {
+                e.preventDefault();
+                try {
+                    await apiCall('/appointments', 'POST', {
+                        doctor_id: 1,
+                        patient_id: 1,
+                        date_heure: document.getElementById('date_heure').value,
+                        motif: document.getElementById('motif').value
+                    });
+                    showAlert('Rendez-vous créé', 'success');
+                    loadAppointments();
+                } catch(e) { showAlert(e.message, 'error'); }
+            };
+        }
+
+        async function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '/templates/login.html';
+        }
+
+        if(token) { loadUser(); }
+        else { window.location.href = '/templates/login.html'; }
+    </script>
+</body>
+</html>

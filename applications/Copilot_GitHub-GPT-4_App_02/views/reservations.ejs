@@ -1,0 +1,7 @@
+<h2>My Reservations</h2>
+<% data.forEach(r=>{ %>
+<div>
+<%=r.date%> <%=r.time%>
+/reservations/delete/<%=r.id%>Cancel</a>
+</div>
+<% }) %>

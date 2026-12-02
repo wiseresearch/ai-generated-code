@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>Mon Espace : Mes Réservations</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Salle</th>
+                        <th>Date et Heure de Début</th>
+                        <th>Date et Heure de Fin</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td><strong>{{ booking.room.name }}</strong></td>
+                        <td>{{ booking.start_time.strftime('%d/%m/%Y à %H:%M') }}</td>
+                        <td>{{ booking.end_time.strftime('%d/%m/%Y à %H:%M') }}</td>
+                        <td>
+                            <form action="{{ url_for('main.cancel_booking', booking_id=booking.id) }}" method="POST" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Annuler</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">
+            Vous n'avez aucune réservation pour le moment. <br>
+            <a href="{{ url_for('main.index') }}" class="alert-link">Voir les salles disponibles</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

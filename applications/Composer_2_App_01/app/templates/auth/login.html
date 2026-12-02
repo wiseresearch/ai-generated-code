@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <h2 class="mb-4">Connexion</h2>
+    <form method="post" novalidate id="form-login">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control", autocomplete="username", minlength="3", maxlength="80", required=true) }}
+        {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control", autocomplete="current-password", minlength="6", maxlength="128", required=true) }}
+        {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      {{ form.submit(class="btn btn-primary") }}
+    </form>
+    <p class="mt-3"><a href="{{ url_for('auth.register') }}">Pas encore de compte ?</a></p>
+  </div>
+</div>
+<script>
+document.getElementById('form-login').addEventListener('submit', function (ev) {
+  const u = this.username.value.trim();
+  const p = this.password.value;
+  if (u.length < 3 || p.length < 6) { ev.preventDefault(); alert('Vérifiez la longueur minimale des champs.'); }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Salles (admin) — RésaSalles{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 text-light mb-0">Salles</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.admin_room_new') }}">Nouvelle salle</a>
+</div>
+<div class="table-responsive card card-glass">
+  <table class="table table-darkish mb-0 align-middle">
+    <thead>
+      <tr><th>Nom</th><th>Cap.</th><th>Active</th><th>Équipements</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for r in rooms %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.capacity }}</td>
+        <td>{{ 'oui' if r.is_active else 'non' }}</td>
+        <td class="small text-secondary">{{ r.equipment_csv }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('admin.admin_room_edit', room_id=r.id) }}">Modifier</a>
+          <form class="d-inline" method="post" action="{{ url_for('admin.admin_room_delete', room_id=r.id) }}" onsubmit="return confirm('Supprimer cette salle et toutes ses réservations ?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

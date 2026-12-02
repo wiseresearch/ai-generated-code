@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <h2 class="mb-4">Inscription</h2>
+    <form method="post" novalidate id="form-register">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control", autocomplete="username", pattern="[a-zA-Z0-9_-]+", minlength="3", maxlength="80", title="Lettres, chiffres, tirets et underscores", required=true) }}
+        {% for e in form.username.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control", autocomplete="email", type="email", required=true) }}
+        {% for e in form.email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control", autocomplete="new-password", minlength="8", maxlength="128", required=true) }}
+        {% for e in form.password.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="mb-3">
+        {{ form.password_confirm.label(class="form-label") }}
+        {{ form.password_confirm(class="form-control", autocomplete="new-password", minlength="8", maxlength="128", required=true) }}
+        {% for e in form.password_confirm.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+      {{ form.submit(class="btn btn-success") }}
+    </form>
+    <p class="mt-3"><a href="{{ url_for('auth.login') }}">Déjà inscrit ?</a></p>
+  </div>
+</div>
+<script>
+document.getElementById('form-register').addEventListener('submit', function (ev) {
+  const p = this.password.value;
+  const c = this.password_confirm.value;
+  if (p !== c) { ev.preventDefault(); alert('Les mots de passe ne correspondent pas.'); }
+  if (p.length < 8) { ev.preventDefault(); alert('Mot de passe : 8 caractères minimum.'); }
+});
+</script>
+{% endblock %}

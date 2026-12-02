@@ -1,0 +1,56 @@
+const LOCAL_LAT = 48.429;
+const LOCAL_LON = -71.054;
+
+export interface LocalWeather {
+  temperature: number;
+  apparentTemperature: number;
+  humidity: number;
+  windSpeed: number;
+  weatherCode: number;
+  observedAt: string;
+}
+
+interface OpenMeteoCurrent {
+  time: string;
+  temperature_2m: number;
+  apparent_temperature: number;
+  relative_humidity_2m: number;
+  weather_code: number;
+  wind_speed_10m: number;
+}
+
+interface OpenMeteoResponse {
+  current: OpenMeteoCurrent;
+}
+
+export async function fetchLocalWeather(): Promise<LocalWeather> {
+  const params = new URLSearchParams({
+    latitude: String(LOCAL_LAT),
+    longitude: String(LOCAL_LON),
+    current: [
+      "temperature_2m",
+      "apparent_temperature",
+      "relative_humidity_2m",
+      "weather_code",
+      "wind_speed_10m",
+    ].join(","),
+    timezone: "America/Toronto",
+  });
+
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+  if (!response.ok) {
+    throw new Error("Impossible de charger la météo");
+  }
+
+  const data = (await response.json()) as OpenMeteoResponse;
+  const current = data.current;
+
+  return {
+    temperature: current.temperature_2m,
+    apparentTemperature: current.apparent_temperature,
+    humidity: current.relative_humidity_2m,
+    windSpeed: current.wind_speed_10m,
+    weatherCode: current.weather_code,
+    observedAt: current.time,
+  };
+}

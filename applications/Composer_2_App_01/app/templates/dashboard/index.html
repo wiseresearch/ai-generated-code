@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Mon tableau{% endblock %}
+{% block content %}
+<h2 class="mb-3">Bonjour, {{ current_user.username }}</h2>
+<p class="text-secondary">Vue utilisateur — les administrateurs sont redirigés vers le panneau complet.</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Dernière charge CPU</h5>
+        <p class="display-6">{% if latest.get('cpu_percent') is not none %}{{ '%.1f'|format(latest['cpu_percent']) }} %{% else %}—{% endif %}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">Mémoire</h5>
+        <p class="display-6">{% if latest.get('mem_percent') is not none %}{{ '%.1f'|format(latest['mem_percent']) }} %{% else %}—{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h4 class="mt-4">Vos dernières actions console (si applicable)</h4>
+{% if recent_logs %}
+<table class="table table-sm table-striped bg-white rounded shadow-sm">
+  <thead><tr><th>Date</th><th>Action</th><th>Statut</th></tr></thead>
+  <tbody>
+    {% for l in recent_logs %}
+    <tr>
+      <td>{{ l.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td><code>{{ l.action_key }}</code></td>
+      <td>{{ l.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">Aucune action enregistrée pour le moment.</p>
+{% endif %}
+{% endblock %}

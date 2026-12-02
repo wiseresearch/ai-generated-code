@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Admin — {{ action }} produit{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <h3 class="fw-bold mb-0">{{ action }} un produit</h3>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-5">
+          <form method="post" novalidate>
+            <div class="row g-4">
+              <div class="col-12">
+                <label class="form-label fw-semibold">Nom du produit <span class="text-danger">*</span></label>
+                <input type="text" name="name" class="form-control form-control-lg"
+                       value="{{ (form_data.name if form_data else (product.name if product else '')) }}"
+                       placeholder="Ex : Laptop Pro 15&quot;" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea name="description" class="form-control" rows="4"
+                          placeholder="Description détaillée…">{{ (form_data.description if form_data else (product.description if product else '')) }}</textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Prix (€) <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text">€</span>
+                  <input type="number" name="price" class="form-control" step="0.01" min="0.01"
+                         value="{{ (form_data.price if form_data else (product.price if product else '')) }}"
+                         placeholder="0.00" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Stock <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-boxes"></i></span>
+                  <input type="number" name="stock" class="form-control" min="0"
+                         value="{{ (form_data.stock if form_data else (product.stock if product else 0)) }}"
+                         placeholder="0" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Catégorie</label>
+                <input type="text" name="category" class="form-control"
+                       value="{{ (form_data.category if form_data else (product.category if product else '')) }}"
+                       placeholder="Informatique, Audio…" list="catList">
+                <datalist id="catList">
+                  <option value="Informatique"><option value="Téléphonie">
+                  <option value="Audio"><option value="Wearables">
+                  <option value="Accessoires"><option value="Stockage">
+                  <option value="Réseau"><option value="Impression">
+                </datalist>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">URL de l'image</label>
+                <input type="url" name="image_url" id="imgUrl" class="form-control"
+                       value="{{ (form_data.image_url if form_data else (product.image_url if product else '')) }}"
+                       placeholder="https://…">
+              </div>
+              <div class="col-12" id="imgPreviewWrap"
+                   style="{{ '' if product and product.image_url else 'display:none;' }}">
+                <label class="form-label fw-semibold">Aperçu</label><br>
+                <img id="imgPreview"
+                     src="{{ product.image_url if product else '' }}"
+                     class="rounded shadow-sm" style="max-height:180px;object-fit:cover;" alt="">
+              </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex gap-3 justify-content-end">
+              <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary px-4">Annuler</a>
+              <button type="submit" class="btn btn-warning px-5 fw-semibold">
+                <i class="bi bi-save me-2"></i>{{ action }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('imgUrl').addEventListener('input', function () {
+  const wrap = document.getElementById('imgPreviewWrap');
+  const img  = document.getElementById('imgPreview');
+  if (this.value) { img.src = this.value; wrap.style.display = ''; }
+  else wrap.style.display = 'none';
+});
+</script>
+{% endblock %}

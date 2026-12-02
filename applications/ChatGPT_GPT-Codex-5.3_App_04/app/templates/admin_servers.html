@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Admin - Serveurs{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Gestion des serveurs</h1>
+    <a class="btn btn-success" href="{{ url_for('admin.create_server') }}">Nouveau serveur</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>IP</th>
+            <th>Statut</th>
+            <th>CPU</th>
+            <th>RAM</th>
+            <th>Disque</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for s in servers %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.ip_address }}</td>
+                <td>{{ s.status }}</td>
+                <td>{{ s.cpu_usage }}%</td>
+                <td>{{ s.ram_usage }}%</td>
+                <td>{{ s.disk_usage }}%</td>
+                <td class="d-flex gap-1">
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.edit_server', server_id=s.id) }}">Editer</a>
+                    <form method="post" action="{{ url_for('admin.delete_server', server_id=s.id) }}" onsubmit="return confirm('Supprimer ce serveur ?')">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="text-muted">Aucun serveur.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

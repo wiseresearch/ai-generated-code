@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Connexion</h2>
+                <form method="post" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <input type="text" class="form-control" name="username" required minlength="3">
+                        <div class="invalid-feedback">Nom d'utilisateur requis.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" name="password" required minlength="6">
+                        <div class="invalid-feedback">Mot de passe requis.</div>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Se connecter</button>
+                </form>
+                <p class="mt-3 mb-0 text-muted small">Compte demo admin: admin / admin123</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

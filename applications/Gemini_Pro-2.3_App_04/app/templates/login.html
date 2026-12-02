@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow mt-5 border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">Connexion</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('auth.login') }}">
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold">Adresse Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="admin@monitor.ti" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-bold">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="admin123" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Se connecter</button>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light py-3">
+                <small class="text-muted">Pas encore de compte ? <a href="{{ url_for('auth.register') }}" class="text-primary text-decoration-none fw-bold">S'inscrire</a></small>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-4 small shadow-sm">
+            <strong>Données de démo :</strong><br>
+            Admin: <code>admin@monitor.ti</code> / <code>admin123</code><br>
+            User: <code>user1@monitor.ti</code> / <code>user123</code>
+        </div>
+    </div>
+</div>
+{% endblock %}

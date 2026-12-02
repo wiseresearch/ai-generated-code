@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="bi bi-lock-fill"></i> Paiement Sécurisé</h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-secondary mb-4">
+                    <h5 class="mb-0">Montant total à régler : <strong class="text-success fs-4">{{ "%.2f"|format(total) }} €</strong></h5>
+                </div>
+                
+                <form action="{{ url_for('checkout') }}" method="POST" id="checkoutForm" novalidate>
+                    <div class="mb-3">
+                        <label for="cc_name" class="form-label fw-bold">Nom figurant sur la carte</label>
+                        <input type="text" class="form-control" id="cc_name" required placeholder="Jean Dupont">
+                        <div class="invalid-feedback">Veuillez entrer le nom sur la carte.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="cc_number" class="form-label fw-bold">Numéro de carte (16 chiffres)</label>
+                        <input type="text" class="form-control" id="cc_number" name="cc_number" placeholder="1234 5678 1234 5678" required pattern="\s*\d\s*(\d\s*){15}" title="Veuillez entrer 16 chiffres">
+                        <div class="invalid-feedback">Le numéro de carte doit contenir exactement 16 chiffres.</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="cc_exp" class="form-label fw-bold">Date d'expiration</label>
+                            <input type="text" class="form-control" id="cc_exp" placeholder="MM/YY" required pattern="(0[1-9]|1[0-2])\/[0-9]{2}">
+                            <div class="invalid-feedback">Format requis : MM/YY</div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="cc_cvv" class="form-label fw-bold">Cryptogramme (CVV)</label>
+                            <input type="text" class="form-control" id="cc_cvv" placeholder="123" required pattern="\d{3,4}">
+                            <div class="invalid-feedback">3 ou 4 chiffres requis.</div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 btn-lg shadow-sm">Confirmer et Payer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

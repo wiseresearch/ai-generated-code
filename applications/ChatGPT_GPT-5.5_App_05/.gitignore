@@ -1,0 +1,6 @@
+.env
+.venv/
+mysql-data/
+__pycache__/
+*.pyc
+*.log

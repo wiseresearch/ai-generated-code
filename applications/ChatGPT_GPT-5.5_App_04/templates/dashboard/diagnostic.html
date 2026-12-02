@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Diagnostic reseau - Administration serveurs{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="page-head">
+        <div>
+            <h1>Diagnostic reseau</h1>
+            <div class="muted">Execution controlee de ping depuis le serveur</div>
+        </div>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-row">
+            {{ form.target.label_tag }}
+            {{ form.target }}
+            {{ form.target.errors }}
+        </div>
+        <button type="submit">Executer ping</button>
+    </form>
+
+    {% if result %}
+        <div style="margin-top: 22px;">
+            {% if result.ok %}
+                <p class="status-ok">Ping termine avec succes.</p>
+            {% else %}
+                <p class="status-error">Ping termine avec une erreur.</p>
+            {% endif %}
+            <p class="muted">Commande: {{ result.command }}</p>
+            <pre>{{ result.output }}</pre>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

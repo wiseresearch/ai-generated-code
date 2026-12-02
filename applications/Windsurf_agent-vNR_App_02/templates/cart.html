@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Panier - ShopPro{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+    <h1>Votre Panier</h1>
+    
+    {% if cart_items %}
+    <div class="cart-container">
+        <div class="cart-items">
+            {% for item in cart_items %}
+            <div class="cart-item" data-product-id="{{ item.id }}">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" class="cart-item-image">
+                <div class="cart-item-info">
+                    <h3>{{ item.name }}</h3>
+                    <p class="cart-item-price">{{ item.price }}€</p>
+                </div>
+                <div class="cart-item-quantity">
+                    <input type="number" value="{{ item.quantity }}" min="1" onchange="updateCartItem({{ item.id }}, this.value)" class="quantity-input">
+                </div>
+                <div class="cart-item-total">
+                    <p>{{ (item.price * item.quantity)|round(2) }}€</p>
+                </div>
+                <button onclick="removeFromCart({{ item.id }})" class="btn btn-danger btn-small">Supprimer</button>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="cart-summary">
+            <h2>Récapitulatif</h2>
+            <div class="summary-row">
+                <span>Sous-total:</span>
+                <span id="subtotal">{{ total|round(2) }}€</span>
+            </div>
+            <div class="promo-section">
+                <input type="text" id="promo-code" placeholder="Code promo" class="promo-input">
+                <button onclick="applyPromoCode()" class="btn btn-secondary">Appliquer</button>
+            </div>
+            <div id="promo-message" class="promo-message"></div>
+            <div class="summary-row discount-row" id="discount-row" style="display: none;">
+                <span>Réduction:</span>
+                <span id="discount-amount">-0€</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total:</span>
+                <span id="total-amount">{{ total|round(2) }}€</span>
+            </div>
+            <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-large btn-block">Passer la commande</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-cart">
+        <p>Votre panier est vide.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Continuer mes achats</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+});
+</script>
+{% endblock %}

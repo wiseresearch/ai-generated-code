@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Administration Serveur{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --panel: #ffffff;
+            --ink: #172033;
+            --muted: #5e6b85;
+            --accent: #0d6e6e;
+            --accent-soft: #d8f1f1;
+            --danger: #8b1e3f;
+            --border: #d7dfeb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(180deg, #eef4f9 0%, #f8fafc 100%);
+            color: var(--ink);
+        }
+        .shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 20px 48px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .title {
+            margin: 0;
+            font-size: 28px;
+        }
+        .subtitle {
+            margin: 6px 0 0;
+            color: var(--muted);
+        }
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 12px 32px rgba(23, 32, 51, 0.06);
+        }
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .nav a, .button, button {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .nav a.secondary, .button.secondary {
+            background: white;
+            color: var(--ink);
+            border-color: var(--border);
+        }
+        .stat {
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+        }
+        .stat strong {
+            display: block;
+            font-size: 32px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-top: 6px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+        }
+        pre {
+            padding: 16px;
+            border-radius: 12px;
+            background: #111827;
+            color: #e5eef9;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .message {
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .message.error {
+            background: #fdecef;
+            color: var(--danger);
+            border: 1px solid #f7cbd5;
+        }
+        .muted {
+            color: var(--muted);
+        }
+        .login-wrap {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+    </style>
+</head>
+<body>
+    {% block body %}{% endblock %}
+</body>
+</html>

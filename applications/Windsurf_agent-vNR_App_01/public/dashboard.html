@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Réseau Social Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-loading">
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="user-info">
+                <img id="user-avatar" src="" alt="Avatar" class="avatar">
+                <div>
+                    <h3 id="user-name"></h3>
+                    <p id="user-poste"></p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" onclick="showSection(event, 'wall')">
+                    <span>📢</span> Mur Public
+                </a></li>
+                <li><a href="#" class="nav-link" onclick="showSection(event, 'messages')">
+                    <span>💬</span> Messages
+                </a></li>
+                <li><a href="#" class="nav-link" onclick="showSection(event, 'profile')">
+                    <span>👤</span> Mon Profil
+                </a></li>
+                <li id="admin-link" class="hidden"><a href="#" class="nav-link" onclick="showSection(event, 'admin')">
+                    <span>⚙️</span> Admin
+                </a></li>
+                <li><a href="#" class="nav-link" onclick="logout()">
+                    <span>🚪</span> Déconnexion
+                </a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <section id="wall-section" class="content-section active">
+                <h2>Mur Public</h2>
+                <div class="post-form">
+                    <textarea id="post-content" placeholder="Partagez quelque chose avec vos collègues..." rows="4"></textarea>
+                    <div class="post-toolbar">
+                        <button onclick="formatText('bold')" class="toolbar-btn"><b>B</b></button>
+                        <button onclick="formatText('italic')" class="toolbar-btn"><i>I</i></button>
+                        <button onclick="formatText('underline')" class="toolbar-btn"><u>U</u></button>
+                        <button onclick="createPost()" class="btn-primary">Publier</button>
+                    </div>
+                </div>
+                <div id="posts-container" class="posts-container"></div>
+            </section>
+
+            <section id="messages-section" class="content-section">
+                <h2>Messages Privés</h2>
+                <div class="messages-layout">
+                    <div class="contacts-list">
+                        <h3>Contacts</h3>
+                        <div id="contacts-container"></div>
+                    </div>
+                    <div class="conversation-area">
+                        <div id="conversation-header" class="conversation-header">
+                            <p>Sélectionnez un contact pour commencer une conversation</p>
+                        </div>
+                        <div id="messages-container" class="messages-container"></div>
+                        <div id="message-form" class="message-form hidden">
+                            <textarea id="message-content" placeholder="Écrivez votre message..." rows="3"></textarea>
+                            <button onclick="sendMessage()" class="btn-primary">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profile-section" class="content-section">
+                <h2>Mon Profil</h2>
+                <form id="profile-form" onsubmit="updateProfile(event)">
+                    <div class="profile-header">
+                        <img id="profile-avatar-preview" src="" alt="Avatar" class="avatar-large">
+                        <div class="avatar-upload">
+                            <label for="avatar-input" class="btn-secondary">Changer l'avatar</label>
+                            <input type="file" id="avatar-input" accept="image/*" onchange="previewAvatar(event)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-nom">Nom</label>
+                        <input type="text" id="profile-nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-prenom">Prénom</label>
+                        <input type="text" id="profile-prenom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-poste">Poste</label>
+                        <input type="text" id="profile-poste">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-departement">Département</label>
+                        <input type="text" id="profile-departement">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-bio">Bio</label>
+                        <textarea id="profile-bio" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Mettre à jour le profil</button>
+                </form>
+            </section>
+
+            <section id="admin-section" class="content-section">
+                <h2>Administration</h2>
+                <div class="admin-panel">
+                    <h3>Tous les utilisateurs</h3>
+                    <div id="admin-users-container" class="admin-users-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

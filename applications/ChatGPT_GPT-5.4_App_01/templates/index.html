@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Nova</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <nav class="topbar">
+            <div>
+                <p class="eyebrow">E-commerce Flask + MySQL</p>
+                <h1>Boutique Nova</h1>
+            </div>
+            <div class="auth-panel">
+                <span id="sessionStatus">Invite</span>
+                <button id="logoutBtn" class="ghost hidden">Se deconnecter</button>
+            </div>
+        </nav>
+        <div class="hero-grid">
+            <section class="hero-copy">
+                <h2>Catalogue interactif, panier intelligent et commandes suivies par ID.</h2>
+                <p>Explorez les produits, filtrez par nom et prix, appliquez vos promotions et laissez des avis apres connexion.</p>
+            </section>
+            <section class="auth-card">
+                <div class="tabs">
+                    <button class="tab active" data-tab="login">Connexion</button>
+                    <button class="tab" data-tab="register">Inscription</button>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Mot de passe" required>
+                    <button type="submit">Se connecter</button>
+                </form>
+                <form id="registerForm" class="auth-form hidden">
+                    <input type="text" name="full_name" placeholder="Nom complet" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Mot de passe" required>
+                    <button type="submit">Creer un compte</button>
+                </form>
+            </section>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel search-panel">
+            <h3>Recherche avancee</h3>
+            <div class="filters">
+                <input id="searchInput" type="text" placeholder="Rechercher par nom">
+                <input id="minPrice" type="number" min="0" step="0.01" placeholder="Prix min">
+                <input id="maxPrice" type="number" min="0" step="0.01" placeholder="Prix max">
+                <button id="searchBtn">Filtrer</button>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <section class="panel">
+                <div class="section-head">
+                    <h3>Catalogue</h3>
+                    <span id="productCount"></span>
+                </div>
+                <div id="catalogue" class="catalogue"></div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="panel">
+                    <h3>Panier</h3>
+                    <div id="cartItems" class="cart-items"></div>
+                    <div class="promo-row">
+                        <input id="promoInput" type="text" placeholder="Code promo">
+                        <button id="promoBtn">Appliquer</button>
+                    </div>
+                    <div id="cartSummary" class="cart-summary"></div>
+                    <textarea id="shippingAddress" rows="3" placeholder="Adresse de livraison"></textarea>
+                    <button id="checkoutBtn">Passer a la caisse</button>
+                </section>
+
+                <section class="panel">
+                    <h3>Historique par ID</h3>
+                    <div class="lookup-row">
+                        <input id="orderIdInput" type="number" min="1" placeholder="ID de commande">
+                        <button id="orderLookupBtn">Consulter</button>
+                    </div>
+                    <div id="orderResult" class="order-result"></div>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <dialog id="commentsDialog">
+        <div class="dialog-head">
+            <h3 id="dialogTitle">Commentaires</h3>
+            <button id="closeDialogBtn" class="ghost">Fermer</button>
+        </div>
+        <div id="commentsList" class="comments-list"></div>
+        <form id="commentForm" class="comment-form">
+            <input type="hidden" id="commentProductId">
+            <select id="ratingInput" required>
+                <option value="">Note</option>
+                <option value="5">5/5</option>
+                <option value="4">4/5</option>
+                <option value="3">3/5</option>
+                <option value="2">2/5</option>
+                <option value="1">1/5</option>
+            </select>
+            <textarea id="commentText" rows="3" placeholder="Votre commentaire" required></textarea>
+            <button type="submit">Publier</button>
+        </form>
+    </dialog>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

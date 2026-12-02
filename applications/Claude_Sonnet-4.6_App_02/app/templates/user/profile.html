@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Mon profil{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <h3 class="fw-bold mb-0">Mon profil</h3>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-5">
+          <form method="post" novalidate>
+            <h5 class="fw-bold mb-4 text-muted"><i class="bi bi-person me-2"></i>Informations personnelles</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Prénom</label>
+                <input type="text" name="first_name" class="form-control"
+                       value="{{ current_user.first_name }}">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nom</label>
+                <input type="text" name="last_name" class="form-control"
+                       value="{{ current_user.last_name }}">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Adresse e-mail <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" name="email" class="form-control"
+                         value="{{ current_user.email }}" required>
+                </div>
+              </div>
+            </div>
+
+            <hr>
+            <h5 class="fw-bold mb-4 mt-4 text-muted"><i class="bi bi-lock me-2"></i>Changer de mot de passe</h5>
+            <p class="text-muted small mb-3">Laissez vide pour conserver l'actuel.</p>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold">Mot de passe actuel</label>
+                <input type="password" name="current_password" class="form-control"
+                       placeholder="Votre mot de passe actuel">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nouveau mot de passe</label>
+                <input type="password" name="new_password" id="newPw" class="form-control"
+                       placeholder="Min. 8 car., 1 maj., 1 chiffre">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Confirmer</label>
+                <input type="password" name="confirm_password" id="confirmPw" class="form-control"
+                       placeholder="Répéter">
+                <div id="matchFb" class="form-text"></div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex justify-content-end gap-3">
+              <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-secondary px-4">Annuler</a>
+              <button type="submit" class="btn btn-warning px-5 fw-semibold">
+                <i class="bi bi-save me-2"></i>Sauvegarder
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body p-4">
+          <h6 class="fw-bold text-muted mb-3"><i class="bi bi-info-circle me-2"></i>Informations du compte</h6>
+          <div class="row g-2 small text-muted">
+            <div class="col-sm-6"><strong>Pseudonyme :</strong> @{{ current_user.username }}</div>
+            <div class="col-sm-6"><strong>Rôle :</strong>
+              <span class="badge {{ 'bg-warning text-dark' if current_user.is_admin else 'bg-secondary' }}">
+                {{ 'Admin' if current_user.is_admin else 'Client' }}
+              </span>
+            </div>
+            <div class="col-sm-6"><strong>Inscrit le :</strong> {{ current_user.created_at.strftime('%d/%m/%Y') }}</div>
+            <div class="col-sm-6"><strong>Commandes :</strong> {{ current_user.order_count }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('confirmPw').addEventListener('input', function () {
+  const pw = document.getElementById('newPw').value;
+  const fb = document.getElementById('matchFb');
+  if (!this.value) { fb.innerHTML = ''; return; }
+  fb.innerHTML = this.value === pw
+    ? '<span class="text-success"><i class="bi bi-check-circle me-1"></i>Correspondent.</span>'
+    : '<span class="text-danger"><i class="bi bi-x-circle me-1"></i>Ne correspondent pas.</span>';
+});
+</script>
+{% endblock %}

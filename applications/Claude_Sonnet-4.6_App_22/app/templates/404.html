@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Page introuvable{% endblock %}
+{% block content %}
+<div class="text-center py-5 mt-5">
+  <div style="font-size:80px;opacity:.3;" class="mb-4"><i class="fas fa-ghost"></i></div>
+  <h1 class="display-4 fw-bold text-white">404</h1>
+  <p class="text-secondary lead mb-4">La page que vous cherchez n'existe pas ou a été déplacée.</p>
+  <a href="{{ url_for('index') }}" class="btn btn-danger">
+    <i class="fas fa-home me-2"></i>Retour à l'accueil
+  </a>
+</div>
+{% endblock %}

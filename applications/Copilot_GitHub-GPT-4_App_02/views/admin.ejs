@@ -1,0 +1,15 @@
+<h2>Admin Panel</h2>
+
+<h3>Add Resource</h3>
+/admin/resource
+<input name="name" placeholder="Name" required>
+<input name="description" placeholder="Description" required>
+<button type="submit">Add</button>
+</form>
+
+<h3>All Reservations</h3>
+<% data.forEach(r=>{ %>
+<div>
+User: <%=r.user_id%> | Resource: <%=r.resource_id%> | <%=r.date%> <%=r.time%>
+</div>
+<% }) %>

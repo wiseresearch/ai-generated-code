@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Détails du rendez-vous{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h5>Détails du rendez-vous #{{ appointment.id }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Patient :</dt>
+                            <dd class="col-sm-8">{{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}</dd>
+                            <dt class="col-sm-4">Médecin :</dt>
+                            <dd class="col-sm-8">{{ appointment.doctor.user.first_name }} {{ appointment.doctor.user.last_name }}</dd>
+                            <dt class="col-sm-4">Spécialisation :</dt>
+                            <dd class="col-sm-8">{{ appointment.doctor.specialization }}</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Date :</dt>
+                            <dd class="col-sm-8">{{ appointment.date.strftime('%d/%m/%Y à %H:%M') }}</dd>
+                            <dt class="col-sm-4">Statut :</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-{{ 'primary' if appointment.status == 'scheduled' else 'success' if appointment.status == 'completed' else 'danger' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </dd>
+                            <dt class="col-sm-4">Raison :</dt>
+                            <dd class="col-sm-8">{{ appointment.reason or 'Non spécifiée' }}</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    {% if current_user.role == 'admin' or (current_user.role == 'doctor' and current_user.id == appointment.doctor.user_id) %}
+                        <a href="{{ url_for('appointments.edit_appointment', appointment_id=appointment.id) }}" class="btn btn-warning">Modifier</a>
+                    {% endif %}
+                    {% if appointment.status == 'scheduled' and (current_user.role == 'admin' or current_user.role == 'doctor' or current_user.id == appointment.patient.user_id) %}
+                        <form action="{{ url_for('appointments.cancel_appointment', appointment_id=appointment.id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Annuler ce rendez-vous ?')">Annuler</button>
+                        </form>
+                    {% endif %}
+                    {% if current_user.role == 'doctor' and current_user.id == appointment.doctor.user_id and appointment.status == 'scheduled' %}
+                        <a href="{{ url_for('consultations.create_consultation', appointment_id=appointment.id) }}" class="btn btn-success">Créer une consultation</a>
+                    {% endif %}
+                    <a href="{{ url_for('appointments.list_appointments') }}" class="btn btn-secondary">Retour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

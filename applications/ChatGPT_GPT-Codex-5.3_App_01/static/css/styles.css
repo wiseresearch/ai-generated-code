@@ -1,0 +1,16 @@
+body {
+    background-color: #f7f9fc;
+}
+
+.card {
+    border: 0;
+    border-radius: 14px;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.quantity-input {
+    max-width: 90px;
+}

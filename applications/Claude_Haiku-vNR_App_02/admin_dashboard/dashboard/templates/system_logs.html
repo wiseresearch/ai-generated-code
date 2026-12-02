@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}Journaux Système - Tableau de Bord Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-1">
+                <i class="bi bi-file-text"></i> Journaux Système
+            </h1>
+            <p class="text-muted">Consultation des journaux d'erreurs et d'événements du système</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'download_logs' %}" class="btn btn-success">
+                <i class="bi bi-download"></i> Télécharger CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card stat-card">
+                <div class="stat-card">
+                    <h5><i class="bi bi-file-text"></i> Journaux Total</h5>
+                    <div class="number">{{ total_logs }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card stat-card">
+                <div class="stat-card error">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Erreurs</h5>
+                    <div class="number">{{ error_logs }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Card -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="bi bi-funnel"></i> Filtres</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label for="id_level" class="form-label">Niveau du Log</label>
+                    {{ filter_form.level }}
+                </div>
+                <div class="col-md-4">
+                    <label for="id_component" class="form-label">Composant</label>
+                    {{ filter_form.component }}
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Appliquer Filtres
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logs Table -->
+    <div class="card">
+        <div class="card-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h5 class="mb-0"><i class="bi bi-list"></i> Liste des Journaux</h5>
+                </div>
+                <div class="col-auto">
+                    <small class="text-muted">Total: <strong>{{ logs.paginator.count }}</strong></small>
+                </div>
+            </div>
+        </div>
+
+        {% if logs %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 180px;">Date/Heure</th>
+                        <th style="width: 100px;">Niveau</th>
+                        <th style="width: 150px;">Composant</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr class="{% if log.level == 'ERROR' %}table-danger{% elif log.level == 'WARNING' %}table-warning{% elif log.level == 'DEBUG' %}table-secondary{% endif %}">
+                        <td>
+                            <small>{{ log.timestamp|date:"d/m/Y H:i:s" }}</small>
+                        </td>
+                        <td>
+                            {% if log.level == 'DEBUG' %}
+                            <span class="badge bg-secondary">{{ log.get_level_display }}</span>
+                            {% elif log.level == 'INFO' %}
+                            <span class="badge bg-info">{{ log.get_level_display }}</span>
+                            {% elif log.level == 'WARNING' %}
+                            <span class="badge bg-warning">{{ log.get_level_display }}</span>
+                            {% elif log.level == 'ERROR' %}
+                            <span class="badge bg-danger">{{ log.get_level_display }}</span>
+                            {% elif log.level == 'CRITICAL' %}
+                            <span class="badge bg-dark">{{ log.get_level_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small>{{ log.component }}</small>
+                        </td>
+                        <td>
+                            <small>
+                                {{ log.message|truncatewords:15 }}
+                                {% if log.traceback %}
+                                <button class="btn btn-sm btn-outline-secondary ms-2" data-bs-toggle="modal" 
+                                        data-bs-target="#logModal{{ log.id }}" type="button">
+                                    <i class="bi bi-eye"></i> Détails
+                                </button>
+                                {% endif %}
+                            </small>
+                        </td>
+                    </tr>
+
+                    <!-- Modal for traceback -->
+                    {% if log.traceback %}
+                    <div class="modal fade" id="logModal{{ log.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Détails du Journal - {{ log.timestamp|date:"d/m/Y H:i:s" }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <h6>Composant</h6>
+                                        <p>{{ log.component }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6>Message</h6>
+                                        <p>{{ log.message }}</p>
+                                    </div>
+                                    <div class="mb-3">
+                                        <h6>Traceback</h6>
+                                        <div style="background-color: #f5f5f5; padding: 10px; border-radius: 4px; 
+                                                    overflow-x: auto; max-height: 300px; overflow-y: auto;">
+                                            <pre style="margin: 0; font-size: 0.85rem;">{{ log.traceback }}</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if logs.has_other_pages %}
+        <div class="card-footer">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0">
+                    {% if logs.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">
+                            <i class="bi bi-chevron-double-left"></i> Première
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ logs.previous_page_number }}">
+                            <i class="bi bi-chevron-left"></i> Précédente
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Page {{ logs.number }} sur {{ logs.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if logs.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ logs.next_page_number }}">
+                            Suivante <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ logs.paginator.num_pages }}">
+                            Dernière <i class="bi bi-chevron-double-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="card-body">
+            <div class="alert alert-info text-center" role="alert">
+                <i class="bi bi-info-circle"></i> Aucun journal ne correspond aux filtres sélectionnés.
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

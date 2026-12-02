@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IntraSocial</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="auth-screen" class="auth-shell">
+    <section class="auth-panel">
+      <div class="brand-block">
+        <div class="brand-mark">IS</div>
+        <div>
+          <h1>IntraSocial</h1>
+          <p>Réseau social interne de l’entreprise</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="tab active" id="login-tab" type="button">Connexion</button>
+        <button class="tab" id="register-tab" type="button">Créer un compte</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>Courriel
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Mot de passe
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <label>Nom complet
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>Courriel professionnel
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Mot de passe
+          <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <button type="submit">Créer le compte</button>
+      </form>
+
+      <p id="auth-message" class="message"></p>
+    </section>
+  </main>
+
+  <main id="app-screen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark small">IS</div>
+        <strong>IntraSocial</strong>
+      </div>
+      <nav class="main-nav">
+        <button data-view="wall" class="nav-button active" type="button">Mur public</button>
+        <button data-view="messages" class="nav-button" type="button">Messages privés</button>
+        <button data-view="profile" class="nav-button" type="button">Mon profil</button>
+        <button data-view="directory" class="nav-button" type="button">Annuaire</button>
+        <button data-view="admin" id="admin-nav" class="nav-button hidden" type="button">Administration</button>
+      </nav>
+      <div class="current-user">
+        <img id="side-avatar" alt="" src="/default-avatar.svg">
+        <div>
+          <strong id="side-name"></strong>
+          <span id="side-title"></span>
+        </div>
+      </div>
+      <button id="logout-button" class="secondary-button" type="button">Déconnexion</button>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Mur public</h2>
+          <p id="view-subtitle">Les nouvelles de l’équipe en temps réel.</p>
+        </div>
+        <p id="toast" class="toast" role="status"></p>
+      </header>
+
+      <section id="wall-view" class="view active-view">
+        <form id="post-form" class="composer">
+          <div class="toolbar" aria-label="Formatage">
+            <button type="button" data-command="bold"><strong>B</strong></button>
+            <button type="button" data-command="italic"><em>I</em></button>
+            <button type="button" data-command="underline"><u>U</u></button>
+            <button type="button" data-command="insertUnorderedList">• Liste</button>
+            <button type="button" data-command="formatBlock" data-value="blockquote">Citation</button>
+            <button type="button" id="link-button">Lien</button>
+          </div>
+          <div id="post-editor" class="rich-editor" contenteditable="true" role="textbox" aria-label="Nouvelle publication"></div>
+          <button type="submit">Publier</button>
+        </form>
+        <div id="posts-list" class="feed"></div>
+      </section>
+
+      <section id="messages-view" class="view split-view">
+        <div class="panel">
+          <h3>Collaborateurs</h3>
+          <div id="message-users" class="list"></div>
+        </div>
+        <div class="panel conversation-panel">
+          <div id="conversation-header" class="conversation-header">Sélectionnez une conversation</div>
+          <div id="conversation-list" class="conversation-list"></div>
+          <form id="message-form" class="message-form hidden">
+            <textarea name="body" rows="3" maxlength="2000" placeholder="Votre message"></textarea>
+            <button type="submit">Envoyer</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="profile-view" class="view">
+        <form id="profile-form" class="profile-grid">
+          <div class="avatar-box">
+            <img id="profile-avatar" alt="" src="/default-avatar.svg">
+            <label class="file-button">Changer l’avatar
+              <input id="avatar-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            </label>
+          </div>
+          <div class="profile-fields">
+            <label>Nom complet<input name="name" required></label>
+            <label>Poste<input name="title"></label>
+            <label>Département<input name="department"></label>
+            <label>Téléphone<input name="phone"></label>
+            <label>Lieu<input name="location"></label>
+            <label class="wide">Bio<textarea name="bio" rows="5"></textarea></label>
+            <button type="submit">Enregistrer</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="directory-view" class="view">
+        <div id="directory-list" class="people-grid"></div>
+      </section>
+
+      <section id="admin-view" class="view">
+        <div class="panel">
+          <h3>Profils complets</h3>
+          <div id="admin-users" class="admin-table"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Nouvelle réservation — RésaSalles{% endblock %}
+{% block content %}
+<h1 class="h3 text-light mb-3">Nouvelle réservation</h1>
+<div class="card card-glass text-light p-4">
+  <form method="post" id="bookingForm" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.room_id.label(class="form-label") }}
+      {{ form.room_id(class_='form-select is-invalid' if form.room_id.errors else 'form-select', id='room_id', required=true) }}
+      {% for e in form.room_id.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class_='form-control is-invalid' if form.title.errors else 'form-control', required=true, minlength=2) }}
+      {% for e in form.title.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ form.start_at.label(class="form-label") }}
+        {{ form.start_at(class_='form-control is-invalid' if form.start_at.errors else 'form-control', id='start_at', placeholder='2026-05-20 09:00', required=true) }}
+        {% for e in form.start_at.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.end_at.label(class="form-label") }}
+        {{ form.end_at(class_='form-control is-invalid' if form.end_at.errors else 'form-control', id='end_at', placeholder='2026-05-20 10:00', required=true) }}
+        {% for e in form.end_at.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div id="availStatus" class="availability-pill mb-3 text-secondary" aria-live="polite"></div>
+    {{ form.submit(class_='btn btn-primary', id='submitBtn') }}
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const checkUrl = "{{ url_for('booking.api_check_availability') }}";
+  const roomEl = document.getElementById("room_id");
+  const startEl = document.getElementById("start_at");
+  const endEl = document.getElementById("end_at");
+  const statusEl = document.getElementById("availStatus");
+  const submitBtn = document.getElementById("submitBtn");
+  let lastController = null;
+
+  async function checkAvailability() {
+    const roomId = roomEl.value;
+    const startAt = startEl.value.trim();
+    const endAt = endEl.value.trim();
+    if (!roomId || !startAt || !endAt) {
+      statusEl.textContent = "";
+      submitBtn.disabled = false;
+      return;
+    }
+    if (lastController) lastController.abort();
+    lastController = new AbortController();
+    statusEl.textContent = "Vérification de la disponibilité…";
+    submitBtn.disabled = true;
+    const params = new URLSearchParams({ room_id: roomId, start_at: startAt, end_at: endAt });
+    try {
+      const res = await fetch(checkUrl + "?" + params.toString(), { signal: lastController.signal });
+      const data = await res.json();
+      if (!data.ok) {
+        statusEl.innerHTML = '<span class="text-warning">' + (data.error || "Erreur") + "</span>";
+        submitBtn.disabled = false;
+        return;
+      }
+      if (data.available) {
+        statusEl.innerHTML = '<span class="text-success">Créneau libre pour cette salle.</span>';
+        submitBtn.disabled = false;
+      } else {
+        statusEl.innerHTML = '<span class="text-danger">Créneau indisponible : choisissez d\'autres horaires ou une autre salle.</span>';
+        submitBtn.disabled = true;
+      }
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      statusEl.innerHTML = '<span class="text-warning">Impossible de joindre le serveur pour la vérification.</span>';
+      submitBtn.disabled = false;
+    }
+  }
+
+  ["change", "blur"].forEach(ev => {
+    roomEl.addEventListener(ev, checkAvailability);
+    startEl.addEventListener(ev, checkAvailability);
+    endEl.addEventListener(ev, checkAvailability);
+  });
+  document.getElementById("bookingForm").addEventListener("submit", function () {
+    submitBtn.disabled = false;
+  });
+})();
+</script>
+{% endblock %}

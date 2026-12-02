@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Administration produits</h2>
+
+<a href="/admin/products/create">Ajouter produit</a>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Produit</th>
+    <th>Description</th>
+    <th>Prix</th>
+    <th>Actions</th>
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+    <td>{{ product.id }}</td>
+    <td>{{ product.name }}</td>
+    <td>{{ product.description }}</td>
+    <td>{{ product.price }}</td>
+
+    <td>
+        <a href="/admin/products/edit/{{ product.id }}">Modifier</a>
+        <a href="/admin/products/delete/{{ product.id }}">Supprimer</a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

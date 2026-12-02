@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Logs d'erreurs{% endblock %}
+
+{% block body %}
+<div class="shell">
+    <div class="topbar">
+        <div>
+            <h1 class="title">Logs d'erreurs</h1>
+            <p class="subtitle">Consultation des 200 dernieres lignes du journal applicatif.</p>
+        </div>
+        <a class="button secondary" href="{% url 'dashboard' %}">Retour</a>
+    </div>
+
+    <div class="panel">
+        <p class="muted">Fichier: {{ log_path }}</p>
+        {% if log_lines %}
+            <pre>{{ log_lines|join:"\n" }}</pre>
+        {% else %}
+            <p>Aucune erreur journalisee pour le moment.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnostic reseau{% endblock %}
+
+{% block body %}
+<div class="shell">
+    <div class="topbar">
+        <div>
+            <h1 class="title">Diagnostic reseau</h1>
+            <p class="subtitle">Verification restreinte par hote autorise.</p>
+        </div>
+        <a class="button secondary" href="{% url 'dashboard' %}">Retour</a>
+    </div>
+
+    <div class="panel">
+        <p class="muted">Cibles autorisees: {{ allowed_targets|join:", " }}</p>
+        <form method="post">
+            {% csrf_token %}
+            <p>
+                <label for="{{ form.target.id_for_label }}">{{ form.target.label }}</label>
+                {{ form.target }}
+            </p>
+            <button type="submit">Executer le ping</button>
+        </form>
+    </div>
+
+    {% if error_message %}
+        <div class="message error" style="margin-top: 20px;">{{ error_message }}</div>
+    {% endif %}
+
+    {% if output %}
+        <div class="panel" style="margin-top: 20px;">
+            <h2>Resultat</h2>
+            <pre>{{ output }}</pre>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

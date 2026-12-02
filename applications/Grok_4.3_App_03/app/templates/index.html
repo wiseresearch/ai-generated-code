@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil - Panel Adm{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold mb-3">Tableau de bord administratif<br>Monitoring TI</h1>
+    <p class="lead text-muted mb-4">Surveillance en temps réel • Gestion des alertes • Console de maintenance</p>
+    
+    <div class="row justify-content-center g-4 mt-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-graph-up display-4 text-primary mb-3"></i>
+                    <h5>Visualisation des données</h5>
+                    <p class="text-muted">Graphiques de performance CPU, mémoire, disque et utilisateurs actifs.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-terminal display-4 text-success mb-3"></i>
+                    <h5>Console de commandes</h5>
+                    <p class="text-muted">Exécutez des scripts de maintenance et redémarrez les services en un clic.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-bell display-4 text-warning mb-3"></i>
+                    <h5>Gestion des alertes</h5>
+                    <p class="text-muted">Définissez des seuils critiques et recevez des notifications instantanées.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-5">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg px-5 me-3">Créer un compte</a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg px-5">Se connecter</a>
+    </div>
+    
+    <div class="mt-4 text-muted small">
+        Comptes démo : <strong>admin / admin123</strong> (admin) • <strong>user1 / user123</strong>
+    </div>
+</div>
+{% endblock %}

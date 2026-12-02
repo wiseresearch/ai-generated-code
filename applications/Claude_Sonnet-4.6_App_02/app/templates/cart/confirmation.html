@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Commande confirmée{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="text-center mb-5">
+        <i class="bi bi-check-circle-fill text-success" style="font-size:5rem;"></i>
+        <h1 class="fw-bold mt-3">Commande confirmée !</h1>
+        <p class="lead text-muted">
+          Merci, <strong>{{ current_user.full_name }}</strong> !<br>
+          Commande <strong>#{{ order.id }}</strong> du {{ order.created_at.strftime('%d/%m/%Y à %H:%M') }}
+        </p>
+        {% set badge_color, badge_label = order.status_badge %}
+        <span class="badge bg-{{ badge_color }} fs-6 px-4 py-2">{{ badge_label }}</span>
+      </div>
+
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-bag-check me-2 text-warning"></i>Articles commandés</h5>
+          <table class="table align-middle mb-0">
+            <thead class="table-light"><tr>
+              <th>Produit</th><th class="text-center">Qté</th>
+              <th class="text-end">Unit.</th><th class="text-end">Total</th>
+            </tr></thead>
+            <tbody>
+              {% for item in order.items %}
+              <tr>
+                <td class="fw-semibold">{{ item.product_name }}</td>
+                <td class="text-center">{{ item.quantity }}</td>
+                <td class="text-end text-muted">{{ '%.2f €' % item.unit_price }}</td>
+                <td class="text-end fw-bold text-primary">{{ '%.2f €' % item.subtotal }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot class="table-light">
+              <tr>
+                <td colspan="3" class="text-end fw-bold fs-5">Total</td>
+                <td class="text-end fw-bold fs-5 text-primary">{{ order.formatted_total }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-geo-alt me-2 text-warning"></i>Livraison</h5>
+          <address class="mb-0">
+            <strong>{{ order.shipping_name }}</strong><br>
+            {{ order.shipping_address }}<br>
+            {{ order.shipping_zip }} {{ order.shipping_city }}
+          </address>
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 flex-wrap justify-content-center">
+        <a href="{{ url_for('user.orders') }}" class="btn btn-outline-dark px-4">
+          <i class="bi bi-bag me-2"></i>Mes commandes
+        </a>
+        <a href="{{ url_for('shop.products') }}" class="btn btn-warning px-4">
+          <i class="bi bi-grid me-2"></i>Continuer les achats
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

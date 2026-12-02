@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Commande confirmee{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h4 text-success">Paiement accepte</h1>
+        <p class="mb-1">Commande #{{ order.id }} enregistree avec succes.</p>
+        <p class="mb-1">Montant: <strong>{{ "%.2f"|format(order.total_amount) }} $</strong></p>
+        <p class="mb-3">Carte utilisee: {{ order.payment_card_mask }}</p>
+        <a class="btn btn-primary" href="{{ url_for('shop.products') }}">Retour au catalogue</a>
+    </div>
+</div>
+{% endblock %}

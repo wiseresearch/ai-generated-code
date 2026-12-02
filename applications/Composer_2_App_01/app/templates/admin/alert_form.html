@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2 class="mb-3">{{ title }}</h2>
+<form method="post" novalidate id="alert-form">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.label.label(class="form-label") }}
+    {{ form.label(class="form-control", minlength="2", maxlength="120", required=true) }}
+    {% for e in form.label.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="mb-3">
+    {{ form.metric_key.label(class="form-label") }}
+    {{ form.metric_key(class="form-select") }}
+  </div>
+  <div class="mb-3">
+    {{ form.operator.label(class="form-label") }}
+    {{ form.operator(class="form-select") }}
+  </div>
+  <div class="mb-3">
+    {{ form.threshold_value.label(class="form-label") }}
+    {{ form.threshold_value(class="form-control", step="any", min="0", required=true) }}
+    {% for e in form.threshold_value.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-check mb-3">
+    {{ form.is_active(class="form-check-input") }}
+    {{ form.is_active.label(class="form-check-label") }}
+  </div>
+  {{ form.submit(class="btn btn-primary") }}
+  <a class="btn btn-link" href="{{ url_for('admin.alert_list') }}">Annuler</a>
+</form>
+<script>
+document.getElementById('alert-form').addEventListener('submit', function (ev) {
+  const v = parseFloat(this.threshold_value.value);
+  if (isNaN(v) || v < 0) { ev.preventDefault(); alert('Seuil numérique invalide.'); }
+});
+</script>
+{% endblock %}

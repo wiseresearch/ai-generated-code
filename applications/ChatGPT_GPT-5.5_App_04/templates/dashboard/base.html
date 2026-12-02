@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Administration serveurs{% endblock %}</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4f7f9;
+            --panel: #ffffff;
+            --text: #182026;
+            --muted: #687782;
+            --border: #d7e0e6;
+            --accent: #0f766e;
+            --accent-dark: #115e59;
+            --danger: #b42318;
+            --success: #067647;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.45;
+        }
+
+        a {
+            color: var(--accent-dark);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-inner {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav form {
+            margin: 0;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 28px auto;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 2px rgb(24 32 38 / 5%);
+        }
+
+        .page-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            line-height: 1.2;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .button, button {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0 14px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            background: var(--accent);
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .button.secondary, button.secondary {
+            background: #ffffff;
+            color: var(--accent-dark);
+            border-color: var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 11px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef4f5;
+            font-weight: 700;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .table-wrap table th:first-child,
+        .table-wrap table td:first-child {
+            padding-left: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font: inherit;
+            background: #ffffff;
+        }
+
+        .form-row {
+            margin-bottom: 16px;
+        }
+
+        .errorlist {
+            margin: 8px 0 0;
+            padding-left: 20px;
+            color: var(--danger);
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+            overflow: auto;
+            min-height: 220px;
+            max-height: 560px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #101820;
+            color: #e8f1f2;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .status-ok {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .status-error {
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .login-shell {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .login-panel {
+            width: min(420px, 100%);
+        }
+
+        @media (max-width: 700px) {
+            .topbar-inner, .page-head {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+{% block shell %}
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">Administration serveurs</div>
+        <nav class="nav" aria-label="Navigation principale">
+            <a href="{% url 'dashboard:home' %}">Utilisateurs</a>
+            <a href="{% url 'dashboard:diagnostic' %}">Diagnostic</a>
+            <a href="{% url 'dashboard:logs' %}">Logs</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="secondary" type="submit">Deconnexion</button>
+            </form>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+{% endblock %}
+</body>
+</html>

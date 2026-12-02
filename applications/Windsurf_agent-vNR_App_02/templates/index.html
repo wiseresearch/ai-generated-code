@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Catalogue - ShopPro{% endblock %}
+
+{% block content %}
+<div class="search-section">
+    <h1>Catalogue de Produits</h1>
+    <div class="search-filters">
+        <input type="text" id="search-name" placeholder="Rechercher par nom..." class="search-input">
+        <input type="number" id="min-price" placeholder="Prix min" class="price-input">
+        <input type="number" id="max-price" placeholder="Prix max" class="price-input">
+        <button onclick="filterProducts()" class="btn btn-primary">Filtrer</button>
+        <button onclick="resetFilters()" class="btn btn-secondary">Réinitialiser</button>
+    </div>
+</div>
+
+<div class="products-grid" id="products-container">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+        <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="product-category">{{ product.category }}</p>
+            <p class="product-description">{{ product.description[:100] }}...</p>
+            <p class="product-price">{{ product.price }}€</p>
+            <div class="product-actions">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-secondary">Voir détails</a>
+                <button onclick="addToCart({{ product.id }}, 1)" class="btn btn-primary">Ajouter au panier</button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+});
+</script>
+{% endblock %}

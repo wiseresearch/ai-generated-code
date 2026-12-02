@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Journal d'audit{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Journal d'audit</h1>
+<div class="table-responsive">
+  <table class="table table-bordered table-sm align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Quand</th>
+        <th>Acteur</th>
+        <th>Cible</th>
+        <th>Action</th>
+        <th>Détails</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td>{{ log.id }}</td>
+        <td>{{ log.created_at }}</td>
+        <td>{{ log.actor_name }}</td>
+        <td>{{ log.target_name or "N/A" }}</td>
+        <td><span class="badge text-bg-dark">{{ log.action }}</span></td>
+        <td>{{ log.details }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

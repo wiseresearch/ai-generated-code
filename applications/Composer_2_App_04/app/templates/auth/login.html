@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Connexion — Portail RH{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Connexion</h1>
+        <form method="post" action="{{ url_for('auth.login') }}" novalidate class="needs-validation" id="form-login">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="email" name="email" required autocomplete="username"
+                   pattern="[^@\s]+@[^@\s]+\.[^@\s]+" maxlength="255">
+            <div class="invalid-feedback">E-mail obligatoire, format valide.</div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe</label>
+            <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password" minlength="1">
+            <div class="invalid-feedback">Mot de passe obligatoire.</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+        </form>
+        <p class="small text-muted mt-3 mb-0">Pas encore de compte ? <a href="{{ url_for('auth.register') }}">Inscription employé</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

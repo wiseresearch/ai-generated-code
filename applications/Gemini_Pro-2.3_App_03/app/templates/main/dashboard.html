@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mes Réservations</h2>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary">Nouvelle réservation</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Salle</th>
+                        <th>Date</th>
+                        <th>Heure de début</th>
+                        <th>Heure de fin</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in reservations %}
+                    <tr>
+                        <td><strong>{{ res.room.name }}</strong></td>
+                        <td>{{ res.start_time.strftime('%d/%m/%Y') }}</td>
+                        <td>{{ res.start_time.strftime('%H:%M') }}</td>
+                        <td>{{ res.end_time.strftime('%H:%M') }}</td>
+                        <td>
+                            <form action="{{ url_for('main.delete_reservation', reservation_id=res.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                <button type="submit" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i> Annuler</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">Vous n'avez aucune réservation pour le moment.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

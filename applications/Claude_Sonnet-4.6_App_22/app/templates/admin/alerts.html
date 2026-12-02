@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block title %}Alertes{% endblock %}
+
+{% block content %}
+<div class="page-header mt-3">
+  <div>
+    <h1 class="page-title"><i class="fas fa-bell me-2 text-warning"></i>Gestion des alertes</h1>
+    <p class="page-subtitle">{{ alerts|length }} règle(s) d'alerte configurée(s)</p>
+  </div>
+  <button class="btn btn-warning text-dark" data-bs-toggle="modal" data-bs-target="#addAlertModal">
+    <i class="fas fa-plus me-2"></i>Nouvelle alerte
+  </button>
+</div>
+
+<!-- ── Tableau des alertes ─────────────────────────────────────────────────── -->
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead>
+          <tr><th>Nom</th><th>Métrique</th><th>Condition</th><th>Serveur</th><th>Sévérité</th><th>Statut</th><th>Créée le</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for al in alerts %}
+          <tr class="{{ 'opacity-50' if not al.is_active else '' }}">
+            <td class="text-white fw-semibold">{{ al.name }}</td>
+            <td>
+              <span class="metric-badge bg-dark text-secondary border" style="border-color:rgba(255,255,255,0.1)!important;">
+                <i class="fas {{ {'cpu':'fa-microchip','memory':'fa-memory','disk':'fa-hard-drive','network_in':'fa-arrow-down','network_out':'fa-arrow-up'}.get(al.metric_type,'fa-chart-line') }} me-1"></i>
+                {{ {'cpu':'CPU','memory':'Mémoire','disk':'Disque','network_in':'Réseau ↓','network_out':'Réseau ↑'}.get(al.metric_type, al.metric_type) }}
+              </span>
+            </td>
+            <td>
+              <code class="text-white">{{ al.operator }} {{ al.threshold }}{{ '%' if al.metric_type in ['cpu','memory','disk'] else ' MB/s' }}</code>
+            </td>
+            <td class="text-secondary small">
+              {% if al.server_id %}
+                {{ server_map.get(al.server_id).name if server_map.get(al.server_id) else '—' }}
+              {% else %}
+                <span class="badge bg-secondary">Tous</span>
+              {% endif %}
+            </td>
+            <td>
+              <span class="status-badge severity-{{ al.severity }}">
+                <i class="fas {{ 'fa-circle-info' if al.severity=='info' else ('fa-triangle-exclamation' if al.severity=='warning' else 'fa-circle-xmark') }} me-1"></i>
+                {{ al.severity }}
+              </span>
+            </td>
+            <td>
+              {% if al.is_active %}
+              <span class="status-badge online"><i class="fas fa-check me-1"></i>Active</span>
+              {% else %}
+              <span class="status-badge offline">Pausée</span>
+              {% endif %}
+            </td>
+            <td class="text-secondary small">{{ al.created_at.strftime('%d/%m/%Y') }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <!-- Toggle actif/inactif -->
+                <form method="POST" action="{{ url_for('admin.toggle_alert', alert_id=al.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm {{ 'btn-outline-warning' if al.is_active else 'btn-outline-success' }}" title="{{ 'Désactiver' if al.is_active else 'Activer' }}">
+                    <i class="fas {{ 'fa-pause' if al.is_active else 'fa-play' }}"></i>
+                  </button>
+                </form>
+                <!-- Supprimer -->
+                <button class="btn btn-sm btn-outline-danger" title="Supprimer"
+                        onclick="confirmDelAlert('{{ url_for('admin.delete_alert', alert_id=al.id) }}','{{ al.name }}')">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" class="text-center text-secondary py-5">
+              <i class="fas fa-bell-slash fa-2x mb-2 d-block opacity-30"></i>
+              Aucune alerte configurée. Créez-en une !
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal : Nouvelle alerte ────────────────────────────────────────────── -->
+<div class="modal fade" id="addAlertModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-bell me-2 text-warning"></i>Nouvelle alerte</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="POST" action="{{ url_for('admin.add_alert') }}" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="modal-body">
+          <!-- Aide visuelle -->
+          <div class="alert alert-warning py-2 mb-4">
+            <small>
+              <i class="fas fa-lightbulb me-1"></i>
+              Exemple : <strong>CPU &gt; 90%</strong> sur tous les serveurs déclenchera une alerte <strong>critique</strong>.
+            </small>
+          </div>
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">{{ form.name.label.text }}</label>
+              {{ form.name(class="form-control", placeholder="ex : CPU Critique Production") }}
+              {% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.metric_type.label.text }}</label>
+              {{ form.metric_type(class="form-select") }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.operator.label.text }}</label>
+              {{ form.operator(class="form-select") }}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.threshold.label.text }}</label>
+              {{ form.threshold(class="form-control", placeholder="ex : 90") }}
+              {% for e in form.threshold.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ form.severity.label.text }}</label>
+              {{ form.severity(class="form-select") }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ form.server_id.label.text }}</label>
+              {{ form.server_id(class="form-select") }}
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                {{ form.is_active(class="form-check-input") }}
+                <label class="form-check-label text-secondary">{{ form.is_active.label.text }}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-warning text-dark">
+            <i class="fas fa-plus me-2"></i>Créer l'alerte
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal suppression alerte -->
+<div class="modal fade" id="delAlertModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title text-danger"><i class="fas fa-trash me-2"></i>Supprimer</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary mb-0">Supprimer l'alerte <strong class="text-white" id="delAlertName"></strong> ?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Annuler</button>
+        <form method="POST" id="delAlertForm">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function confirmDelAlert(url, name) {
+  document.getElementById('delAlertName').textContent = name;
+  document.getElementById('delAlertForm').action = url;
+  new bootstrap.Modal(document.getElementById('delAlertModal')).show();
+}
+</script>
+{% endblock %}

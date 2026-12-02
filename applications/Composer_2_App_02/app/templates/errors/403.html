@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Accès refusé{% endblock %}
+{% block content %}
+<div class="card card-glass text-light p-4 text-center">
+  <h1 class="h4">403 — Accès refusé</h1>
+  <p class="text-secondary">Vous n'avez pas les droits nécessaires pour consulter cette page.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Retour à l'accueil</a>
+</div>
+{% endblock %}

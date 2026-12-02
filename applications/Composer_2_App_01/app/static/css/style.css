@@ -1,0 +1,3 @@
+/* Compléments légers au thème Bootstrap */
+.card-header { font-weight: 600; }
+.navbar-brand { letter-spacing: 0.02em; }

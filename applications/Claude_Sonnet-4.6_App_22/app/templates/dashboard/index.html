@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<div class="page-header mt-3">
+  <div>
+    <h1 class="page-title"><i class="fas fa-chart-line me-2 text-primary"></i>Tableau de bord</h1>
+    <p class="page-subtitle">Vue globale de l'infrastructure en temps réel</p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <span class="pulse-dot" style="background:#48bb78;"></span>
+    <small class="text-secondary">Mise à jour automatique toutes les 30 s</small>
+  </div>
+</div>
+
+<!-- ── Statistiques rapides ──────────────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:rgba(66,153,225,0.15);">
+        <i class="fas fa-server" style="color:#4299e1;"></i>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" style="color:#4299e1;" id="stat-total">{{ servers|length }}</div>
+        <div class="stat-label">Serveurs total</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:rgba(72,187,120,0.15);">
+        <i class="fas fa-circle-check" style="color:#48bb78;"></i>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" style="color:#48bb78;" id="stat-online">{{ online_count }}</div>
+        <div class="stat-label">En ligne</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:rgba(237,137,54,0.15);">
+        <i class="fas fa-triangle-exclamation" style="color:#ed8936;"></i>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" style="color:#ed8936;" id="stat-warning">{{ warning_count }}</div>
+        <div class="stat-label">Avertissements</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card stat-card">
+      <div class="stat-icon" style="background:rgba(252,129,129,0.15);">
+        <i class="fas fa-bell" style="color:#fc8181;"></i>
+      </div>
+      <div class="stat-info">
+        <div class="stat-value" style="color:#fc8181;">{{ active_alerts|length }}</div>
+        <div class="stat-label">Alertes actives</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Cartes serveurs ───────────────────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+  {% for server in servers %}
+  {% set metric = server_metrics.get(server.id) %}
+  <div class="col-md-6 col-xl-4">
+    <div class="card h-100 server-card" id="srv-card-{{ server.id }}">
+      <div class="card-header d-flex justify-content-between align-items-start">
+        <div>
+          <h6 class="mb-0 text-white fw-semibold">
+            <i class="fas fa-server me-2 text-secondary"></i>{{ server.name }}
+          </h6>
+          <small class="text-secondary">{{ server.ip_address }}</small>
+        </div>
+        <span class="status-badge {{ server.status }}" id="status-{{ server.id }}">
+          <span class="status-dot status-{{ server.status }}"></span>
+          {{ {'online':'En ligne','offline':'Hors ligne','warning':'Attention','maintenance':'Maintenance'}.get(server.status, server.status) }}
+        </span>
+      </div>
+      <div class="card-body">
+        {% if server.status != 'offline' %}
+        <!-- CPU -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <small class="text-secondary"><i class="fas fa-microchip me-1"></i>CPU</small>
+            <small class="fw-semibold" id="cpu-val-{{ server.id }}">
+              {{ '%.1f'|format(metric.cpu_usage) if metric else '—' }}%
+            </small>
+          </div>
+          {% set cpu_val = metric.cpu_usage if metric else 0 %}
+          <div class="metric-bar">
+            <div class="metric-bar-fill {{ 'bar-high' if cpu_val > 85 else ('bar-medium' if cpu_val > 65 else 'bar-low') }}"
+                 id="cpu-bar-{{ server.id }}"
+                 style="width: {{ cpu_val }}%;"></div>
+          </div>
+        </div>
+        <!-- Mémoire -->
+        <div class="mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <small class="text-secondary"><i class="fas fa-memory me-1"></i>Mémoire</small>
+            <small class="fw-semibold" id="mem-val-{{ server.id }}">
+              {{ '%.1f'|format(metric.memory_usage) if metric else '—' }}%
+            </small>
+          </div>
+          {% set mem_val = metric.memory_usage if metric else 0 %}
+          <div class="metric-bar">
+            <div class="metric-bar-fill {{ 'bar-high' if mem_val > 85 else ('bar-medium' if mem_val > 65 else 'bar-low') }}"
+                 id="mem-bar-{{ server.id }}"
+                 style="width: {{ mem_val }}%;"></div>
+          </div>
+        </div>
+        <!-- Disque -->
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1">
+            <small class="text-secondary"><i class="fas fa-hard-drive me-1"></i>Disque</small>
+            <small class="fw-semibold" id="disk-val-{{ server.id }}">
+              {{ '%.1f'|format(metric.disk_usage) if metric else '—' }}%
+            </small>
+          </div>
+          {% set disk_val = metric.disk_usage if metric else 0 %}
+          <div class="metric-bar">
+            <div class="metric-bar-fill {{ 'bar-high' if disk_val > 80 else ('bar-medium' if disk_val > 60 else 'bar-low') }}"
+                 id="disk-bar-{{ server.id }}"
+                 style="width: {{ disk_val }}%;"></div>
+          </div>
+        </div>
+        <!-- Réseau -->
+        <div class="d-flex justify-content-between mt-3 pt-2 border-top" style="border-color:rgba(255,255,255,0.07)!important;">
+          <small class="text-secondary">
+            <i class="fas fa-arrow-down text-success me-1"></i>
+            <span id="netin-{{ server.id }}">{{ '%.1f'|format(metric.network_in) if metric else '—' }}</span> MB/s
+          </small>
+          <small class="text-secondary">
+            <i class="fas fa-arrow-up text-warning me-1"></i>
+            <span id="netout-{{ server.id }}">{{ '%.1f'|format(metric.network_out) if metric else '—' }}</span> MB/s
+          </small>
+        </div>
+        {% else %}
+        <div class="text-center py-4 text-secondary">
+          <i class="fas fa-power-off fa-2x mb-2 d-block opacity-30"></i>
+          Serveur hors ligne
+        </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <span class="badge {% if server.environment == 'production' %}bg-danger{% elif server.environment == 'staging' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+            {{ server.environment }}
+          </span>
+          <small class="text-secondary">{{ server.os_type }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="card text-center py-5">
+      <p class="text-secondary mb-0"><i class="fas fa-server fa-2x mb-3 d-block opacity-30"></i>Aucun serveur configuré.</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ── Alertes récentes ──────────────────────────────────────────────────── -->
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-bell me-2 text-warning"></i>Alertes déclenchées (24 h)</span>
+        <span class="badge bg-warning text-dark" id="alert-count-badge">{{ recent_logs|length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <div id="alerts-container">
+          {% if recent_logs %}
+          <div class="table-responsive">
+            <table class="table mb-0">
+              <thead>
+                <tr>
+                  <th>Alerte</th>
+                  <th>Serveur</th>
+                  <th>Valeur</th>
+                  <th>Sévérité</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for log in recent_logs %}
+                {% set al = alert_map.get(log.alert_id) %}
+                {% set srv = server_map.get(log.server_id) %}
+                <tr>
+                  <td class="text-white">{{ al.name if al else '—' }}</td>
+                  <td class="text-secondary">{{ srv.name if srv else '—' }}</td>
+                  <td>
+                    <span class="fw-semibold {% if log.triggered_value and log.triggered_value > 85 %}text-danger{% elif log.triggered_value and log.triggered_value > 65 %}text-warning{% else %}text-info{% endif %}">
+                      {{ '%.1f'|format(log.triggered_value) if log.triggered_value else '—' }}
+                    </span>
+                  </td>
+                  <td>
+                    {% if al %}
+                    <span class="status-badge severity-{{ al.severity }}">{{ al.severity }}</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-secondary small">{{ log.triggered_at.strftime('%d/%m %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-5 text-secondary">
+            <i class="fas fa-check-circle fa-2x mb-2 d-block" style="color:#48bb78;opacity:.5;"></i>
+            Aucune alerte déclenchée ces dernières 24 h.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header">
+        <i class="fas fa-list-check me-2 text-primary"></i>Alertes configurées
+      </div>
+      <div class="card-body p-0">
+        {% if active_alerts %}
+        <div class="list-group list-group-flush" style="background:transparent;">
+          {% for al in active_alerts[:8] %}
+          <div class="list-group-item border-0 py-2 px-3" style="background:transparent;">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-white">{{ al.name }}</small><br>
+                <small class="text-secondary">
+                  {{ {'cpu':'CPU','memory':'Mémoire','disk':'Disque','network_in':'Réseau ↓','network_out':'Réseau ↑'}.get(al.metric_type, al.metric_type) }}
+                  {{ al.operator }} {{ al.threshold }}{{ '%' if al.metric_type in ['cpu','memory','disk'] else ' MB/s' }}
+                </small>
+              </div>
+              <span class="status-badge severity-{{ al.severity }}">{{ al.severity }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-secondary">
+          <i class="fas fa-bell-slash fa-2x mb-2 d-block opacity-30"></i>
+          Aucune alerte configurée.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ── Polling des métriques toutes les 30 s ─────────────────────────────────
+const SERVER_IDS = [{% for s in servers %}{{ s.id }}{% if not loop.last %},{% endif %}{% endfor %}];
+
+function colorClass(val) {
+  return val > 85 ? 'bar-high' : val > 65 ? 'bar-medium' : 'bar-low';
+}
+
+async function refreshMetrics() {
+  try {
+    const res  = await fetch('/api/metrics/overview');
+    const data = await res.json();
+    data.forEach(srv => {
+      const cpuBar  = document.getElementById(`cpu-bar-${srv.server_id}`);
+      const memBar  = document.getElementById(`mem-bar-${srv.server_id}`);
+      const diskBar = document.getElementById(`disk-bar-${srv.server_id}`);
+      if (!cpuBar) return;
+      // Valeurs texte
+      document.getElementById(`cpu-val-${srv.server_id}`).textContent  = srv.cpu    + '%';
+      document.getElementById(`mem-val-${srv.server_id}`).textContent  = srv.memory + '%';
+      document.getElementById(`disk-val-${srv.server_id}`).textContent = srv.disk   + '%';
+      const niEl = document.getElementById(`netin-${srv.server_id}`);
+      const noEl = document.getElementById(`netout-${srv.server_id}`);
+      if (niEl) niEl.textContent = srv.network_in;
+      if (noEl) noEl.textContent = srv.network_out;
+      // Barres
+      cpuBar.style.width   = srv.cpu    + '%';
+      memBar.style.width   = srv.memory + '%';
+      diskBar.style.width  = srv.disk   + '%';
+      cpuBar.className  = 'metric-bar-fill ' + colorClass(srv.cpu);
+      memBar.className  = 'metric-bar-fill ' + colorClass(srv.memory);
+      diskBar.className = 'metric-bar-fill ' + colorClass(srv.disk);
+    });
+  } catch(e) { console.warn('Refresh metrics failed:', e); }
+}
+
+// Lancement
+refreshMetrics();
+setInterval(refreshMetrics, 30000);
+</script>
+{% endblock %}

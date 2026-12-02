@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Utilisateurs{% endblock %}
+
+{% block body %}
+<div class="shell">
+    <div class="topbar">
+        <div>
+            <h1 class="title">Utilisateurs enregistres</h1>
+            <p class="subtitle">Liste des comptes disponibles dans l'application.</p>
+        </div>
+        <a class="button secondary" href="{% url 'dashboard' %}">Retour</a>
+    </div>
+
+    <div class="nav">
+        <a href="{% url 'export_users_csv' %}">Exporter en CSV</a>
+    </div>
+
+    <div class="panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom d'utilisateur</th>
+                    <th>Courriel</th>
+                    <th>Admin</th>
+                    <th>Date inscription</th>
+                    <th>Derniere connexion</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email|default:"-" }}</td>
+                        <td>{% if user.is_staff or user.is_superuser %}Oui{% else %}Non{% endif %}</td>
+                        <td>{{ user.date_joined }}</td>
+                        <td>{{ user.last_login|default:"Jamais" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">Aucun utilisateur trouve.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

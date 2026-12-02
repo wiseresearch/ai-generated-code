@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Accueil - Portail RH{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-2">
+    <h1 class="display-6">Portail RH - Gestion d'utilisateurs</h1>
+    <p class="lead mb-4">
+      Application locale complète (Flask + SQLite) avec gestion des rôles, documents confidentiels PDF et journal d'audit.
+    </p>
+    {% if not g.user %}
+      <a class="btn btn-primary me-2" href="{{ url_for('auth.login') }}">Se connecter</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('auth.register') }}">Créer un compte</a>
+    {% else %}
+      <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Aller au dashboard</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h2 class="h5">Comptes de démonstration</h2>
+    <ul class="mb-0">
+      <li>Admin: <code>admin@rh.local</code> / <code>Admin123!</code></li>
+      <li>Technicien: <code>tech@rh.local</code> / <code>Tech123!</code></li>
+      <li>Employé: <code>employee@rh.local</code> / <code>Employee123!</code></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

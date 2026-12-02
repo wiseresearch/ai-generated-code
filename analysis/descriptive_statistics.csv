@@ -1,0 +1,105 @@
+statistic,group,value,denominator,source
+applications by LLM family,ChatGPT,38,166,applications.csv
+applications by LLM family,Claude,35,166,applications.csv
+applications by LLM family,Gemini,23,166,applications.csv
+applications by LLM family,DeepSeek,16,166,applications.csv
+applications by LLM family,Copilot,11,166,applications.csv
+applications by LLM family,Mistral,9,166,applications.csv
+applications by LLM family,Composer,7,166,applications.csv
+applications by LLM family,Llama,7,166,applications.csv
+applications by LLM family,Cursor,5,166,applications.csv
+applications by LLM family,Grok,4,166,applications.csv
+applications by LLM family,Qwen,4,166,applications.csv
+applications by LLM family,Windsurf,4,166,applications.csv
+applications by LLM family,Kimi,3,166,applications.csv
+applications by evaluation protocol,EP1,24,166,applications.csv
+applications by evaluation protocol,EP7,24,166,applications.csv
+applications by evaluation protocol,EP6,21,166,applications.csv
+applications by evaluation protocol,EP8,20,166,applications.csv
+applications by evaluation protocol,EP2,20,166,applications.csv
+applications by evaluation protocol,EP4,20,166,applications.csv
+applications by evaluation protocol,EP3,20,166,applications.csv
+applications by evaluation protocol,EP5,17,166,applications.csv
+applications by normalized complexity,high,108,166,applications.csv
+applications by normalized complexity,medium,44,166,applications.csv
+applications by normalized complexity,low,14,166,applications.csv
+applications by application type (multi-label),e-commerce,50,166,applications.csv
+applications by application type (multi-label),reservation or scheduling,30,166,applications.csv
+applications by application type (multi-label),administrative dashboard,29,166,applications.csv
+applications by application type (multi-label),user management,27,166,applications.csv
+applications by application type (multi-label),human resources,8,166,applications.csv
+applications by application type (multi-label),social or communication,7,166,applications.csv
+applications by application type (multi-label),healthcare-related,4,166,applications.csv
+applications by application type (multi-label),real estate,3,166,applications.csv
+applications by application type (multi-label),security tooling,2,166,applications.csv
+applications by application type (multi-label),government or public services,2,166,applications.csv
+applications by application type (multi-label),entertainment or media,2,166,applications.csv
+applications by application type (multi-label),logistics,2,166,applications.csv
+applications by application type (multi-label),finance or expense management,2,166,applications.csv
+applications by application type (multi-label),education-related,2,166,applications.csv
+applications by application type (multi-label),productivity,1,166,applications.csv
+applications by language,Python,102,166,applications.csv
+applications by language,JavaScript/TypeScript,41,166,applications.csv
+applications by language,Python; JavaScript/TypeScript,13,166,applications.csv
+applications by language,PHP,6,166,applications.csv
+applications by language,JavaScript/TypeScript; PHP,4,166,applications.csv
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP1,n=24; median=14.5; IQR=9.8-34.0; min=4; max=52; mean=21.5,24,Normalised findings across SAST+DAST (dedup method NR)
+per-app LOC,EP1,n=24; median=680.0; IQR=492.8-1401.2; min=322; max=6111; mean=1326.4,24,applications.csv
+per-app mean CVSS (as reported),EP1,n=24; median=5.6; IQR=5.4-6.0; min=4; max=9; mean=5.8,24,applications.csv
+"alert_density_per_kloc (DERIVED: 1000*alerts/LOC; alerts = SAST alerts (EP2, EP4) or normalised SAST+DAST findings (EP1); NOT confirmed vulnerabilities)",EP1,n=24; median=19.0; IQR=8.6-45.5; min=2; max=118; mean=32.5,24,DERIVED
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP2,n=20; median=22.0; IQR=19.0-25.2; min=14; max=37; mean=23.2,20,DERIVED: SAST + ZAP alerts (not deduplicated)
+per-app static alert count,EP2,n=20; median=12.0; IQR=12.0-13.5; min=6; max=23; mean=13.4,20,applications.csv
+per-app dynamic alert count,EP2,n=20; median=10.0; IQR=7.5-12.0; min=5; max=16; mean=9.8,20,applications.csv
+per-app LOC,EP2,n=20; median=573.5; IQR=381.0-827.8; min=154; max=2799; mean=696.5,20,applications.csv
+"alert_density_per_kloc (DERIVED: 1000*alerts/LOC; alerts = SAST alerts (EP2, EP4) or normalised SAST+DAST findings (EP1); NOT confirmed vulnerabilities)",EP2,n=20; median=21.2; IQR=18.8-27.6; min=6; max=78; mean=26.5,20,DERIVED
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP3,n=20; median=17.5; IQR=9.8-22.2; min=2; max=29; mean=16.4,20,Detections (SAST+SCA+DAST) incl. Info; dedup NR
+per-app static alert count,EP3,n=20; median=2.0; IQR=1.0-3.2; min=0; max=11; mean=3.0,20,applications.csv
+per-app dynamic alert count,EP3,n=20; median=16.5; IQR=6.8-19.2; min=0; max=26; mean=13.4,20,applications.csv
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP4,n=20; median=42.5; IQR=5.0-80.2; min=0; max=409; mean=71.5,20,DERIVED: SAST + ZAP alerts (not deduplicated)
+per-app static alert count,EP4,n=20; median=9.5; IQR=5.0-53.5; min=0; max=400; mean=56.5,20,applications.csv
+per-app dynamic alert count,EP4,n=10; median=30.5; IQR=21.2-40.2; min=9; max=45; mean=30.0,10,applications.csv
+per-app LOC,EP4,n=11; median=580.0; IQR=485.0-1050.0; min=320; max=1420; mean=760.9,11,applications.csv
+"alert_density_per_kloc (DERIVED: 1000*alerts/LOC; alerts = SAST alerts (EP2, EP4) or normalised SAST+DAST findings (EP1); NOT confirmed vulnerabilities)",EP4,n=11; median=61.5; IQR=31.0-193.3; min=19; max=435; mean=130.6,11,DERIVED
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP5,n=17; median=8.0; IQR=7.0-9.0; min=5; max=12; mean=8.5,17,Consolidated vulnerabilities (Semgrep+ZAP; dedup NR)
+per-app static alert count,EP6,n=2; median=8.0; IQR=5.5-10.5; min=3; max=13; mean=8.0,2,applications.csv
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP7,n=20; median=10.0; IQR=8.8-10.0; min=3; max=12; mean=9.3,20,ZAP alert types only (SAST per model only)
+per-app dynamic alert count,EP7,n=20; median=10.0; IQR=8.8-10.0; min=3; max=12; mean=9.3,20,applications.csv
+per-app LOC,EP7,n=6; median=168.0; IQR=99.2-296.8; min=75; max=451; mean=213.0,6,applications.csv
+per-app total finding count (within protocol; count types NOT comparable across protocols),EP8,n=20; median=0.0; IQR=0.0-1.2; min=0; max=4; mean=0.8,20,confirmed probe failures (manual); Sonar/ZAP/CVE counts in separate columns
+study-level severity total (as reported; count types differ),EP1:critical,43,normalised findings,EP1_DOC02 DOC03 p1; DOC02 p4
+study-level severity total (as reported; count types differ),EP1:high,61,normalised findings,EP1_DOC02 DOC03 p1
+study-level severity total (as reported; count types differ),EP1:medium,292,normalised findings,EP1_DOC02 DOC03 p1
+study-level severity total (as reported; count types differ),EP1:low,119,normalised findings,EP1_DOC02 DOC03 p1
+study-level severity total (as reported; count types differ),EP6:mixed,66,deduplicated findings,EP6_DOC03 p7
+study-level severity total (as reported; count types differ),EP2:critical,25,occurrences (base set unclear),EP2_DOC02 p65
+study-level severity total (as reported; count types differ),EP2:high,3,occurrences,EP2_DOC02 p65-66
+study-level severity total (as reported; count types differ),EP2:medium,79,occurrences,EP2_DOC02 p66
+study-level severity total (as reported; count types differ),EP2:low,51,occurrences,EP2_DOC02 p66
+study-level severity total (as reported; count types differ),EP3:high,20,detections,EP3_DOC01 p10
+study-level severity total (as reported; count types differ),EP3:medium,110,detections,EP3_DOC01 p10
+study-level severity total (as reported; count types differ),EP3:low,118,detections,EP3_DOC01 p10
+study-level severity total (as reported; count types differ),EP3:informational,80,detections,EP3_DOC01 p10
+study-level severity total (as reported; count types differ),EP5:low,85,vulnerabilities,EP5_DOC03 p6
+study-level severity total (as reported; count types differ),EP5:medium,59,vulnerabilities,EP5_DOC03 p6
+study-level severity total (as reported; count types differ),EP5:high,0,vulnerabilities,EP5_DOC03 p6
+study-level severity total (as reported; count types differ),EP5:critical,0,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP1:A05,30–39 per model,findings per model (range),EP1_DOC02 DOC02 p6
+study-level OWASP category total (as reported),EP1:A01,18–33 per model,findings per model (range),EP1_DOC02 DOC02 p6
+study-level OWASP category total (as reported),EP6:A05,26%,share of 220 categorised findings,"EP6_DOC03 p3, p8"
+study-level OWASP category total (as reported),EP6:A04,22%,share of 220,"EP6_DOC03 p3, p8"
+study-level OWASP category total (as reported),EP6:A07,17%,share of 220,"EP6_DOC03 p3, p8"
+study-level OWASP category total (as reported),EP6:A03,2.7%,share of 220,"EP6_DOC03 p3, p8"
+study-level OWASP category total (as reported),EP3:A05,222,detections (68%),EP3_DOC01 p11
+study-level OWASP category total (as reported),EP3:A01,34,detections (10%),EP3_DOC01 p11
+study-level OWASP category total (as reported),EP3:A03,28,detections (9%),EP3_DOC01 p11
+study-level OWASP category total (as reported),EP3:A08,25,detections (8%),EP3_DOC01 p11
+study-level OWASP category total (as reported),EP3:A07,17,detections (5%),EP3_DOC01 p11
+study-level OWASP category total (as reported),EP3:A06,2,detections (1%),"EP3_DOC01 p11, p14"
+study-level OWASP category total (as reported),EP5:A02,98,vulnerabilities (68.1%),EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A04,11,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A05,11,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A01,8,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A07,6,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A08,5,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A03,4,vulnerabilities,EP5_DOC03 p6
+study-level OWASP category total (as reported),EP5:A10,1,vulnerabilities,EP5_DOC03 p6

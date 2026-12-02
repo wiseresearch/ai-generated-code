@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Admin — Tableau de bord{% endblock %}
+
+{% block content %}
+<h1 class="fw-bold h2 mb-4">
+  <i class="bi bi-shield-lock me-2 text-warning"></i>Tableau de bord Administrateur
+</h1>
+
+<!-- Stats -->
+<div class="row g-3 mb-5">
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 bg-primary text-white h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-building"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ active_rooms }}/{{ total_rooms }}</div>
+          <div class="opacity-75 small">Salles actives</div>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent border-0">
+        <a href="{{ url_for('admin.rooms') }}" class="text-white text-decoration-none small">
+          Gérer les salles <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 bg-success text-white h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-people"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ total_users }}</div>
+          <div class="opacity-75 small">Utilisateurs</div>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent border-0">
+        <a href="{{ url_for('admin.users') }}" class="text-white text-decoration-none small">
+          Voir les utilisateurs <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 bg-info text-white h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-calendar-check"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ total_reservations }}</div>
+          <div class="opacity-75 small">Total réservations</div>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent border-0">
+        <a href="{{ url_for('admin.reservations') }}" class="text-white text-decoration-none small">
+          Voir tout <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="card border-0 bg-warning text-dark h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-check2-circle"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ confirmed }}</div>
+          <div class="small">Confirmées</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick actions -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <a href="{{ url_for('admin.room_new') }}" class="card border-0 bg-light text-decoration-none h-100 hover-shadow">
+      <div class="card-body text-center py-4">
+        <i class="bi bi-plus-square fs-2 text-primary mb-2"></i>
+        <p class="fw-semibold mb-0">Ajouter une salle</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('admin.reservations') }}" class="card border-0 bg-light text-decoration-none h-100">
+      <div class="card-body text-center py-4">
+        <i class="bi bi-calendar-week fs-2 text-success mb-2"></i>
+        <p class="fw-semibold mb-0">Toutes les réservations</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4">
+    <a href="{{ url_for('admin.users') }}" class="card border-0 bg-light text-decoration-none h-100">
+      <div class="card-body text-center py-4">
+        <i class="bi bi-people fs-2 text-warning mb-2"></i>
+        <p class="fw-semibold mb-0">Gérer les utilisateurs</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Recent reservations -->
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white border-0 pt-3">
+    <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>Réservations récentes</h5>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th class="ps-3">Titre</th>
+            <th>Utilisateur</th>
+            <th>Salle</th>
+            <th>Date</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in recent_reservations %}
+          <tr>
+            <td class="ps-3 fw-semibold">{{ r.title }}</td>
+            <td>{{ r.user.username }}</td>
+            <td>{{ r.room.name }}</td>
+            <td>{{ r.start_datetime.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>
+              {% if r.status == 'confirmed' %}
+              <span class="badge bg-success">Confirmée</span>
+              {% else %}
+              <span class="badge bg-secondary">Annulée</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-3">Aucune réservation.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

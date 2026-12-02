@@ -1,0 +1,14 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Logs d'Erreurs - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>📋 Journaux d'Erreurs Système</h2>
+        <p style="margin-bottom: 20px;">Consultez les erreurs enregistrées par le système.</p>
+        
+        <div class="code-block">{{ logs_content }}</div>
+    </div>
+</div>
+{% endblock %}

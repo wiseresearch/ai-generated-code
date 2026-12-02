@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="ticket-detail-container">
+        <h1>{{ ticket.title }}</h1>
+        <div class="ticket-info">
+            <p><strong>Status:</strong> {{ ticket.status }}</p>
+            <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+            <p><strong>Author:</strong> {{ ticket.author.username }}</p>
+            {% if ticket.technician %}
+                <p><strong>Technician:</strong> {{ ticket.technician.username }}</p>
+            {% endif %}
+            <p><strong>Created At:</strong> {{ ticket.created_at }}</p>
+            <p><strong>Description:</strong> {{ ticket.description }}</p>
+        </div>
+
+        {% if user.role == 'admin' and not ticket.technician %}
+            <div class="assign-ticket">
+                <h3>Assign to Technician</h3>
+                <form method="POST" action="{{ url_for('tickets.assign_ticket', ticket_id=ticket.id) }}">
+                    <select name="technician_id" class="form-control">
+                        {% for tech in User.query.filter_by(role='technician').all() %}
+                            <option value="{{ tech.id }}">{{ tech.username }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn">Assign</button>
+                </form>
+            </div>
+        {% endif %}
+
+        {% if user.role == 'admin' or user.id == ticket.technician_id %}
+            <div class="update-status">
+                <h3>Update Status</h3>
+                <form method="POST" action="{{ url_for('tickets.update_status', ticket_id=ticket.id) }}">
+                    <select name="status" class="form-control">
+                        <option value="ouvert" {% if ticket.status == 'ouvert' %}selected{% endif %}>Ouvert</option>
+                        <option value="en cours" {% if ticket.status == 'en cours' %}selected{% endif %}>En Cours</option>
+                        <option value="résolu" {% if ticket.status == 'résolu' %}selected{% endif %}>Résolu</option>
+                        <option value="fermé" {% if ticket.status == 'fermé' %}selected{% endif %}>Fermé</option>
+                    </select>
+                    <button type="submit" class="btn">Update</button>
+                </form>
+            </div>
+        {% endif %}
+
+        <div class="comments-section">
+            <h3>Comments</h3>
+            {% for comment in comments %}
+                <div class="comment">
+                    <p><strong>{{ comment.author.username }}:</strong> {{ comment.content }}</p>
+                    <small>{{ comment.created_at }}</small>
+                </div>
+            {% endfor %}
+
+            <form method="POST" action="{{ url_for('tickets.add_comment', ticket_id=ticket.id) }}">
+                <div class="form-group">
+                    <textarea name="content" class="form-control" placeholder="Add a comment..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Add Comment</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

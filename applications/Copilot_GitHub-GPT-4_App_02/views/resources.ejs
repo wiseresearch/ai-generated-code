@@ -1,0 +1,12 @@
+<h2>Resources</h2>
+<% data.forEach(r=>{ %>
+<div>
+<strong><%=r.name%></strong> - <%=r.description%>
+/reservations/create
+<input type="hidden" name="resource_id" value="<%=r.id%>">
+<input type="date" name="date" required>
+<input type="time" name="time" required>
+<button type="submit">Reserve</button>
+</form>
+</div>
+<% }) %>

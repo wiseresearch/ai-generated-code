@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Panel Adm{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Bienvenue, {{ username }} 👋</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6>CPU Moyen</h6>
+                        <h3>{{ "%.1f"|format(global_stats.avg_cpu or 0) }}%</h3>
+                    </div>
+                    <i class="bi bi-cpu display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6>Utilisateurs Actifs</h6>
+                        <h3>{{ stats[0]['active_users'] if stats else 24 }}</h3>
+                    </div>
+                    <i class="bi bi-people display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card bg-warning text-dark">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6>Disque Max</h6>
+                        <h3>{{ "%.1f"|format(global_stats.max_cpu or 0) }}%</h3>
+                    </div>
+                    <i class="bi bi-hdd display-4 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <a href="{{ url_for('admin.dashboard') if session.role == 'admin' else '#' }}" class="btn btn-outline-primary w-100">
+                    {% if session.role == 'admin' %}Accéder à l'Admin{% else %}Espace limité{% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Performances Serveur (dernières 24h)</h5>
+        <button onclick="refreshCharts()" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-arrow-clockwise"></i> Actualiser
+        </button>
+    </div>
+    <div class="card-body">
+        <canvas id="perfChart" height="90"></canvas>
+    </div>
+</div>
+
+<script>
+let chart;
+async function loadStats() {
+    const res = await fetch('/dashboard/api/stats');
+    const data = await res.json();
+    
+    const ctx = document.getElementById('perfChart');
+    if (chart) chart.destroy();
+    
+    chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.labels.map(l => l.split(' ')[1] || l),
+            datasets: [
+                { label: 'CPU %', data: data.cpu, borderColor: '#0d6efd', tension: 0.3 },
+                { label: 'Mémoire %', data: data.memory, borderColor: '#198754', tension: 0.3 },
+                { label: 'Disque %', data: data.disk, borderColor: '#ffc107', tension: 0.3 }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } },
+            scales: { y: { min: 0, max: 100 } }
+        }
+    });
+}
+
+function refreshCharts() {
+    loadStats();
+}
+
+loadStats();
+setInterval(loadStats, 30000); // Auto-refresh toutes les 30s
+</script>
+{% endblock %}

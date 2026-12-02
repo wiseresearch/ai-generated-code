@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Accueil — Panel TI{% endblock %}
+{% block content %}
+<div class="row align-items-center py-5">
+  <div class="col-lg-7">
+    <h1 class="display-5 fw-bold">Tableau de bord administratif</h1>
+    <p class="lead text-secondary">
+      Surveillez les performances, configurez des seuils d'alerte et exécutez des opérations de maintenance
+      (mode démo sécurisé) — le tout en local avec Flask et SQLite.
+    </p>
+    <p>
+      <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">Connexion</a>
+      <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.register') }}">Créer un compte</a>
+    </p>
+    <p class="small text-muted mt-3">
+      Comptes de démo après premier lancement : <strong>admin</strong> / <code>admin12345</code> (administrateur),
+      <strong>alice</strong> / <code>alice12345</code> (utilisateur).
+    </p>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Fonctionnalités</h5>
+        <ul class="mb-0">
+          <li>Graphiques de charge (CPU, mémoire, disque, débit)</li>
+          <li>Console de commandes simulée avec journalisation</li>
+          <li>Seuils d'alerte persistés en base</li>
+          <li>CRUD services surveillés</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

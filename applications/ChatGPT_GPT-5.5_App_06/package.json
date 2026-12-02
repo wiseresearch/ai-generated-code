@@ -1,0 +1,22 @@
+{
+  "name": "reseau-social-interne",
+  "version": "1.0.0",
+  "description": "Application web de reseau social interne avec Node.js, Express et SQLite.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0",
+    "multer": "^2.2.0",
+    "sanitize-html": "^2.13.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

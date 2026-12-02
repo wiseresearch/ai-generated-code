@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-sm-11 col-md-8 col-lg-6 col-xl-5">
+
+    <div class="text-center mb-4 mt-3">
+      <div style="font-size:3rem;color:var(--primary);"><i class="bi bi-person-plus-fill"></i></div>
+      <h2 class="fw-bold mt-1">Créer un compte</h2>
+      <p class="text-muted">Les nouveaux comptes sont créés avec le rôle Employé.</p>
+    </div>
+
+    <div class="card p-4 p-md-5">
+      {% if errors %}
+        <div class="alert alert-danger mb-3">
+          <strong><i class="bi bi-exclamation-triangle-fill me-2"></i>Erreurs :</strong>
+          <ul class="mb-0 mt-1 ps-3">
+            {% for err in errors %}<li>{{ err }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <form method="POST" novalidate id="registerForm">
+        <div class="row g-3">
+          <div class="col-6">
+            <label for="first_name" class="form-label">Prénom <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="first_name" name="first_name"
+                   value="{{ form_data.get('first_name','') }}" required maxlength="64" />
+          </div>
+          <div class="col-6">
+            <label for="last_name" class="form-label">Nom <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="last_name" name="last_name"
+                   value="{{ form_data.get('last_name','') }}" required maxlength="64" />
+          </div>
+
+          <div class="col-12">
+            <label for="username" class="form-label">
+              Nom d'utilisateur <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-at"></i></span>
+              <input type="text" class="form-control" id="username" name="username"
+                     value="{{ form_data.get('username','') }}"
+                     required minlength="3" maxlength="64"
+                     pattern="[a-zA-Z0-9_-]+"
+                     title="Lettres, chiffres, tirets et underscores uniquement" />
+            </div>
+            <div class="form-text">3–64 caractères, lettres/chiffres/tirets.</div>
+          </div>
+
+          <div class="col-12">
+            <label for="email" class="form-label">
+              Adresse e-mail <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" class="form-control" id="email" name="email"
+                     value="{{ form_data.get('email','') }}" required />
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="password" class="form-label">
+              Mot de passe <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" class="form-control" id="password" name="password"
+                     required minlength="6" autocomplete="new-password"
+                     placeholder="Minimum 6 caractères" />
+              <button type="button" class="btn btn-outline-secondary" id="togglePwd1" tabindex="-1">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <!-- Barre de force du mot de passe -->
+            <div class="progress mt-1" style="height:4px;">
+              <div class="progress-bar" id="pwdStrengthBar" style="width:0;transition:width .3s;"></div>
+            </div>
+            <div class="form-text" id="pwdStrengthText"></div>
+          </div>
+
+          <div class="col-12">
+            <label for="password2" class="form-label">
+              Confirmer le mot de passe <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              <input type="password" class="form-control" id="password2" name="password2"
+                     required minlength="6" autocomplete="new-password" />
+            </div>
+            <div class="form-text text-danger d-none" id="pwdMismatch">
+              Les mots de passe ne correspondent pas.
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-4">
+          <i class="bi bi-person-check me-2"></i>Créer mon compte
+        </button>
+      </form>
+
+      <hr class="my-4" />
+      <p class="text-center text-muted small mb-0">
+        Déjà inscrit ?
+        <a href="{{ url_for('auth.login') }}" class="fw-semibold">Se connecter</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Toggle password
+  document.getElementById('togglePwd1').addEventListener('click', () => {
+    const p = document.getElementById('password');
+    const i = document.getElementById('togglePwd1').querySelector('i');
+    p.type = p.type === 'password' ? 'text' : 'password';
+    i.className = p.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+  });
+
+  // Password strength indicator
+  const pwdInput = document.getElementById('password');
+  const bar = document.getElementById('pwdStrengthBar');
+  const txt = document.getElementById('pwdStrengthText');
+  pwdInput.addEventListener('input', () => {
+    const v = pwdInput.value;
+    let score = 0;
+    if (v.length >= 6)  score++;
+    if (v.length >= 10) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^a-zA-Z0-9]/.test(v)) score++;
+    const levels = [
+      [0,   '#ef4444', ''],
+      [20,  '#ef4444', 'Très faible'],
+      [40,  '#f59e0b', 'Faible'],
+      [60,  '#eab308', 'Moyen'],
+      [80,  '#84cc16', 'Fort'],
+      [100, '#22c55e', 'Très fort'],
+    ];
+    const [pct, color, label] = levels[score] || levels[0];
+    bar.style.width = pct + '%';
+    bar.style.background = color;
+    txt.textContent = label;
+    txt.style.color = color;
+  });
+
+  // Password match check
+  document.getElementById('password2').addEventListener('input', () => {
+    const match = document.getElementById('password').value ===
+                  document.getElementById('password2').value;
+    document.getElementById('pwdMismatch').classList.toggle('d-none', match);
+  });
+
+  // Client-side final validation
+  document.getElementById('registerForm').addEventListener('submit', e => {
+    const p1 = document.getElementById('password').value;
+    const p2 = document.getElementById('password2').value;
+    if (p1 !== p2) {
+      e.preventDefault();
+      document.getElementById('pwdMismatch').classList.remove('d-none');
+    }
+  });
+</script>
+{% endblock %}

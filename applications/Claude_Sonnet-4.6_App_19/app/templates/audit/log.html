@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block title %}Journal d'audit{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="page-title mb-0">
+      <i class="bi bi-journal-text me-2 text-primary"></i>Journal d'audit
+    </h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Accueil</a></li>
+      <li class="breadcrumb-item active">Journal d'audit</li>
+    </ol></nav>
+  </div>
+  <div>
+    <span class="badge text-bg-warning px-3 py-2">
+      <i class="bi bi-shield-lock me-1"></i>Accès Administrateur
+    </span>
+  </div>
+</div>
+
+<!-- Filtres -->
+<div class="card mb-3">
+  <div class="card-body py-2">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-12 col-md-4">
+        <label class="form-label small mb-1">Action</label>
+        <select class="form-select form-select-sm" name="action">
+          <option value="">Toutes les actions</option>
+          {% for key in action_choices %}
+            <option value="{{ key }}" {% if action_filter == key %}selected{% endif %}>
+              {{ action_labels[key][0] }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label small mb-1">Utilisateur concerné</label>
+        <select class="form-select form-select-sm" name="user_id">
+          <option value="">Tous les utilisateurs</option>
+          {% for u in users_list %}
+            <option value="{{ u.id }}" {% if user_filter == u.id|string %}selected{% endif %}>
+              {{ u.full_name }} (@{{ u.username }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-12 col-md-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm flex-fill">Filtrer</button>
+        <a href="{{ url_for('audit.audit_log') }}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-x-lg"></i>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Tableau des logs -->
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <span><i class="bi bi-list-ul me-2"></i>{{ logs.total }} entrée{{ 's' if logs.total != 1 }}</span>
+    <small class="text-muted">Page {{ logs.page }}/{{ logs.pages }}</small>
+  </div>
+
+  {% if decoded_logs %}
+  <div class="table-responsive">
+    <table class="table table-hover table-sm mb-0">
+      <thead>
+        <tr>
+          <th style="width:160px;">Date / Heure</th>
+          <th style="width:140px;">Action</th>
+          <th>Effectuée par</th>
+          <th>Utilisateur cible</th>
+          <th>Détails</th>
+          <th class="d-none d-lg-table-cell" style="width:130px;">Adresse IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in decoded_logs %}
+        {% set log = item.log %}
+        {% set details = item.details %}
+        <tr>
+          <td class="text-muted small text-nowrap">
+            {{ log.timestamp.strftime('%d/%m/%Y') }}<br>
+            <span style="font-size:.7rem;">{{ log.timestamp.strftime('%H:%M:%S') }}</span>
+          </td>
+          <td>
+            <span class="badge text-bg-{{ log.action_color }}">{{ log.action_label }}</span>
+          </td>
+          <td>
+            {% if log.performed_by %}
+              <a href="{{ url_for('users.view_user', user_id=log.performed_by.id) }}"
+                 class="text-decoration-none small fw-semibold">
+                {{ log.performed_by.full_name }}
+              </a>
+              <div class="text-muted" style="font-size:.7rem;">@{{ log.performed_by.username }}</div>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if log.target_user %}
+              <a href="{{ url_for('users.view_user', user_id=log.target_user.id) }}"
+                 class="text-decoration-none small">
+                {{ log.target_user.full_name }}
+              </a>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if details %}
+              {% if details.get('changes') %}
+                <ul class="mb-0 ps-3 small">
+                  {% for change in details.changes %}
+                    <li>
+                      <code>{{ change.field }}</code> :
+                      <span class="text-danger text-decoration-line-through">{{ change.old or '—' }}</span>
+                      →
+                      <span class="text-success fw-semibold">{{ change.new or '—' }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% elif details.get('info') %}
+                <span class="text-muted small">{{ details.info }}</span>
+              {% elif details.get('filename') %}
+                <span class="text-muted small">
+                  <i class="bi bi-file-earmark-pdf text-danger me-1"></i>{{ details.filename }}
+                  {% if details.get('type') %}<span class="badge text-bg-light text-dark border ms-1">{{ details.type }}</span>{% endif %}
+                </span>
+              {% else %}
+                <code class="small">{{ log.details | truncate(80) }}</code>
+              {% endif %}
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td class="d-none d-lg-table-cell text-muted small font-monospace">
+            {{ log.ip_address or '—' }}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="bi bi-journal-x"></i>
+      Aucune entrée dans le journal pour ces critères.
+    </div>
+  {% endif %}
+
+  <!-- Pagination -->
+  {% if logs.pages > 1 %}
+  <div class="card-footer d-flex justify-content-center">
+    <nav><ul class="pagination pagination-sm mb-0">
+      <li class="page-item {% if not logs.has_prev %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('audit.audit_log', page=logs.prev_num, action=action_filter, user_id=user_filter) }}">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      {% for p in logs.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}
+          <li class="page-item {% if p == logs.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('audit.audit_log', page=p, action=action_filter, user_id=user_filter) }}">{{ p }}</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% endif %}
+      {% endfor %}
+      <li class="page-item {% if not logs.has_next %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('audit.audit_log', page=logs.next_num, action=action_filter, user_id=user_filter) }}">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+    </ul></nav>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Légende -->
+<div class="card mt-3">
+  <div class="card-body py-3">
+    <p class="section-label mb-2">Légende des actions</p>
+    <div class="d-flex flex-wrap gap-2">
+      {% for key, (label, color) in action_labels.items() %}
+        <span class="badge text-bg-{{ color }}">{{ label }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

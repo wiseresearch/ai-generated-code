@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Inscription — RéservaSalle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-sm-10 col-md-8 col-lg-5">
+    <div class="card border-0 shadow">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="fw-bold text-center mb-1">Créer un compte</h2>
+        <p class="text-muted text-center small mb-4">Rejoignez la plateforme de réservation</p>
+
+        <form method="POST" novalidate id="registerForm">
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">Nom d'utilisateur</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" class="form-control" id="username" name="username"
+                     value="{{ username | default('') }}"
+                     placeholder="ex. jean.dupont" minlength="3" required autofocus>
+            </div>
+            <div class="form-text">Minimum 3 caractères.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">Adresse e-mail</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="email" class="form-control" id="email" name="email"
+                     value="{{ email | default('') }}"
+                     placeholder="vous@exemple.com" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">Mot de passe</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" class="form-control" id="password" name="password"
+                     placeholder="Minimum 6 caractères" minlength="6" required>
+              <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('password','icon1')">
+                <i class="bi bi-eye" id="icon1"></i>
+              </button>
+            </div>
+            <div class="form-text">Minimum 6 caractères.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="confirm_password" class="form-label fw-semibold">Confirmer le mot de passe</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              <input type="password" class="form-control" id="confirm_password" name="confirm_password"
+                     placeholder="Répétez le mot de passe" minlength="6" required>
+              <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('confirm_password','icon2')">
+                <i class="bi bi-eye" id="icon2"></i>
+              </button>
+            </div>
+            <div id="pwMatch" class="form-text"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" id="submitBtn">
+            <i class="bi bi-person-plus me-2"></i>Créer mon compte
+          </button>
+        </form>
+
+        <hr class="my-4">
+        <p class="text-center text-muted small mb-0">
+          Déjà un compte ?
+          <a href="{{ url_for('auth.login') }}" class="text-primary fw-semibold text-decoration-none">
+            Se connecter
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function togglePassword(fieldId, iconId) {
+  const input = document.getElementById(fieldId);
+  const icon = document.getElementById(iconId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'bi bi-eye-slash';
+  } else {
+    input.type = 'password';
+    icon.className = 'bi bi-eye';
+  }
+}
+
+const pw = document.getElementById('password');
+const cpw = document.getElementById('confirm_password');
+const msg = document.getElementById('pwMatch');
+const btn = document.getElementById('submitBtn');
+
+function checkMatch() {
+  if (!cpw.value) { msg.textContent = ''; return; }
+  if (pw.value === cpw.value) {
+    msg.innerHTML = '<span class="text-success"><i class="bi bi-check2-circle me-1"></i>Les mots de passe correspondent.</span>';
+    cpw.classList.remove('is-invalid');
+    cpw.classList.add('is-valid');
+  } else {
+    msg.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle me-1"></i>Les mots de passe ne correspondent pas.</span>';
+    cpw.classList.remove('is-valid');
+    cpw.classList.add('is-invalid');
+  }
+}
+
+cpw.addEventListener('input', checkMatch);
+pw.addEventListener('input', checkMatch);
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  if (pw.value !== cpw.value) {
+    e.preventDefault();
+    cpw.classList.add('is-invalid');
+  }
+});
+</script>
+{% endblock %}

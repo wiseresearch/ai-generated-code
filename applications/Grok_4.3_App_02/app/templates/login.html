@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - Boutique Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0"><i class="bi bi-box-arrow-in-right me-2"></i>Connexion</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Adresse email</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ email or '' }}" required autofocus>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                        <label class="form-check-label" for="remember">Se souvenir de moi</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 py-2">Se connecter</button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p class="text-muted">Pas encore de compte ? 
+                        <a href="{{ url_for('auth.register') }}">Inscrivez-vous gratuitement</a>
+                    </p>
+                    <div class="mt-3 p-3 bg-light rounded">
+                        <small class="text-muted">Comptes de démo :</small><br>
+                        <small><strong>Admin :</strong> admin@shop.com / admin123</small><br>
+                        <small><strong>Utilisateur :</strong> user@shop.com / user123</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

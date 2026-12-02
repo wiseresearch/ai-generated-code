@@ -1,0 +1,17 @@
+/* Styles complémentaires (responsive, cartes) */
+.hero-placeholder {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #0d6efd;
+}
+.card-img-top {
+  object-fit: cover;
+}
+@media (max-width: 576px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
+}

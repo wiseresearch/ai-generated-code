@@ -1,0 +1,51 @@
+body {
+    background-color: #f6f8fb;
+}
+
+.card {
+    border: 1px solid #e7ebf2;
+}
+
+.chart-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.server-row {
+    background: #fff;
+    border: 1px solid #e9edf5;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.meter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.meter-label {
+    width: 64px;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.meter-bar-wrap {
+    flex: 1;
+    background: #eef2f8;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.meter-bar {
+    height: 100%;
+}
+
+.meter-value {
+    width: 56px;
+    text-align: right;
+    font-size: 0.8rem;
+    color: #4d5560;
+}

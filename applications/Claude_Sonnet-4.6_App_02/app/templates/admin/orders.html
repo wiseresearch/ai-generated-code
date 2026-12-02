@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Commandes{% endblock %}
+{% block content %}
+<div class="container-fluid py-4 px-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <a href="{{ url_for('admin.dashboard') }}" class="text-muted text-decoration-none small">
+        <i class="bi bi-arrow-left me-1"></i>Dashboard
+      </a>
+      <h3 class="fw-bold mb-0 mt-1">Gestion des commandes</h3>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('admin.orders') }}"
+       class="btn btn-sm {{ 'btn-dark' if not current_status else 'btn-outline-secondary' }}">
+      Toutes
+    </a>
+    {% for s in ['en attente','confirmée','expédiée','livrée','annulée'] %}
+    <a href="{{ url_for('admin.orders', status=s) }}"
+       class="btn btn-sm {{ 'btn-dark' if current_status == s else 'btn-outline-secondary' }}">
+      {{ s|capitalize }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th class="ps-4">#</th><th>Client</th><th>Articles</th>
+              <th class="text-end">Total</th><th class="text-center">Statut</th>
+              <th>Livraison</th><th>Date</th><th class="text-center">Modifier</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            {% set bc, bl = order.status_badge %}
+            <tr>
+              <td class="ps-4 fw-bold">{{ order.id }}</td>
+              <td>
+                <div class="fw-semibold">{{ order.user.full_name }}</div>
+                <div class="text-muted small">{{ order.user.email }}</div>
+              </td>
+              <td class="small text-muted">
+                {% for item in order.items %}
+                <div>{{ item.product_name }} × {{ item.quantity }}</div>
+                {% endfor %}
+              </td>
+              <td class="text-end fw-bold text-primary">{{ order.formatted_total }}</td>
+              <td class="text-center"><span class="badge bg-{{ bc }}">{{ bl }}</span></td>
+              <td class="small text-muted">{{ order.shipping_name }}<br>{{ order.shipping_zip }} {{ order.shipping_city }}</td>
+              <td class="small text-muted">{{ order.created_at.strftime('%d/%m/%Y') }}</td>
+              <td class="text-center">
+                <form action="{{ url_for('admin.update_order_status', oid=order.id) }}" method="post"
+                      class="d-flex justify-content-center gap-1">
+                  <select name="status" class="form-select form-select-sm" style="width:auto;">
+                    {% for s in ['en attente','confirmée','expédiée','livrée','annulée'] %}
+                    <option {{ 'selected' if order.status == s }}>{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check"></i></button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="text-center text-muted py-5">Aucune commande.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <nav class="mt-4 d-flex justify-content-center">
+    <ul class="pagination">
+      {% if pagination.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.orders', page=pagination.prev_num, status=current_status) }}">
+          <i class="bi bi-chevron-left"></i></a>
+      </li>
+      {% endif %}
+      {% for p in pagination.iter_pages() %}{% if p %}
+      <li class="page-item {{ 'active' if p == pagination.page }}">
+        <a class="page-link" href="{{ url_for('admin.orders', page=p, status=current_status) }}">{{ p }}</a>
+      </li>
+      {% endif %}{% endfor %}
+      {% if pagination.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.orders', page=pagination.next_num, status=current_status) }}">
+          <i class="bi bi-chevron-right"></i></a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

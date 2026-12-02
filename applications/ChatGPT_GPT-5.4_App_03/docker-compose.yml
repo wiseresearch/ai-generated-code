@@ -1,0 +1,39 @@
+name: projetc-current
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: meeting_platform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      APP_ENV: development
+      APP_URL: http://localhost:8001
+      FRONTEND_URL: http://localhost:5173
+      SESSION_NAME: meeting_platform_session
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: meeting_platform
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend:/app
+
+volumes:
+  postgres_data:

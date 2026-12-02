@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="dashboard-container">
+        <h1>Admin Dashboard</h1>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p>{{ total_users }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Tickets</h3>
+                <p>{{ total_tickets }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Open Tickets</h3>
+                <p>{{ open_tickets }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>In Progress Tickets</h3>
+                <p>{{ in_progress_tickets }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Resolved Tickets</h3>
+                <p>{{ resolved_tickets }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Closed Tickets</h3>
+                <p>{{ closed_tickets }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Critical Tickets</h3>
+                <p>{{ critical_tickets }}</p>
+            </div>
+        </div>
+        <div class="technician-stats">
+            <h2>Tickets by Technician</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technician</th>
+                        <th>Tickets Assigned</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tech in tickets_by_technician %}
+                        <tr>
+                            <td>{{ tech.technician }}</td>
+                            <td>{{ tech.count }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

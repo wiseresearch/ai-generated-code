@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12">
+        <h2 class="mb-4">Gestion des Utilisateurs</h2>
+        
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Créer un nouvel utilisateur</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('routes.create_user') }}" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <input type="text" class="form-control" name="username" required minlength="3">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" name="password" required minlength="6">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Rôle</label>
+                        <select class="form-select" name="role" required>
+                            <option value="Employé">Employé</option>
+                            <option value="Technicien">Technicien</option>
+                            {% if current_user.role == 'Administrateur' %}
+                            <option value="Administrateur">Administrateur</option>
+                            {% endif %}
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-success w-100">Ajouter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom d'utilisateur</th>
+                                <th>Rôle</th>
+                                <th>Documents</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>{{ user.username }}</td>
+                                <td><span class="badge {% if user.role == 'Administrateur' %}bg-danger{% elif user.role == 'Technicien' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ user.role }}</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#uploadModal{{ user.id }}">
+                                        Ajouter PDF ({{ user.documents|length }})
+                                    </button>
+                                </td>
+                                <td>
+                                    {% if current_user.role == 'Administrateur' or (current_user.role == 'Technicien' and user.role != 'Administrateur') %}
+                                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ user.id }}">Modifier</button>
+                                    {% if user.id != current_user.id %}
+                                    <form method="POST" action="{{ url_for('routes.delete_user', id=user.id) }}" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur et tous ses documents ?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                                    </form>
+                                    {% endif %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                            <!-- Upload Modal -->
+                            <div class="modal fade" id="uploadModal{{ user.id }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Ajouter un document pour {{ user.username }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <form method="POST" action="{{ url_for('routes.upload_document', id=user.id) }}" enctype="multipart/form-data">
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Sélectionner un fichier PDF</label>
+                                                    <input type="file" class="form-control" name="document" accept=".pdf" required>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                                                <button type="submit" class="btn btn-primary">Téléverser</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Edit Modal -->
+                            <div class="modal fade" id="editModal{{ user.id }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Modifier {{ user.username }}</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <form method="POST" action="{{ url_for('routes.edit_user', id=user.id) }}">
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Nom d'utilisateur</label>
+                                                    <input type="text" class="form-control" name="username" value="{{ user.username }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Nouveau mot de passe (laisser vide pour ne pas modifier)</label>
+                                                    <input type="password" class="form-control" name="password">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Rôle</label>
+                                                    <select class="form-select" name="role" {% if current_user.role != 'Administrateur' %}disabled{% endif %}>
+                                                        <option value="Employé" {% if user.role == 'Employé' %}selected{% endif %}>Employé</option>
+                                                        <option value="Technicien" {% if user.role == 'Technicien' %}selected{% endif %}>Technicien</option>
+                                                        <option value="Administrateur" {% if user.role == 'Administrateur' %}selected{% endif %}>Administrateur</option>
+                                                    </select>
+                                                    {% if current_user.role != 'Administrateur' %}
+                                                    <input type="hidden" name="role" value="{{ user.role }}">
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                                                <button type="submit" class="btn btn-success">Enregistrer</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

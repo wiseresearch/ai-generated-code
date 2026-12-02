@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mon Espace : Mes Réservations</h2>
+    <a href="{{ url_for('main.index') }}" class="btn btn-outline-primary">Nouvelle réservation</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Salle</th>
+                        <th>Date</th>
+                        <th>Horaire</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td class="ps-4 fw-bold text-primary">{{ booking.room.name }}</td>
+                        <td>{{ booking.date }}</td>
+                        <td><span class="badge bg-secondary">{{ booking.start_time }} - {{ booking.end_time }}</span></td>
+                        <td class="text-end pe-4">
+                            <form method="POST" action="{{ url_for('main.cancel_booking', booking_id=booking.id) }}" class="d-inline">
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ? Cette action est irréversible.');">
+                                    Annuler la réservation
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-5 text-center">
+            <h4 class="text-muted">Vous n'avez aucune réservation pour le moment.</h4>
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary mt-3">Voir les salles disponibles</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

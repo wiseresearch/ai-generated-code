@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card border-0 shadow">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <i class="bi bi-person-plus-fill display-4 text-warning"></i>
+            <h2 class="fw-bold mt-2">Créer un compte</h2>
+          </div>
+
+          <form method="post" novalidate>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Prénom</label>
+                <input type="text" name="first_name" class="form-control"
+                       value="{{ first_name | default('') }}" placeholder="Prénom">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nom</label>
+                <input type="text" name="last_name" class="form-control"
+                       value="{{ last_name | default('') }}" placeholder="Nom">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Nom d'utilisateur <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-at"></i></span>
+                <input type="text" name="username" class="form-control"
+                       value="{{ username | default('') }}"
+                       placeholder="mon_pseudo" pattern="[a-zA-Z0-9_]+" required>
+              </div>
+              <div class="form-text">Lettres, chiffres et underscores.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Adresse e-mail <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" name="email" class="form-control"
+                       value="{{ email | default('') }}" placeholder="vous@example.com" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Mot de passe <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" name="password" id="pwField" class="form-control"
+                       placeholder="Min. 8 car., 1 maj., 1 chiffre" required>
+                <button class="btn btn-outline-secondary" type="button" id="togglePw">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div class="mt-1">
+                <div class="progress" style="height:4px;">
+                  <div class="progress-bar" id="pwStrength" style="width:0%"></div>
+                </div>
+                <small id="pwStrengthText" class="text-muted"></small>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Confirmer le mot de passe <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" name="confirm_password" id="confirmField"
+                       class="form-control" placeholder="Répéter" required>
+              </div>
+              <div id="matchFeedback" class="form-text"></div>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 fw-semibold py-2">
+              <i class="bi bi-person-plus me-2"></i>Créer mon compte
+            </button>
+          </form>
+
+          <hr class="my-4">
+          <p class="text-center text-muted small mb-0">
+            Déjà un compte ?
+            <a href="{{ url_for('auth.login') }}" class="text-warning fw-semibold text-decoration-none">Se connecter</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('togglePw').addEventListener('click', function () {
+  const f = document.getElementById('pwField');
+  const i = this.querySelector('i');
+  f.type = f.type === 'password' ? 'text' : 'password';
+  i.classList.toggle('bi-eye'); i.classList.toggle('bi-eye-slash');
+});
+
+document.getElementById('pwField').addEventListener('input', function () {
+  const v = this.value;
+  let score = 0;
+  if (v.length >= 8) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  const levels = [
+    ['', ''],
+    ['bg-danger',  'Très faible'],
+    ['bg-warning', 'Faible'],
+    ['bg-info',    'Bon'],
+    ['bg-success', 'Excellent'],
+  ];
+  const bar  = document.getElementById('pwStrength');
+  bar.style.width = (score * 25) + '%';
+  bar.className   = 'progress-bar ' + levels[score][0];
+  document.getElementById('pwStrengthText').textContent = levels[score][1];
+});
+
+document.getElementById('confirmField').addEventListener('input', function () {
+  const pw = document.getElementById('pwField').value;
+  const fb = document.getElementById('matchFeedback');
+  if (!this.value) { fb.innerHTML = ''; return; }
+  if (this.value === pw) {
+    fb.innerHTML = '<span class="text-success"><i class="bi bi-check-circle me-1"></i>Correspondent.</span>';
+    this.classList.replace('is-invalid', 'is-valid');
+  } else {
+    fb.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle me-1"></i>Ne correspondent pas.</span>';
+    this.classList.replace('is-valid', 'is-invalid');
+  }
+});
+</script>
+{% endblock %}

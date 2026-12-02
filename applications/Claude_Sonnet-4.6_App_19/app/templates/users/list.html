@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block title %}Utilisateurs{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="page-title mb-0"><i class="bi bi-people-fill me-2 text-primary"></i>Utilisateurs</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Accueil</a></li>
+      <li class="breadcrumb-item active">Utilisateurs</li>
+    </ol></nav>
+  </div>
+  {% if current_user.can_manage_users() %}
+    <a href="{{ url_for('users.create_user') }}" class="btn btn-primary">
+      <i class="bi bi-person-plus me-1"></i>Nouvel utilisateur
+    </a>
+  {% endif %}
+</div>
+
+<!-- Filtres -->
+<div class="card mb-3">
+  <div class="card-body py-2">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-12 col-md-5">
+        <div class="input-group input-group-sm">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control" name="q"
+                 value="{{ search }}" placeholder="Rechercher nom, email, service…" />
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select form-select-sm" name="role">
+          <option value="">Tous les rôles</option>
+          {% for k, v in role_labels.items() %}
+            <option value="{{ k }}" {% if role_filter == k %}selected{% endif %}>{{ v }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <select class="form-select form-select-sm" name="status">
+          <option value="">Tous statuts</option>
+          <option value="active"   {% if status_filter == 'active'   %}selected{% endif %}>Actifs</option>
+          <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactifs</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-sm flex-fill">Filtrer</button>
+        <a href="{{ url_for('users.list_users') }}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-x-lg"></i>
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <span><i class="bi bi-table me-2"></i>
+      {{ users.total }} utilisateur{{ 's' if users.total != 1 }}
+    </span>
+    <small class="text-muted">Page {{ users.page }}/{{ users.pages }}</small>
+  </div>
+  {% if users.items %}
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th style="width:40px;"></th>
+          <th>Utilisateur</th>
+          <th class="d-none d-md-table-cell">Email</th>
+          <th class="d-none d-lg-table-cell">Service</th>
+          <th>Rôle</th>
+          <th>Statut</th>
+          <th style="width:120px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users.items %}
+        <tr>
+          <td>
+            <div class="avatar" style="width:34px;height:34px;font-size:.75rem;">
+              {{ user.first_name[0] }}{{ user.last_name[0] }}
+            </div>
+          </td>
+          <td>
+            <div class="fw-semibold">{{ user.full_name }}</div>
+            <div class="text-muted small">@{{ user.username }}</div>
+          </td>
+          <td class="d-none d-md-table-cell text-muted small">{{ user.email }}</td>
+          <td class="d-none d-lg-table-cell text-muted small">{{ user.department or '—' }}</td>
+          <td>
+            <span class="badge text-bg-secondary {{ user.role_badge_class }}">
+              {{ user.role_label }}
+            </span>
+          </td>
+          <td>
+            {% if user.is_active %}
+              <span class="badge text-bg-success">Actif</span>
+            {% else %}
+              <span class="badge text-bg-secondary">Inactif</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{{ url_for('users.view_user', user_id=user.id) }}"
+                 class="btn btn-sm btn-outline-primary" title="Voir le profil">
+                <i class="bi bi-eye"></i>
+              </a>
+              {% if current_user.can_manage_users() and not (current_user.is_technicien and user.role == 'admin') %}
+                <a href="{{ url_for('users.edit_user', user_id=user.id) }}"
+                   class="btn btn-sm btn-outline-secondary" title="Modifier">
+                  <i class="bi bi-pencil"></i>
+                </a>
+              {% endif %}
+              {% if current_user.can_delete_user(user) %}
+                <form method="POST"
+                      action="{{ url_for('users.delete_user', user_id=user.id) }}"
+                      data-confirm="Supprimer « {{ user.full_name }} » ? Cette action est irréversible.">
+                  <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="bi bi-people"></i>
+      Aucun utilisateur trouvé
+      {% if search or role_filter or status_filter %}
+        pour ces critères.
+        <br><a href="{{ url_for('users.list_users') }}" class="btn btn-sm btn-outline-secondary mt-2">
+          Réinitialiser les filtres
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Pagination -->
+  {% if users.pages > 1 %}
+  <div class="card-footer d-flex justify-content-center">
+    <nav><ul class="pagination pagination-sm mb-0">
+      <li class="page-item {% if not users.has_prev %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('users.list_users', page=users.prev_num, q=search, role=role_filter, status=status_filter) }}">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      {% for p in users.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}
+          <li class="page-item {% if p == users.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('users.list_users', page=p, q=search, role=role_filter, status=status_filter) }}">{{ p }}</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% endif %}
+      {% endfor %}
+      <li class="page-item {% if not users.has_next %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('users.list_users', page=users.next_num, q=search, role=role_filter, status=status_filter) }}">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+    </ul></nav>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

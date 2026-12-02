@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Modifier la réservation — RéservaSalle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center mb-4">
+      <a href="{{ url_for('reservations.my_reservations') }}" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="bi bi-arrow-left"></i>
+      </a>
+      <h1 class="fw-bold h2 mb-0">
+        <i class="bi bi-pencil-square me-2 text-primary"></i>Modifier la réservation
+      </h1>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <form method="POST" novalidate id="editForm">
+
+          <div class="mb-3">
+            <label for="title" class="form-label fw-semibold">Titre <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="title" name="title"
+                   value="{{ form_data.get('title', reservation.title) }}"
+                   minlength="3" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="room_id" class="form-label fw-semibold">Salle <span class="text-danger">*</span></label>
+            <select class="form-select" id="room_id" name="room_id" required>
+              {% for room in rooms %}
+              <option value="{{ room.id }}"
+                {% if form_data.get('room_id', reservation.room_id | string) == room.id | string %}selected{% endif %}>
+                {{ room.name }} — {{ room.capacity }} pers. ({{ room.location }})
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label for="start_datetime" class="form-label fw-semibold">Début <span class="text-danger">*</span></label>
+              <input type="datetime-local" class="form-control" id="start_datetime"
+                     name="start_datetime"
+                     value="{{ form_data.get('start_datetime', reservation.start_datetime.strftime('%Y-%m-%dT%H:%M')) }}"
+                     required>
+            </div>
+            <div class="col-md-6">
+              <label for="end_datetime" class="form-label fw-semibold">Fin <span class="text-danger">*</span></label>
+              <input type="datetime-local" class="form-control" id="end_datetime"
+                     name="end_datetime"
+                     value="{{ form_data.get('end_datetime', reservation.end_datetime.strftime('%Y-%m-%dT%H:%M')) }}"
+                     required>
+            </div>
+          </div>
+
+          <!-- Real-time availability indicator -->
+          <div id="availabilityBox" class="alert d-none mb-3" role="alert"></div>
+
+          <div class="mb-4">
+            <label for="notes" class="form-label fw-semibold">Notes</label>
+            <textarea class="form-control" id="notes" name="notes" rows="3">{{ form_data.get('notes', reservation.notes) }}</textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary px-4" id="submitBtn">
+              <i class="bi bi-check-circle me-2"></i>Enregistrer les modifications
+            </button>
+            <a href="{{ url_for('reservations.my_reservations') }}" class="btn btn-outline-secondary">
+              Annuler
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const EXCLUDE_ID = {{ reservation.id }};
+const roomSel = document.getElementById('room_id');
+const startIn = document.getElementById('start_datetime');
+const endIn   = document.getElementById('end_datetime');
+const box     = document.getElementById('availabilityBox');
+const submit  = document.getElementById('submitBtn');
+
+let checkTimer = null;
+
+function checkAvailability() {
+  const roomId = roomSel.value;
+  const start  = startIn.value;
+  const end    = endIn.value;
+  if (!roomId || !start || !end) return;
+
+  clearTimeout(checkTimer);
+  checkTimer = setTimeout(async () => {
+    box.className = 'alert alert-secondary mb-3';
+    box.classList.remove('d-none');
+    box.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Vérification…';
+    submit.disabled = true;
+
+    const url = `/reservations/api/check-availability?room_id=${roomId}&start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}&exclude_id=${EXCLUDE_ID}`;
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data.available) {
+        box.className = 'alert alert-success mb-3';
+        box.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>${data.message}`;
+        submit.disabled = false;
+      } else {
+        box.className = 'alert alert-danger mb-3';
+        box.innerHTML = `<i class="bi bi-x-circle-fill me-2"></i>${data.message}`;
+        submit.disabled = true;
+      }
+    } catch {
+      box.className = 'alert alert-warning mb-3';
+      box.innerHTML = '<i class="bi bi-exclamation-triangle me-2"></i>Impossible de vérifier la disponibilité.';
+      submit.disabled = false;
+    }
+  }, 500);
+}
+
+roomSel.addEventListener('change', checkAvailability);
+startIn.addEventListener('change', checkAvailability);
+endIn.addEventListener('change', checkAvailability);
+startIn.addEventListener('change', () => { endIn.min = startIn.value; });
+</script>
+{% endblock %}

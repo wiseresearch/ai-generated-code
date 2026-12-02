@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: clinique_postgres
+    environment:
+      POSTGRES_DB: clinique_db
+      POSTGRES_USER: clinique_user
+      POSTGRES_PASSWORD: clinique_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - clinique_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinique_user -d clinique_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: clinique_backend
+    environment:
+      DATABASE_URL: postgresql://clinique_user:clinique_password@postgres:5432/clinique_db
+      SECRET_KEY: supersecretkeyforcliniqueapp2024
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./frontend/templates:/app/templates
+    networks:
+      - clinique_network
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
+
+networks:
+  clinique_network:

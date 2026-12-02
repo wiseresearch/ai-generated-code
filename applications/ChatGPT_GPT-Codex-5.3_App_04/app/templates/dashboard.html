@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Bienvenue, {{ session.username }}</h1>
+    {% if session.get('is_admin') %}
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('admin.admin_dashboard') }}">Acces administration</a>
+    {% endif %}
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Performances serveurs</h2>
+                <div id="serverChart" class="chart-grid"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="h5">Stats plateforme</h2>
+                <div id="platformStats" class="small text-muted">Chargement...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Console de commandes</h2>
+                <div class="mb-3">
+                    <label class="form-label">Serveur cible</label>
+                    <select class="form-select" id="targetServer">
+                        {% for s in servers %}
+                            <option value="{{ s.id }}">{{ s.name }} ({{ s.ip_address }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-warning cmd-btn" data-command="maintenance">Maintenance</button>
+                    <button class="btn btn-primary cmd-btn" data-command="restart_web">Redemarrer WEB</button>
+                    <button class="btn btn-secondary cmd-btn" data-command="restart_db">Redemarrer DB</button>
+                    <button class="btn btn-dark cmd-btn" data-command="clear_cache">Purger cache</button>
+                </div>
+                <div id="commandResult" class="mt-3 small"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Alertes actives</h2>
+                {% if alerts %}
+                    <ul class="list-group list-group-flush">
+                        {% for a in alerts %}
+                            <li class="list-group-item px-0">
+                                <strong>{{ a.name }}</strong> -
+                                {{ a.metric }} {{ a.comparison }} {{ a.threshold }}%
+                                {% if a.server_name %}<span class="text-muted">(Cible: {{ a.server_name }})</span>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">Aucune alerte active.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h5">Historique personnel des commandes</h2>
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <thead>
+                <tr>
+                    <th>Commande</th>
+                    <th>Serveur</th>
+                    <th>Statut</th>
+                    <th>Resultat</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for log in logs %}
+                    <tr>
+                        <td>{{ log.command }}</td>
+                        <td>{{ log.server_name or '-' }}</td>
+                        <td><span class="badge bg-{{ 'success' if log.status == 'success' else 'warning' }}">{{ log.status }}</span></td>
+                        <td>{{ log.output }}</td>
+                        <td>{{ log.executed_at }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="text-muted">Aucune commande executee.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

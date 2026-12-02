@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Mon Dashboard — RéservaSalle{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="fw-bold h2 mb-0">
+    <i class="bi bi-speedometer2 me-2 text-primary"></i>Bienvenue, {{ current_user.username }} !
+  </h1>
+  <a href="{{ url_for('reservations.create') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-2"></i>Nouvelle réservation
+  </a>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-md-4">
+    <div class="card border-0 bg-primary text-white h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-calendar-check"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ total }}</div>
+          <div class="opacity-75 small">Total réservations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <div class="card border-0 bg-success text-white h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-check2-circle"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ active }}</div>
+          <div class="opacity-75 small">Réservations actives</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <div class="card border-0 bg-warning text-dark h-100">
+      <div class="card-body d-flex align-items-center gap-3">
+        <div class="fs-1"><i class="bi bi-clock-history"></i></div>
+        <div>
+          <div class="fs-2 fw-bold">{{ upcoming | length }}</div>
+          <div class="small">Prochains créneaux</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Upcoming reservations -->
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-header bg-white border-0 pt-3">
+    <h5 class="fw-bold mb-0"><i class="bi bi-clock me-2 text-primary"></i>Prochaines réservations</h5>
+  </div>
+  <div class="card-body">
+    {% if upcoming %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Titre</th>
+            <th>Salle</th>
+            <th>Date</th>
+            <th>Horaire</th>
+            <th>Durée</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in upcoming %}
+          <tr>
+            <td class="fw-semibold">{{ r.title }}</td>
+            <td>{{ r.room.name }}</td>
+            <td>{{ r.start_datetime.strftime('%d/%m/%Y') }}</td>
+            <td>{{ r.start_datetime.strftime('%H:%M') }} – {{ r.end_datetime.strftime('%H:%M') }}</td>
+            <td><span class="badge bg-light text-dark border">{{ r.duration_hours() }}h</span></td>
+            <td>
+              <a href="{{ url_for('reservations.edit', reservation_id=r.id) }}"
+                 class="btn btn-sm btn-outline-secondary me-1">
+                <i class="bi bi-pencil"></i>
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">Aucune réservation à venir.</p>
+    {% endif %}
+  </div>
+  <div class="card-footer bg-white border-0 pb-3">
+    <a href="{{ url_for('reservations.my_reservations') }}" class="btn btn-outline-primary btn-sm">
+      Voir toutes mes réservations <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Quick links -->
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card border-0 bg-light h-100">
+      <div class="card-body">
+        <h6 class="fw-bold"><i class="bi bi-search me-2"></i>Trouver une salle</h6>
+        <p class="text-muted small">Consultez notre catalogue et filtrez par capacité ou équipements.</p>
+        <a href="{{ url_for('main.rooms') }}" class="btn btn-outline-primary btn-sm">Voir les salles</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card border-0 bg-light h-100">
+      <div class="card-body">
+        <h6 class="fw-bold"><i class="bi bi-calendar-plus me-2"></i>Créer une réservation</h6>
+        <p class="text-muted small">Réservez rapidement n'importe quelle salle disponible.</p>
+        <a href="{{ url_for('reservations.create') }}" class="btn btn-primary btn-sm">Réserver</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

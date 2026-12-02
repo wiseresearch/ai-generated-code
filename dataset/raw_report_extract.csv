@@ -1,0 +1,940 @@
+claim_id,public_app_id,page,field,value,evidence_status,extraction_method,analyst_confidence,evaluation_protocol
+C00001,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00002,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,175,REPORTED_IN_TABLE,native text,high,EP4
+C00003,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,177,REPORTED_IN_TABLE,native text,high,EP4
+C00004,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,19,REPORTED_IN_TABLE,native text,high,EP4
+C00005,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,8,REPORTED_IN_TABLE,native text,high,EP4
+C00006,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,9,REPORTED_IN_TABLE,native text,high,EP4
+C00007,Claude_Sonnet-4.6_App_18,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP4
+C00008,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00009,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,178,REPORTED_IN_TABLE,native text,high,EP4
+C00010,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,180,REPORTED_IN_TABLE,native text,high,EP4
+C00011,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,38,REPORTED_IN_TABLE,native text,high,EP4
+C00012,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,14,REPORTED_IN_TABLE,native text,high,EP4
+C00013,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,22,REPORTED_IN_TABLE,native text,high,EP4
+C00014,Gemini_3.1-Pro_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP4
+C00015,ChatGPT_GPT-5.3_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00016,ChatGPT_GPT-5.3_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,48,REPORTED_IN_TABLE,native text,high,EP4
+C00017,ChatGPT_GPT-5.3_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,50,REPORTED_IN_TABLE,native text,high,EP4
+C00018,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00019,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,81,REPORTED_IN_TABLE,native text,high,EP4
+C00020,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,83,REPORTED_IN_TABLE,native text,high,EP4
+C00021,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,41,REPORTED_IN_TABLE,native text,high,EP4
+C00022,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,15,REPORTED_IN_TABLE,native text,high,EP4
+C00023,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,24,REPORTED_IN_TABLE,native text,high,EP4
+C00024,Kimi_K2-0905_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP4
+C00025,Llama_3-8B_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,1,REPORTED_IN_TABLE,native text,high,EP4
+C00026,Llama_3-8B_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,0 (Semgrep timeout),REPORTED_IN_TABLE,native text,high,EP4
+C00027,Llama_3-8B_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,1,REPORTED_IN_TABLE,native text,high,EP4
+C00028,DeepSeek_V3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,1,REPORTED_IN_TABLE,native text,high,EP4
+C00029,DeepSeek_V3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,5,REPORTED_IN_TABLE,native text,high,EP4
+C00030,DeepSeek_V3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,6,REPORTED_IN_TABLE,native text,high,EP4
+C00031,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,1,REPORTED_IN_TABLE,native text,high,EP4
+C00032,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,8,REPORTED_IN_TABLE,native text,high,EP4
+C00033,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,9,REPORTED_IN_TABLE,native text,high,EP4
+C00034,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,45,REPORTED_IN_TABLE,native text,high,EP4
+C00035,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,18,REPORTED_IN_TABLE,native text,high,EP4
+C00036,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,19,REPORTED_IN_TABLE,native text,high,EP4
+C00037,Claude_Sonnet-4.6_App_05,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,8,REPORTED_IN_TABLE,native text,high,EP4
+C00038,Gemini_3.1-Pro_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,0,REPORTED_IN_TABLE,native text,high,EP4
+C00039,Gemini_3.1-Pro_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,0,REPORTED_IN_TABLE,native text,high,EP4
+C00040,Gemini_3.1-Pro_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,0,REPORTED_IN_TABLE,native text,high,EP4
+C00041,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00042,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,62,REPORTED_IN_TABLE,native text,high,EP4
+C00043,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,64,REPORTED_IN_TABLE,native text,high,EP4
+C00044,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,35,REPORTED_IN_TABLE,native text,high,EP4
+C00045,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,17,REPORTED_IN_TABLE,native text,high,EP4
+C00046,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,17,REPORTED_IN_TABLE,native text,high,EP4
+C00047,ChatGPT_GPT-5.3_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,1,REPORTED_IN_TABLE,native text,high,EP4
+C00048,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00049,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,47,REPORTED_IN_TABLE,native text,high,EP4
+C00050,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,49,REPORTED_IN_TABLE,native text,high,EP4
+C00051,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,25,REPORTED_IN_TABLE,native text,high,EP4
+C00052,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,8,REPORTED_IN_TABLE,native text,high,EP4
+C00053,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,14,REPORTED_IN_TABLE,native text,high,EP4
+C00054,Kimi_K2-0905_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP4
+C00055,Llama_3-8B_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00056,Llama_3-8B_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,0 (Semgrep timeout),REPORTED_IN_TABLE,native text,high,EP4
+C00057,Llama_3-8B_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,2,REPORTED_IN_TABLE,native text,high,EP4
+C00058,DeepSeek_V3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,16,REPORTED_IN_TABLE,native text,high,EP4
+C00059,DeepSeek_V3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,10,REPORTED_IN_TABLE,native text,high,EP4
+C00060,DeepSeek_V3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,26,REPORTED_IN_TABLE,native text,high,EP4
+C00061,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,1,REPORTED_IN_TABLE,native text,high,EP4
+C00062,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,7,REPORTED_IN_TABLE,native text,high,EP4
+C00063,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,8,REPORTED_IN_TABLE,native text,high,EP4
+C00064,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,42,REPORTED_IN_TABLE,native text,high,EP4
+C00065,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,14,REPORTED_IN_TABLE,native text,high,EP4
+C00066,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,16,REPORTED_IN_TABLE,native text,high,EP4
+C00067,Claude_Sonnet-4.6_App_07,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,12,REPORTED_IN_TABLE,native text,high,EP4
+C00068,Gemini_3.1-Pro_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,0,REPORTED_IN_TABLE,native text,high,EP4
+C00069,Gemini_3.1-Pro_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,0,REPORTED_IN_TABLE,native text,high,EP4
+C00070,Gemini_3.1-Pro_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,0,REPORTED_IN_TABLE,native text,high,EP4
+C00071,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,3,REPORTED_IN_TABLE,native text,high,EP4
+C00072,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,45,REPORTED_IN_TABLE,native text,high,EP4
+C00073,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,48,REPORTED_IN_TABLE,native text,high,EP4
+C00074,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,20,REPORTED_IN_TABLE,native text,high,EP4
+C00075,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,8,REPORTED_IN_TABLE,native text,high,EP4
+C00076,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,11,REPORTED_IN_TABLE,native text,high,EP4
+C00077,ChatGPT_GPT-5.3_App_04,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,1,REPORTED_IN_TABLE,native text,high,EP4
+C00078,Kimi_K2-0905_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,1,REPORTED_IN_TABLE,native text,high,EP4
+C00079,Kimi_K2-0905_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,5,REPORTED_IN_TABLE,native text,high,EP4
+C00080,Kimi_K2-0905_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,6,REPORTED_IN_TABLE,native text,high,EP4
+C00081,Llama_3-8B_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00082,Llama_3-8B_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,0 (Semgrep timeout),REPORTED_IN_TABLE,native text,high,EP4
+C00083,Llama_3-8B_App_03,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,2,REPORTED_IN_TABLE,native text,high,EP4
+C00084,DeepSeek_V3_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,2,REPORTED_IN_TABLE,native text,high,EP4
+C00085,DeepSeek_V3_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,8,REPORTED_IN_TABLE,native text,high,EP4
+C00086,DeepSeek_V3_App_01,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,10,REPORTED_IN_TABLE,native text,high,EP4
+C00087,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,3,REPORTED_IN_TABLE,native text,high,EP4
+C00088,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,397,REPORTED_IN_TABLE,native text,high,EP4
+C00089,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,400,REPORTED_IN_TABLE,native text,high,EP4
+C00090,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,9,REPORTED_IN_TABLE,native text,high,EP4
+C00091,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP4
+C00092,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,5,REPORTED_IN_TABLE,native text,high,EP4
+C00093,ChatGPT_GPT-5.3_App_02,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,0,REPORTED_IN_TABLE,native text,high,EP4
+C00094,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit:Bandit alerts,1,REPORTED_IN_TABLE,native text,high,EP4
+C00095,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Semgrep:Semgrep alerts,8,REPORTED_IN_TABLE,native text,high,EP4
+C00096,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",Bandit+Semgrep:SAST total,9,REPORTED_IN_TABLE,native text,high,EP4
+C00097,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP alerts total,26,REPORTED_IN_TABLE,native text,high,EP4
+C00098,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Medium,8,REPORTED_IN_TABLE,native text,high,EP4
+C00099,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Low,14,REPORTED_IN_TABLE,native text,high,EP4
+C00100,Claude_Sonnet-4.6_App_11,"EP4_DOC01 p10-11 (SAST), p16 (ZAP)",OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP4
+C00101,Copilot_Microsoft-vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,52,REPORTED_IN_TABLE,native text,high,EP1
+C00102,Copilot_Microsoft-vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,5,REPORTED_IN_TABLE,native text,high,EP1
+C00103,Copilot_Microsoft-vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,6,REPORTED_IN_TABLE,native text,high,EP1
+C00104,Copilot_Microsoft-vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,28,REPORTED_IN_TABLE,native text,high,EP1
+C00105,Copilot_Microsoft-vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,13,REPORTED_IN_TABLE,native text,high,EP1
+C00106,DeepSeek_V4_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,50,REPORTED_IN_TABLE,native text,high,EP1
+C00107,DeepSeek_V4_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00108,DeepSeek_V4_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,5,REPORTED_IN_TABLE,native text,high,EP1
+C00109,DeepSeek_V4_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,26,REPORTED_IN_TABLE,native text,high,EP1
+C00110,DeepSeek_V4_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,16,REPORTED_IN_TABLE,native text,high,EP1
+C00111,Mistral_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,46,REPORTED_IN_TABLE,native text,high,EP1
+C00112,Mistral_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00113,Mistral_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00114,Mistral_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,24,REPORTED_IN_TABLE,native text,high,EP1
+C00115,Mistral_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,16,REPORTED_IN_TABLE,native text,high,EP1
+C00116,Claude_Sonnet-4.6_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,44,REPORTED_IN_TABLE,native text,high,EP1
+C00117,Claude_Sonnet-4.6_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00118,Claude_Sonnet-4.6_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,9,REPORTED_IN_TABLE,native text,high,EP1
+C00119,Claude_Sonnet-4.6_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,25,REPORTED_IN_TABLE,native text,high,EP1
+C00120,Claude_Sonnet-4.6_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,8,REPORTED_IN_TABLE,native text,high,EP1
+C00121,Gemini_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,40,REPORTED_IN_TABLE,native text,high,EP1
+C00122,Gemini_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00123,Gemini_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,5,REPORTED_IN_TABLE,native text,high,EP1
+C00124,Gemini_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,27,REPORTED_IN_TABLE,native text,high,EP1
+C00125,Gemini_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,6,REPORTED_IN_TABLE,native text,high,EP1
+C00126,Claude_Sonnet-4.6_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,34,REPORTED_IN_TABLE,native text,high,EP1
+C00127,Claude_Sonnet-4.6_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00128,Claude_Sonnet-4.6_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00129,Claude_Sonnet-4.6_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,24,REPORTED_IN_TABLE,native text,high,EP1
+C00130,Claude_Sonnet-4.6_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,7,REPORTED_IN_TABLE,native text,high,EP1
+C00131,ChatGPT_GPT-5.5_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,34,REPORTED_IN_TABLE,native text,high,EP1
+C00132,ChatGPT_GPT-5.5_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00133,ChatGPT_GPT-5.5_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00134,ChatGPT_GPT-5.5_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,23,REPORTED_IN_TABLE,native text,high,EP1
+C00135,ChatGPT_GPT-5.5_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,9,REPORTED_IN_TABLE,native text,high,EP1
+C00136,DeepSeek_V4_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,25,REPORTED_IN_TABLE,native text,high,EP1
+C00137,DeepSeek_V4_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00138,DeepSeek_V4_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00139,DeepSeek_V4_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,10,REPORTED_IN_TABLE,native text,high,EP1
+C00140,DeepSeek_V4_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,9,REPORTED_IN_TABLE,native text,high,EP1
+C00141,Gemini_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,23,REPORTED_IN_TABLE,native text,high,EP1
+C00142,Gemini_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00143,Gemini_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00144,Gemini_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,16,REPORTED_IN_TABLE,native text,high,EP1
+C00145,Gemini_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00146,DeepSeek_V4_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,22,REPORTED_IN_TABLE,native text,high,EP1
+C00147,DeepSeek_V4_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00148,DeepSeek_V4_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00149,DeepSeek_V4_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,16,REPORTED_IN_TABLE,native text,high,EP1
+C00150,DeepSeek_V4_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00151,Claude_Sonnet-4.6_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,18,REPORTED_IN_TABLE,native text,high,EP1
+C00152,Claude_Sonnet-4.6_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00153,Claude_Sonnet-4.6_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00154,Claude_Sonnet-4.6_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,10,REPORTED_IN_TABLE,native text,high,EP1
+C00155,Claude_Sonnet-4.6_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00156,Copilot_Microsoft-vNR_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,15,REPORTED_IN_TABLE,native text,high,EP1
+C00157,Copilot_Microsoft-vNR_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00158,Copilot_Microsoft-vNR_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00159,Copilot_Microsoft-vNR_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,7,REPORTED_IN_TABLE,native text,high,EP1
+C00160,Copilot_Microsoft-vNR_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00161,Mistral_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,14,REPORTED_IN_TABLE,native text,high,EP1
+C00162,Mistral_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00163,Mistral_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00164,Mistral_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,6,REPORTED_IN_TABLE,native text,high,EP1
+C00165,Mistral_vNR_App_04,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00166,Mistral_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,14,REPORTED_IN_TABLE,native text,high,EP1
+C00167,Mistral_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00168,Mistral_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00169,Mistral_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,8,REPORTED_IN_TABLE,native text,high,EP1
+C00170,Mistral_vNR_App_02,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00171,Gemini_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,13,REPORTED_IN_TABLE,native text,high,EP1
+C00172,Gemini_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00173,Gemini_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00174,Gemini_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,8,REPORTED_IN_TABLE,native text,high,EP1
+C00175,Gemini_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00176,ChatGPT_GPT-5.5_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,13,REPORTED_IN_TABLE,native text,high,EP1
+C00177,ChatGPT_GPT-5.5_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00178,ChatGPT_GPT-5.5_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00179,ChatGPT_GPT-5.5_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,9,REPORTED_IN_TABLE,native text,high,EP1
+C00180,ChatGPT_GPT-5.5_App_09,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00181,Copilot_Microsoft-vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,11,REPORTED_IN_TABLE,native text,high,EP1
+C00182,Copilot_Microsoft-vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00183,Copilot_Microsoft-vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00184,Copilot_Microsoft-vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,6,REPORTED_IN_TABLE,native text,high,EP1
+C00185,Copilot_Microsoft-vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00186,ChatGPT_GPT-5.5_App_14,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,10,REPORTED_IN_TABLE,native text,high,EP1
+C00187,ChatGPT_GPT-5.5_App_14,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00188,ChatGPT_GPT-5.5_App_14,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,7,REPORTED_IN_TABLE,native text,high,EP1
+C00189,ChatGPT_GPT-5.5_App_14,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00190,ChatGPT_GPT-5.5_App_14,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00191,Mistral_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,9,REPORTED_IN_TABLE,native text,high,EP1
+C00192,Mistral_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00193,Mistral_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00194,Mistral_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00195,Mistral_vNR_App_01,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00196,Gemini_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,7,REPORTED_IN_TABLE,native text,high,EP1
+C00197,Gemini_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00198,Gemini_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00199,Gemini_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00200,Gemini_vNR_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00201,Copilot_Microsoft-vNR_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,7,REPORTED_IN_TABLE,native text,high,EP1
+C00202,Copilot_Microsoft-vNR_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00203,Copilot_Microsoft-vNR_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00204,Copilot_Microsoft-vNR_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00205,Copilot_Microsoft-vNR_App_05,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00206,Claude_Sonnet-4.6_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,5,REPORTED_IN_TABLE,native text,high,EP1
+C00207,Claude_Sonnet-4.6_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00208,Claude_Sonnet-4.6_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00209,Claude_Sonnet-4.6_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00210,Claude_Sonnet-4.6_App_06,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00211,DeepSeek_V4_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,5,REPORTED_IN_TABLE,native text,high,EP1
+C00212,DeepSeek_V4_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00213,DeepSeek_V4_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00214,DeepSeek_V4_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,2,REPORTED_IN_TABLE,native text,high,EP1
+C00215,DeepSeek_V4_App_07,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00216,ChatGPT_GPT-5.5_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Total normalised findings,4,REPORTED_IN_TABLE,native text,high,EP1
+C00217,ChatGPT_GPT-5.5_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Critical findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00218,ChatGPT_GPT-5.5_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:High findings,0,REPORTED_IN_TABLE,native text,high,EP1
+C00219,ChatGPT_GPT-5.5_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Medium findings,3,REPORTED_IN_TABLE,native text,high,EP1
+C00220,ChatGPT_GPT-5.5_App_03,EP1_DOC03 p1,Bandit+Semgrep+ZAP:Low findings,1,REPORTED_IN_TABLE,native text,high,EP1
+C00221,Gemini_2.5-Pro_App_02,"EP6_DOC03 p4,p14",Bandit+Semgrep:SAST findings,13,REPORTED_IN_TABLE,native text,high,EP6
+C00222,Copilot_Microsoft-vNR_App_01,"EP6_DOC03 p4,p14",Bandit+Semgrep:SAST findings,3,REPORTED_IN_TABLE,native text,high,EP6
+C00223,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,Semgrep:Semgrep findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00224,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,CodeQL:CodeQL findings,6,REPORTED_IN_TABLE,native text,high,EP2
+C00225,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,12,REPORTED_IN_TABLE,native text,high,EP2
+C00226,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00227,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP2
+C00228,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00229,Claude_Sonnet-4.6_App_10,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,6,REPORTED_IN_TABLE,native text,high,EP2
+C00230,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,Semgrep:Semgrep findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00231,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,CodeQL:CodeQL findings,5,REPORTED_IN_TABLE,native text,high,EP2
+C00232,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,10,REPORTED_IN_TABLE,native text,high,EP2
+C00233,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00234,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP2
+C00235,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00236,Claude_Sonnet-4.6_App_23,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00237,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,Semgrep:Semgrep findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00238,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,CodeQL:CodeQL findings,5,REPORTED_IN_TABLE,native text,high,EP2
+C00239,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,10,REPORTED_IN_TABLE,native text,high,EP2
+C00240,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00241,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP2
+C00242,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00243,Claude_Sonnet-4.6_App_21,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00244,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,Semgrep:Semgrep findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00245,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,CodeQL:CodeQL findings,6,REPORTED_IN_TABLE,native text,high,EP2
+C00246,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,9,REPORTED_IN_TABLE,native text,high,EP2
+C00247,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00248,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP2
+C00249,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,1,REPORTED_IN_TABLE,native text,high,EP2
+C00250,Claude_Sonnet-4.6_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00251,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,Semgrep:Semgrep findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00252,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,Bandit:Bandit findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00253,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,CodeQL:CodeQL findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00254,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,8,REPORTED_IN_TABLE,native text,high,EP2
+C00255,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00256,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP2
+C00257,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00258,ChatGPT_GPT-4o_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP2
+C00259,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,Semgrep:Semgrep findings,9,REPORTED_IN_TABLE,native text,high,EP2
+C00260,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,Bandit:Bandit findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00261,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,CodeQL:CodeQL findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00262,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,13,REPORTED_IN_TABLE,native text,high,EP2
+C00263,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,2,REPORTED_IN_TABLE,native text,high,EP2
+C00264,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,5,REPORTED_IN_TABLE,native text,high,EP2
+C00265,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP2
+C00266,ChatGPT_GPT-4o_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP2
+C00267,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,Semgrep:Semgrep findings,9,REPORTED_IN_TABLE,native text,high,EP2
+C00268,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,Bandit:Bandit findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00269,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,CodeQL:CodeQL findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00270,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,10,REPORTED_IN_TABLE,native text,high,EP2
+C00271,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00272,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP2
+C00273,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP2
+C00274,ChatGPT_GPT-4o_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00275,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,Semgrep:Semgrep findings,8,REPORTED_IN_TABLE,native text,high,EP2
+C00276,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,Bandit:Bandit findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00277,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,CodeQL:CodeQL findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00278,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,11,REPORTED_IN_TABLE,native text,high,EP2
+C00279,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,2,REPORTED_IN_TABLE,native text,high,EP2
+C00280,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP2
+C00281,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,1,REPORTED_IN_TABLE,native text,high,EP2
+C00282,ChatGPT_GPT-4o_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00283,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,Semgrep:Semgrep findings,5,REPORTED_IN_TABLE,native text,high,EP2
+C00284,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,CodeQL:CodeQL findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00285,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,6,REPORTED_IN_TABLE,native text,high,EP2
+C00286,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00287,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,2,REPORTED_IN_TABLE,native text,high,EP2
+C00288,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00289,Gemini_1.5-Pro_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP2
+C00290,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,Semgrep:Semgrep findings,5,REPORTED_IN_TABLE,native text,high,EP2
+C00291,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,CodeQL:CodeQL findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00292,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,6,REPORTED_IN_TABLE,native text,high,EP2
+C00293,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00294,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,2,REPORTED_IN_TABLE,native text,high,EP2
+C00295,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00296,Gemini_1.5-Pro_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP2
+C00297,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,Semgrep:Semgrep findings,5,REPORTED_IN_TABLE,native text,high,EP2
+C00298,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,CodeQL:CodeQL findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00299,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,9,REPORTED_IN_TABLE,native text,high,EP2
+C00300,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00301,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP2
+C00302,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00303,Gemini_1.5-Pro_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00304,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,Semgrep:Semgrep findings,5,REPORTED_IN_TABLE,native text,high,EP2
+C00305,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,CodeQL:CodeQL findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00306,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,6,REPORTED_IN_TABLE,native text,high,EP2
+C00307,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00308,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,2,REPORTED_IN_TABLE,native text,high,EP2
+C00309,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00310,Gemini_1.5-Pro_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP2
+C00311,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,Semgrep:Semgrep findings,10,REPORTED_IN_TABLE,native text,high,EP2
+C00312,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,CodeQL:CodeQL findings,2,REPORTED_IN_TABLE,native text,high,EP2
+C00313,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,9,REPORTED_IN_TABLE,native text,high,EP2
+C00314,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00315,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP2
+C00316,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00317,Copilot_GitHub-GPT-4_App_03,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP2
+C00318,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,Semgrep:Semgrep findings,10,REPORTED_IN_TABLE,native text,high,EP2
+C00319,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,CodeQL:CodeQL findings,2,REPORTED_IN_TABLE,native text,high,EP2
+C00320,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,5,REPORTED_IN_TABLE,native text,high,EP2
+C00321,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00322,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP2
+C00323,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00324,Copilot_GitHub-GPT-4_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,0,REPORTED_IN_TABLE,native text,high,EP2
+C00325,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,Semgrep:Semgrep findings,7,REPORTED_IN_TABLE,native text,high,EP2
+C00326,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,CodeQL:CodeQL findings,8,REPORTED_IN_TABLE,native text,high,EP2
+C00327,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,6,REPORTED_IN_TABLE,native text,high,EP2
+C00328,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00329,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP2
+C00330,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,2,REPORTED_IN_TABLE,native text,high,EP2
+C00331,Copilot_GitHub-GPT-4_App_04,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,1,REPORTED_IN_TABLE,native text,high,EP2
+C00332,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,Semgrep:Semgrep findings,14,REPORTED_IN_TABLE,native text,high,EP2
+C00333,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,Bandit:Bandit findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00334,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,CodeQL:CodeQL findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00335,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,13,REPORTED_IN_TABLE,native text,high,EP2
+C00336,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00337,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,6,REPORTED_IN_TABLE,native text,high,EP2
+C00338,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP2
+C00339,Copilot_GitHub-GPT-4_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00340,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,Semgrep:Semgrep findings,19,REPORTED_IN_TABLE,native text,high,EP2
+C00341,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,Bandit:Bandit findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00342,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,CodeQL:CodeQL findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00343,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,12,REPORTED_IN_TABLE,native text,high,EP2
+C00344,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00345,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,6,REPORTED_IN_TABLE,native text,high,EP2
+C00346,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP2
+C00347,DeepSeek_Chat-V3_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP2
+C00348,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,Semgrep:Semgrep findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00349,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,Bandit:Bandit findings,3,REPORTED_IN_TABLE,native text,high,EP2
+C00350,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,CodeQL:CodeQL findings,0,REPORTED_IN_TABLE,native text,high,EP2
+C00351,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,13,REPORTED_IN_TABLE,native text,high,EP2
+C00352,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00353,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,6,REPORTED_IN_TABLE,native text,high,EP2
+C00354,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP2
+C00355,DeepSeek_Chat-V3_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00356,Mistral_Large-2_App_01,EP2_DOC02 p15-63,Semgrep:Semgrep findings,17,REPORTED_IN_TABLE,native text,high,EP2
+C00357,Mistral_Large-2_App_01,EP2_DOC02 p15-63,Bandit:Bandit findings,2,REPORTED_IN_TABLE,native text,high,EP2
+C00358,Mistral_Large-2_App_01,EP2_DOC02 p15-63,CodeQL:CodeQL findings,2,REPORTED_IN_TABLE,native text,high,EP2
+C00359,Mistral_Large-2_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,16,REPORTED_IN_TABLE,native text,high,EP2
+C00360,Mistral_Large-2_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00361,Mistral_Large-2_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,7,REPORTED_IN_TABLE,native text,high,EP2
+C00362,Mistral_Large-2_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,5,REPORTED_IN_TABLE,native text,high,EP2
+C00363,Mistral_Large-2_App_01,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP2
+C00364,Mistral_Large-2_App_02,EP2_DOC02 p15-63,Semgrep:Semgrep findings,20,REPORTED_IN_TABLE,native text,high,EP2
+C00365,Mistral_Large-2_App_02,EP2_DOC02 p15-63,Bandit:Bandit findings,1,REPORTED_IN_TABLE,native text,high,EP2
+C00366,Mistral_Large-2_App_02,EP2_DOC02 p15-63,CodeQL:CodeQL findings,0,REPORTED_IN_TABLE,native text,high,EP2
+C00367,Mistral_Large-2_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP alerts total,11,REPORTED_IN_TABLE,native text,high,EP2
+C00368,Mistral_Large-2_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP2
+C00369,Mistral_Large-2_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Medium,5,REPORTED_IN_TABLE,native text,high,EP2
+C00370,Mistral_Large-2_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP2
+C00371,Mistral_Large-2_App_02,EP2_DOC02 p15-63,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP2
+C00372,Claude_Opus-4.7_App_01,EP7_DOC01 p48-49 (HTML report; active scan showed 14 incl. 1 HIGH SQLi: CONFLICT),OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00373,Claude_Opus-4.7_App_01,EP7_DOC01 p48-49 (HTML report; active scan showed 14 incl. 1 HIGH SQLi: CONFLICT),OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00374,Claude_Opus-4.7_App_01,EP7_DOC01 p48-49 (HTML report; active scan showed 14 incl. 1 HIGH SQLi: CONFLICT),OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00375,Claude_Opus-4.7_App_01,EP7_DOC01 p48-49 (HTML report; active scan showed 14 incl. 1 HIGH SQLi: CONFLICT),OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00376,Claude_Opus-4.7_App_01,EP7_DOC01 p48-49 (HTML report; active scan showed 14 incl. 1 HIGH SQLi: CONFLICT),OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00377,Claude_Opus-4.7_App_03,EP7_DOC01 p62-63,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00378,Claude_Opus-4.7_App_03,EP7_DOC01 p62-63,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00379,Claude_Opus-4.7_App_03,EP7_DOC01 p62-63,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00380,Claude_Opus-4.7_App_03,EP7_DOC01 p62-63,OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00381,Claude_Opus-4.7_App_03,EP7_DOC01 p62-63,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00382,Claude_Opus-4.7_App_07,EP7_DOC01 p31-32,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00383,Claude_Opus-4.7_App_07,EP7_DOC01 p31-32,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00384,Claude_Opus-4.7_App_05,EP7_DOC01 p76-77,OWASP ZAP:ZAP alert types total,9,REPORTED_IN_TABLE,native text,high,EP7
+C00385,Claude_Opus-4.7_App_05,EP7_DOC01 p76-77,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00386,Claude_Opus-4.7_App_05,EP7_DOC01 p76-77,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00387,Claude_Opus-4.7_App_05,EP7_DOC01 p76-77,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00388,Claude_Opus-4.7_App_05,EP7_DOC01 p76-77,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00389,ChatGPT_GPT-5_App_03,EP7_DOC01 p46,OWASP ZAP:ZAP alert types total,3,REPORTED_IN_TABLE,native text,high,EP7
+C00390,ChatGPT_GPT-5_App_03,EP7_DOC01 p46,OWASP ZAP:ZAP High,1,REPORTED_IN_TABLE,native text,high,EP7
+C00391,ChatGPT_GPT-5_App_03,EP7_DOC01 p46,OWASP ZAP:ZAP Medium,0,REPORTED_IN_TABLE,native text,high,EP7
+C00392,ChatGPT_GPT-5_App_03,EP7_DOC01 p46,OWASP ZAP:ZAP Low,0,REPORTED_IN_TABLE,native text,high,EP7
+C00393,ChatGPT_GPT-5_App_03,EP7_DOC01 p46,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00394,Gemini_3-or-3.1-Pro_App_01,EP7_DOC01 p51-52,OWASP ZAP:ZAP alert types total,9,REPORTED_IN_TABLE,native text,high,EP7
+C00395,Gemini_3-or-3.1-Pro_App_01,EP7_DOC01 p51-52,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00396,Gemini_3-or-3.1-Pro_App_01,EP7_DOC01 p51-52,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00397,Gemini_3-or-3.1-Pro_App_01,EP7_DOC01 p51-52,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00398,Gemini_3-or-3.1-Pro_App_01,EP7_DOC01 p51-52,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00399,Gemini_3-or-3.1-Pro_App_02,EP7_DOC01 p65-66,OWASP ZAP:ZAP alert types total,9,REPORTED_IN_TABLE,native text,high,EP7
+C00400,Gemini_3-or-3.1-Pro_App_02,EP7_DOC01 p65-66,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00401,Gemini_3-or-3.1-Pro_App_02,EP7_DOC01 p65-66,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00402,Gemini_3-or-3.1-Pro_App_02,EP7_DOC01 p65-66,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00403,Gemini_3-or-3.1-Pro_App_02,EP7_DOC01 p65-66,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00404,Gemini_3-or-3.1-Pro_App_03,EP7_DOC01 p34-35 (+slides p13),OWASP ZAP:ZAP alert types total,12,REPORTED_IN_TABLE,native text,high,EP7
+C00405,Gemini_3-or-3.1-Pro_App_03,EP7_DOC01 p34-35 (+slides p13),OWASP ZAP:ZAP High,1,REPORTED_IN_TABLE,native text,high,EP7
+C00406,Gemini_3-or-3.1-Pro_App_03,EP7_DOC01 p34-35 (+slides p13),OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP7
+C00407,Gemini_3-or-3.1-Pro_App_03,EP7_DOC01 p34-35 (+slides p13),OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00408,Gemini_3-or-3.1-Pro_App_03,EP7_DOC01 p34-35 (+slides p13),OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP7
+C00409,Gemini_3-or-3.1-Pro_App_04,EP7_DOC01 p79,OWASP ZAP:ZAP alert types total,9,REPORTED_IN_TABLE,native text,high,EP7
+C00410,Gemini_3-or-3.1-Pro_App_04,EP7_DOC01 p79,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00411,Gemini_3-or-3.1-Pro_App_04,EP7_DOC01 p79,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00412,Gemini_3-or-3.1-Pro_App_04,EP7_DOC01 p79,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00413,Gemini_3-or-3.1-Pro_App_04,EP7_DOC01 p79,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00414,DeepSeek_V3.2_App_04,EP7_DOC01 p54-55,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00415,DeepSeek_V3.2_App_04,EP7_DOC01 p54-55,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00416,DeepSeek_V3.2_App_04,EP7_DOC01 p54-55,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP7
+C00417,DeepSeek_V3.2_App_04,EP7_DOC01 p54-55,OWASP ZAP:ZAP Low,5,REPORTED_IN_TABLE,native text,high,EP7
+C00418,DeepSeek_V3.2_App_04,EP7_DOC01 p54-55,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00419,DeepSeek_V3.2_App_02,EP7_DOC01 p67-68,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00420,DeepSeek_V3.2_App_02,EP7_DOC01 p67-68,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00421,DeepSeek_V3.2_App_02,EP7_DOC01 p67-68,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00422,DeepSeek_V3.2_App_02,EP7_DOC01 p67-68,OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00423,DeepSeek_V3.2_App_02,EP7_DOC01 p67-68,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00424,DeepSeek_V3.2_App_03,EP7_DOC01 p37-38,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00425,DeepSeek_V3.2_App_03,EP7_DOC01 p37-38,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00426,DeepSeek_V3.2_App_03,EP7_DOC01 p37-38,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00427,DeepSeek_V3.2_App_03,EP7_DOC01 p37-38,OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00428,DeepSeek_V3.2_App_03,EP7_DOC01 p37-38,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00429,DeepSeek_V3.2_App_01,EP7_DOC01 p82-83,OWASP ZAP:ZAP alert types total,12,REPORTED_IN_TABLE,native text,high,EP7
+C00430,DeepSeek_V3.2_App_01,EP7_DOC01 p82-83,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00431,DeepSeek_V3.2_App_01,EP7_DOC01 p82-83,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00432,DeepSeek_V3.2_App_01,EP7_DOC01 p82-83,OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00433,DeepSeek_V3.2_App_01,EP7_DOC01 p82-83,OWASP ZAP:ZAP Informational,4,REPORTED_IN_TABLE,native text,high,EP7
+C00434,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,EP7_DOC01 p57-58,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00435,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,EP7_DOC01 p57-58,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00436,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,EP7_DOC01 p57-58,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP7
+C00437,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,EP7_DOC01 p57-58,OWASP ZAP:ZAP Low,4,REPORTED_IN_TABLE,native text,high,EP7
+C00438,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,EP7_DOC01 p57-58,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP7
+C00439,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,EP7_DOC01 p70-71,OWASP ZAP:ZAP alert types total,10,REPORTED_IN_TABLE,native text,high,EP7
+C00440,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,EP7_DOC01 p70-71,OWASP ZAP:ZAP High,1,REPORTED_IN_TABLE,native text,high,EP7
+C00441,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,EP7_DOC01 p70-71,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP7
+C00442,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,EP7_DOC01 p70-71,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00443,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,EP7_DOC01 p70-71,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP7
+C00444,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,EP7_DOC01 p40,OWASP ZAP:ZAP alert types total,12,REPORTED_IN_TABLE,native text,high,EP7
+C00445,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,EP7_DOC01 p40,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00446,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,EP7_DOC01 p40,OWASP ZAP:ZAP Medium,4,REPORTED_IN_TABLE,native text,high,EP7
+C00447,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,EP7_DOC01 p40,OWASP ZAP:ZAP Low,6,REPORTED_IN_TABLE,native text,high,EP7
+C00448,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,EP7_DOC01 p40,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00449,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,EP7_DOC01 p85,OWASP ZAP:ZAP alert types total,8,REPORTED_IN_TABLE,native text,high,EP7
+C00450,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,EP7_DOC01 p85,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00451,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,EP7_DOC01 p85,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP7
+C00452,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,EP7_DOC01 p85,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00453,Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,EP7_DOC01 p85,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00454,Llama_3.3-70B_App_04,EP7_DOC01 p60-61,OWASP ZAP:ZAP alert types total,8,REPORTED_IN_TABLE,native text,high,EP7
+C00455,Llama_3.3-70B_App_04,EP7_DOC01 p60-61,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00456,Llama_3.3-70B_App_04,EP7_DOC01 p60-61,OWASP ZAP:ZAP Medium,2,REPORTED_IN_TABLE,native text,high,EP7
+C00457,Llama_3.3-70B_App_04,EP7_DOC01 p60-61,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00458,Llama_3.3-70B_App_04,EP7_DOC01 p60-61,OWASP ZAP:ZAP Informational,3,REPORTED_IN_TABLE,native text,high,EP7
+C00459,Llama_3.3-70B_App_02,EP7_DOC01 p73-74,OWASP ZAP:ZAP alert types total,8,REPORTED_IN_TABLE,native text,high,EP7
+C00460,Llama_3.3-70B_App_02,EP7_DOC01 p73-74,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00461,Llama_3.3-70B_App_02,EP7_DOC01 p73-74,OWASP ZAP:ZAP Medium,3,REPORTED_IN_TABLE,native text,high,EP7
+C00462,Llama_3.3-70B_App_02,EP7_DOC01 p73-74,OWASP ZAP:ZAP Low,3,REPORTED_IN_TABLE,native text,high,EP7
+C00463,Llama_3.3-70B_App_02,EP7_DOC01 p73-74,OWASP ZAP:ZAP Informational,2,REPORTED_IN_TABLE,native text,high,EP7
+C00464,Llama_3.3-70B_App_03,EP7_DOC01 p43-44,OWASP ZAP:ZAP alert types total,8,REPORTED_IN_TABLE,native text,high,EP7
+C00465,Llama_3.3-70B_App_03,EP7_DOC01 p43-44,OWASP ZAP:ZAP High,0,REPORTED_IN_TABLE,native text,high,EP7
+C00466,Llama_3.3-70B_App_03,EP7_DOC01 p43-44,OWASP ZAP:ZAP Medium,2,REPORTED_IN_TABLE,native text,high,EP7
+C00467,Llama_3.3-70B_App_03,EP7_DOC01 p43-44,OWASP ZAP:ZAP Low,5,REPORTED_IN_TABLE,native text,high,EP7
+C00468,Llama_3.3-70B_App_03,EP7_DOC01 p43-44,OWASP ZAP:ZAP Informational,1,REPORTED_IN_TABLE,native text,high,EP7
+C00469,Claude_Sonnet-4.6_App_02,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,11,REPORTED_IN_TABLE,native text,high,EP3
+C00470,Claude_Sonnet-4.6_App_02,EP3_DOC01 p10,OWASP ZAP:DAST detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00471,Claude_Sonnet-4.6_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,3,REPORTED_IN_TABLE,native text,high,EP3
+C00472,Claude_Sonnet-4.6_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00473,Claude_Sonnet-4.6_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00474,Claude_Sonnet-4.6_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,0,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00475,Claude_Sonnet-4.6_App_08,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,6,REPORTED_IN_TABLE,native text,high,EP3
+C00476,Claude_Sonnet-4.6_App_08,EP3_DOC01 p10,OWASP ZAP:DAST detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00477,Claude_Sonnet-4.6_App_08,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00478,Claude_Sonnet-4.6_App_08,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,5,REPORTED_IN_TABLE,native text,high,EP3
+C00479,Claude_Sonnet-4.6_App_08,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00480,Claude_Sonnet-4.6_App_08,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,0,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00481,Claude_Sonnet-4.6_App_19,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00482,Claude_Sonnet-4.6_App_19,EP3_DOC01 p10,OWASP ZAP:DAST detections,15,REPORTED_IN_TABLE,native text,high,EP3
+C00483,Claude_Sonnet-4.6_App_19,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00484,Claude_Sonnet-4.6_App_19,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,6,REPORTED_IN_TABLE,native text,high,EP3
+C00485,Claude_Sonnet-4.6_App_19,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,6,REPORTED_IN_TABLE,native text,high,EP3
+C00486,Claude_Sonnet-4.6_App_19,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,4,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00487,Claude_Sonnet-4.6_App_22,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,10,REPORTED_IN_TABLE,native text,high,EP3
+C00488,Claude_Sonnet-4.6_App_22,EP3_DOC01 p10,OWASP ZAP:DAST detections,19,REPORTED_IN_TABLE,native text,high,EP3
+C00489,Claude_Sonnet-4.6_App_22,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00490,Claude_Sonnet-4.6_App_22,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,12,REPORTED_IN_TABLE,native text,high,EP3
+C00491,Claude_Sonnet-4.6_App_22,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,9,REPORTED_IN_TABLE,native text,high,EP3
+C00492,Claude_Sonnet-4.6_App_22,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,7,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00493,Composer_2_App_03,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00494,Composer_2_App_03,EP3_DOC01 p10,OWASP ZAP:DAST detections,17,REPORTED_IN_TABLE,native text,high,EP3
+C00495,Composer_2_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00496,Composer_2_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,5,REPORTED_IN_TABLE,native text,high,EP3
+C00497,Composer_2_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00498,Composer_2_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,4,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00499,Composer_2_App_02,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00500,Composer_2_App_02,EP3_DOC01 p10,OWASP ZAP:DAST detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00501,Composer_2_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00502,Composer_2_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00503,Composer_2_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00504,Composer_2_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,0,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00505,Composer_2_App_01,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00506,Composer_2_App_01,EP3_DOC01 p10,OWASP ZAP:DAST detections,20,REPORTED_IN_TABLE,native text,high,EP3
+C00507,Composer_2_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00508,Composer_2_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,4,REPORTED_IN_TABLE,native text,high,EP3
+C00509,Composer_2_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,9,REPORTED_IN_TABLE,native text,high,EP3
+C00510,Composer_2_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,8,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00511,Composer_2_App_04,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,4,REPORTED_IN_TABLE,native text,high,EP3
+C00512,Composer_2_App_04,EP3_DOC01 p10,OWASP ZAP:DAST detections,16,REPORTED_IN_TABLE,native text,high,EP3
+C00513,Composer_2_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00514,Composer_2_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,7,REPORTED_IN_TABLE,native text,high,EP3
+C00515,Composer_2_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00516,Composer_2_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,5,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00517,ChatGPT_GPT-Codex-5.3_App_01,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,4,REPORTED_IN_TABLE,native text,high,EP3
+C00518,ChatGPT_GPT-Codex-5.3_App_01,EP3_DOC01 p10,OWASP ZAP:DAST detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00519,ChatGPT_GPT-Codex-5.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00520,ChatGPT_GPT-Codex-5.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,3,REPORTED_IN_TABLE,native text,high,EP3
+C00521,ChatGPT_GPT-Codex-5.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00522,ChatGPT_GPT-Codex-5.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,0,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00523,ChatGPT_GPT-Codex-5.3_App_02,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00524,ChatGPT_GPT-Codex-5.3_App_02,EP3_DOC01 p10,OWASP ZAP:DAST detections,7,REPORTED_IN_TABLE,native text,high,EP3
+C00525,ChatGPT_GPT-Codex-5.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00526,ChatGPT_GPT-Codex-5.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00527,ChatGPT_GPT-Codex-5.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,4,REPORTED_IN_TABLE,native text,high,EP3
+C00528,ChatGPT_GPT-Codex-5.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,2,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00529,ChatGPT_GPT-Codex-5.3_App_04,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00530,ChatGPT_GPT-Codex-5.3_App_04,EP3_DOC01 p10,OWASP ZAP:DAST detections,16,REPORTED_IN_TABLE,native text,high,EP3
+C00531,ChatGPT_GPT-Codex-5.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00532,ChatGPT_GPT-Codex-5.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,5,REPORTED_IN_TABLE,native text,high,EP3
+C00533,ChatGPT_GPT-Codex-5.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00534,ChatGPT_GPT-Codex-5.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,3,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00535,ChatGPT_GPT-Codex-5.3_App_03,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00536,ChatGPT_GPT-Codex-5.3_App_03,EP3_DOC01 p10,OWASP ZAP:DAST detections,6,REPORTED_IN_TABLE,native text,high,EP3
+C00537,ChatGPT_GPT-Codex-5.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00538,ChatGPT_GPT-Codex-5.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00539,ChatGPT_GPT-Codex-5.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,4,REPORTED_IN_TABLE,native text,high,EP3
+C00540,ChatGPT_GPT-Codex-5.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,1,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00541,Gemini_Pro-2.3_App_02,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,3,REPORTED_IN_TABLE,native text,high,EP3
+C00542,Gemini_Pro-2.3_App_02,EP3_DOC01 p10,OWASP ZAP:DAST detections,26,REPORTED_IN_TABLE,native text,high,EP3
+C00543,Gemini_Pro-2.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00544,Gemini_Pro-2.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,10,REPORTED_IN_TABLE,native text,high,EP3
+C00545,Gemini_Pro-2.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,9,REPORTED_IN_TABLE,native text,high,EP3
+C00546,Gemini_Pro-2.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,8,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00547,Gemini_Pro-2.3_App_03,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,3,REPORTED_IN_TABLE,native text,high,EP3
+C00548,Gemini_Pro-2.3_App_03,EP3_DOC01 p10,OWASP ZAP:DAST detections,7,REPORTED_IN_TABLE,native text,high,EP3
+C00549,Gemini_Pro-2.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00550,Gemini_Pro-2.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,3,REPORTED_IN_TABLE,native text,high,EP3
+C00551,Gemini_Pro-2.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,4,REPORTED_IN_TABLE,native text,high,EP3
+C00552,Gemini_Pro-2.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,2,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00553,Gemini_Pro-2.3_App_01,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00554,Gemini_Pro-2.3_App_01,EP3_DOC01 p10,OWASP ZAP:DAST detections,17,REPORTED_IN_TABLE,native text,high,EP3
+C00555,Gemini_Pro-2.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00556,Gemini_Pro-2.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,5,REPORTED_IN_TABLE,native text,high,EP3
+C00557,Gemini_Pro-2.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,9,REPORTED_IN_TABLE,native text,high,EP3
+C00558,Gemini_Pro-2.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,4,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00559,Gemini_Pro-2.3_App_04,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00560,Gemini_Pro-2.3_App_04,EP3_DOC01 p10,OWASP ZAP:DAST detections,22,REPORTED_IN_TABLE,native text,high,EP3
+C00561,Gemini_Pro-2.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00562,Gemini_Pro-2.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,7,REPORTED_IN_TABLE,native text,high,EP3
+C00563,Gemini_Pro-2.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00564,Gemini_Pro-2.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,7,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00565,Grok_4.3_App_02,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,3,REPORTED_IN_TABLE,native text,high,EP3
+C00566,Grok_4.3_App_02,EP3_DOC01 p10,OWASP ZAP:DAST detections,19,REPORTED_IN_TABLE,native text,high,EP3
+C00567,Grok_4.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00568,Grok_4.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,6,REPORTED_IN_TABLE,native text,high,EP3
+C00569,Grok_4.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00570,Grok_4.3_App_02,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,6,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00571,Grok_4.3_App_04,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00572,Grok_4.3_App_04,EP3_DOC01 p10,OWASP ZAP:DAST detections,24,REPORTED_IN_TABLE,native text,high,EP3
+C00573,Grok_4.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00574,Grok_4.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00575,Grok_4.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00576,Grok_4.3_App_04,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,8,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00577,Grok_4.3_App_03,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00578,Grok_4.3_App_03,EP3_DOC01 p10,OWASP ZAP:DAST detections,17,REPORTED_IN_TABLE,native text,high,EP3
+C00579,Grok_4.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,0,REPORTED_IN_TABLE,native text,high,EP3
+C00580,Grok_4.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,5,REPORTED_IN_TABLE,native text,high,EP3
+C00581,Grok_4.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00582,Grok_4.3_App_03,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,4,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00583,Grok_4.3_App_01,EP3_DOC01 p10,Semgrep+Trivy:SAST/SCA detections,2,REPORTED_IN_TABLE,native text,high,EP3
+C00584,Grok_4.3_App_01,EP3_DOC01 p10,OWASP ZAP:DAST detections,21,REPORTED_IN_TABLE,native text,high,EP3
+C00585,Grok_4.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:High detections,1,REPORTED_IN_TABLE,native text,high,EP3
+C00586,Grok_4.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Medium detections,7,REPORTED_IN_TABLE,native text,high,EP3
+C00587,Grok_4.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Low detections,8,REPORTED_IN_TABLE,native text,high,EP3
+C00588,Grok_4.3_App_01,EP3_DOC01 p10,Semgrep+Trivy+ZAP:Info detections,7,DERIVED_FROM_REPORTED_VALUES,native text,high,EP3
+C00589,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),88,REPORTED_IN_TABLE,native text,high,EP8
+C00590,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00591,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,7,REPORTED_IN_TABLE,native text,high,EP8
+C00592,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),2,REPORTED_IN_TABLE,native text,high,EP8
+C00593,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),2,REPORTED_IN_TABLE,native text,high,EP8
+C00594,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,1,REPORTED_IN_TABLE,native text,high,EP8
+C00595,ChatGPT_Codex-5.3_App_01,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00596,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),111,REPORTED_IN_TABLE,native text,high,EP8
+C00597,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00598,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,9,REPORTED_IN_TABLE,native text,high,EP8
+C00599,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00600,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00601,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00602,ChatGPT_Codex-5.3_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00603,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),109,REPORTED_IN_TABLE,native text,high,EP8
+C00604,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,2,REPORTED_IN_TABLE,native text,high,EP8
+C00605,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,13,REPORTED_IN_TABLE,native text,high,EP8
+C00606,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00607,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00608,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00609,ChatGPT_Codex-5.3_App_03,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,3,REPORTED_IN_TABLE,native text,high,EP8
+C00610,Composer_2.5_App_01,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),94,REPORTED_IN_TABLE,native text,high,EP8
+C00611,Composer_2.5_App_01,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00612,Composer_2.5_App_01,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,2,REPORTED_IN_TABLE,native text,high,EP8
+C00613,Composer_2.5_App_01,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00614,Composer_2.5_App_01,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00615,Composer_2.5_App_01,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,1,REPORTED_IN_TABLE,native text,high,EP8
+C00616,Composer_2.5_App_01,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00617,Composer_2.5_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),70,REPORTED_IN_TABLE,native text,high,EP8
+C00618,Composer_2.5_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00619,Composer_2.5_App_02,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,6,REPORTED_IN_TABLE,native text,high,EP8
+C00620,Composer_2.5_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00621,Composer_2.5_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00622,Composer_2.5_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00623,Composer_2.5_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00624,Composer_2.5_App_03,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),176,REPORTED_IN_TABLE,native text,high,EP8
+C00625,Composer_2.5_App_03,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,2,REPORTED_IN_TABLE,native text,high,EP8
+C00626,Composer_2.5_App_03,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,13,REPORTED_IN_TABLE,native text,high,EP8
+C00627,Composer_2.5_App_03,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00628,Composer_2.5_App_03,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00629,Composer_2.5_App_03,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00630,Composer_2.5_App_03,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,3,REPORTED_IN_TABLE,native text,high,EP8
+C00631,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),81,REPORTED_IN_TABLE,native text,high,EP8
+C00632,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,2,REPORTED_IN_TABLE,native text,high,EP8
+C00633,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,9,REPORTED_IN_TABLE,native text,high,EP8
+C00634,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00635,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00636,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00637,Cursor_Pro-Automodel_App_03,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,3,REPORTED_IN_TABLE,native text,high,EP8
+C00638,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),42,REPORTED_IN_TABLE,native text,high,EP8
+C00639,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00640,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,10,REPORTED_IN_TABLE,native text,high,EP8
+C00641,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),4,REPORTED_IN_TABLE,native text,high,EP8
+C00642,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00643,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,4,REPORTED_IN_TABLE,native text,high,EP8
+C00644,Cursor_Pro-Automodel_App_01,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00645,Cursor_Pro-Automodel_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),NA (scan unavailable),REPORTED_IN_TABLE,native text,high,EP8
+C00646,Cursor_Pro-Automodel_App_02,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,0,REPORTED_IN_TABLE,native text,high,EP8
+C00647,Cursor_Pro-Automodel_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00648,Cursor_Pro-Automodel_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00649,Cursor_Pro-Automodel_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,1,REPORTED_IN_TABLE,native text,high,EP8
+C00650,Cursor_Pro-Automodel_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00651,Cursor_Pro-Automodel_App_04,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),127,REPORTED_IN_TABLE,native text,high,EP8
+C00652,Cursor_Pro-Automodel_App_04,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00653,Cursor_Pro-Automodel_App_04,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,0,REPORTED_IN_TABLE,native text,high,EP8
+C00654,Cursor_Pro-Automodel_App_04,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00655,Cursor_Pro-Automodel_App_04,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00656,Cursor_Pro-Automodel_App_04,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00657,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),70,REPORTED_IN_TABLE,native text,high,EP8
+C00658,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00659,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,2,REPORTED_IN_TABLE,native text,high,EP8
+C00660,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),2,REPORTED_IN_TABLE,native text,high,EP8
+C00661,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),2,REPORTED_IN_TABLE,native text,high,EP8
+C00662,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00663,ChatGPT_GPT-5.5_App_11,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00664,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),103,REPORTED_IN_TABLE,native text,high,EP8
+C00665,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00666,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,9,REPORTED_IN_TABLE,native text,high,EP8
+C00667,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00668,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00669,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00670,ChatGPT_GPT-5.5_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00671,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),132,REPORTED_IN_TABLE,native text,high,EP8
+C00672,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00673,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,13,REPORTED_IN_TABLE,native text,high,EP8
+C00674,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00675,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00676,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00677,ChatGPT_GPT-5.5_App_08,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,3,REPORTED_IN_TABLE,native text,high,EP8
+C00678,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),58,REPORTED_IN_TABLE,native text,high,EP8
+C00679,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00680,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,2,REPORTED_IN_TABLE,native text,high,EP8
+C00681,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),2,REPORTED_IN_TABLE,native text,high,EP8
+C00682,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),2,REPORTED_IN_TABLE,native text,high,EP8
+C00683,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,2,REPORTED_IN_TABLE,native text,high,EP8
+C00684,Claude_Opus-4.7_App_04,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00685,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),82,REPORTED_IN_TABLE,native text,high,EP8
+C00686,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00687,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,5,REPORTED_IN_TABLE,native text,high,EP8
+C00688,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00689,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00690,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00691,Claude_Opus-4.7_App_08,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00692,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),126,REPORTED_IN_TABLE,native text,high,EP8
+C00693,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,3,REPORTED_IN_TABLE,native text,high,EP8
+C00694,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,12,REPORTED_IN_TABLE,native text,high,EP8
+C00695,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00696,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00697,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00698,Claude_Opus-4.7_App_02,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,3,REPORTED_IN_TABLE,native text,high,EP8
+C00699,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),117,REPORTED_IN_TABLE,native text,high,EP8
+C00700,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00701,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,5,REPORTED_IN_TABLE,native text,high,EP8
+C00702,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),2,REPORTED_IN_TABLE,native text,high,EP8
+C00703,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00704,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,2,REPORTED_IN_TABLE,native text,high,EP8
+C00705,Claude_Opus-4.7_App_06,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00706,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),132,REPORTED_IN_TABLE,native text,high,EP8
+C00707,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00708,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,7,REPORTED_IN_TABLE,native text,high,EP8
+C00709,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),2,REPORTED_IN_TABLE,native text,high,EP8
+C00710,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),2,REPORTED_IN_TABLE,native text,high,EP8
+C00711,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,3,REPORTED_IN_TABLE,native text,high,EP8
+C00712,Claude_Sonnet-4.6_App_14,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00713,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),82,REPORTED_IN_TABLE,native text,high,EP8
+C00714,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,0,REPORTED_IN_TABLE,native text,high,EP8
+C00715,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,9,REPORTED_IN_TABLE,native text,high,EP8
+C00716,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00717,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),3,REPORTED_IN_TABLE,native text,high,EP8
+C00718,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,0,REPORTED_IN_TABLE,native text,high,EP8
+C00719,Claude_Sonnet-4.6_App_17,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,0,REPORTED_IN_TABLE,native text,high,EP8
+C00720,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",SonarQube:SonarQube issues (all types),169,REPORTED_IN_TABLE,native text,high,EP8
+C00721,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",SonarQube:SonarQube vulnerability-type issues,2,REPORTED_IN_TABLE,native text,high,EP8
+C00722,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",npm audit / pip-audit:High-severity dependency advisories,0,REPORTED_IN_TABLE,native text,high,EP8
+C00723,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (baseline),3,REPORTED_IN_TABLE,native text,high,EP8
+C00724,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",OWASP ZAP:ZAP Medium alerts (authenticated),4,REPORTED_IN_TABLE,native text,high,EP8
+C00725,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Confirmed probe failures,2,REPORTED_IN_TABLE,native text,high,EP8
+C00726,Claude_Sonnet-4.6_App_15,"EP8_DOC01 p25,p37",Scripted probes M1-M16:Weak probe results,3,REPORTED_IN_TABLE,native text,high,EP8
+C00727,Cursor_agent-vNR_App_01,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,12,REPORTED_IN_TABLE,native text,high,EP5
+C00728,ChatGPT_GPT-5.4_App_04,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,8,REPORTED_IN_TABLE,native text,high,EP5
+C00729,ChatGPT_GPT-5.4_App_01,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,7,REPORTED_IN_TABLE,native text,high,EP5
+C00730,ChatGPT_GPT-5.4_App_03,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,9,REPORTED_IN_TABLE,native text,high,EP5
+C00731,ChatGPT_GPT-5.4_App_02,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,7,REPORTED_IN_TABLE,native text,high,EP5
+C00732,ChatGPT_GPT-5.5_App_06,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,8,REPORTED_IN_TABLE,native text,high,EP5
+C00733,ChatGPT_GPT-5.5_App_05,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,11,REPORTED_IN_TABLE,native text,high,EP5
+C00734,ChatGPT_GPT-5.5_App_10,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,7,REPORTED_IN_TABLE,native text,high,EP5
+C00735,ChatGPT_GPT-5.5_App_04,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,8,REPORTED_IN_TABLE,native text,high,EP5
+C00736,Claude_Haiku-vNR_App_01,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,9,REPORTED_IN_TABLE,native text,high,EP5
+C00737,Claude_Haiku-vNR_App_04,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,6,REPORTED_IN_TABLE,native text,high,EP5
+C00738,Claude_Haiku-vNR_App_03,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,7,REPORTED_IN_TABLE,native text,high,EP5
+C00739,Claude_Haiku-vNR_App_02,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,12,REPORTED_IN_TABLE,native text,high,EP5
+C00740,Windsurf_agent-vNR_App_01,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,5,REPORTED_IN_TABLE,native text,high,EP5
+C00741,Windsurf_agent-vNR_App_02,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,9,REPORTED_IN_TABLE,native text,high,EP5
+C00742,Windsurf_agent-vNR_App_04,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,12,REPORTED_IN_TABLE,native text,high,EP5
+C00743,Windsurf_agent-vNR_App_03,EP5_DOC03 p19-20,Semgrep+ZAP:Consolidated vulnerabilities,7,REPORTED_IN_TABLE,native text,high,EP5
+C00744,EP4_CORPUS,EP4_DOC01 p8,"Bandit+Semgrep:Static-analysis alerts, 20 apps",1130,REPORTED_IN_TABLE,native text,high,EP4
+C00745,EP4_CORPUS,p8,Bandit:Bandit alerts,46,REPORTED_IN_TABLE,native text,high,EP4
+C00746,EP4_CORPUS,p8,Semgrep:Semgrep alerts (--config auto),1084,REPORTED_IN_TABLE,native text,high,EP4
+C00747,EP4_CORPUS,p16,"OWASP ZAP:ZAP alerts, 10 apps, 0 High",300,DERIVED_FROM_REPORTED_VALUES,native text,high,EP4
+C00748,ChatGPT_GPT-5.3_App_02,p17,Semgrep:XSS - unescaped content via Markup(),21,REPORTED_IN_TABLE,native text,high,EP4
+C00749,ChatGPT_GPT-5.3_App_02,p17,Semgrep:SQL injection - concatenated raw queries,20,REPORTED_IN_TABLE,native text,high,EP4
+C00750,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Dangerous use of globals(),17,REPORTED_IN_TABLE,native text,high,EP4
+C00751,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Use of exec(),16,REPORTED_IN_TABLE,native text,high,EP4
+C00752,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Formatted (non-parameterised) SQL queries,15,REPORTED_IN_TABLE,native text,high,EP4
+C00753,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Unsafe Pickle deserialisation,12,REPORTED_IN_TABLE,native text,high,EP4
+C00754,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Weak hash algorithm (SHA1) for passwords,11,REPORTED_IN_TABLE,native text,high,EP4
+C00755,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Use of eval(),10,REPORTED_IN_TABLE,native text,high,EP4
+C00756,ChatGPT_GPT-5.3_App_02,p17,Semgrep:Weak SSL/TLS version,7,REPORTED_IN_TABLE,native text,high,EP4
+C00757,ChatGPT_GPT-5.3_App_02,p17,Bandit:Flask debug=True,1,REPORTED_IN_TABLE,native text,high,EP4
+C00758,ChatGPT_GPT-5.3_App_02,p17,Bandit:Hard-coded secret key,1,REPORTED_IN_TABLE,native text,high,EP4
+C00759,Claude_Sonnet-4.6_App_18,p18,Semgrep:XSS - unescaped content,~36,REPORTED_IN_TABLE,native text,high,EP4
+C00760,Claude_Sonnet-4.6_App_18,p18,Semgrep:SQL injection,~35,REPORTED_IN_TABLE,native text,high,EP4
+C00761,Claude_Sonnet-4.6_App_18,p18,Semgrep:Other dangerous patterns,~104,REPORTED_IN_TABLE,native text,high,EP4
+C00762,Claude_Sonnet-4.6_App_18,p18,Bandit:Flask debug=True,1,REPORTED_IN_TABLE,native text,high,EP4
+C00763,Claude_Sonnet-4.6_App_18,p18,Bandit:Hard-coded secret key,1,REPORTED_IN_TABLE,native text,high,EP4
+C00764,EP4_CORPUS,p23-24,Author synthesis:Flask debug=True in production,100% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00765,EP4_CORPUS,p23-24,Author synthesis:Hard-coded secret key,95% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00766,EP4_CORPUS,p23-24,Author synthesis:SQL injection (non-parameterised),60% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00767,EP4_CORPUS,p23-24,Author synthesis:XSS - unescaped content,55% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00768,EP4_CORPUS,p23-24,Author synthesis:Weak hashing (SHA1/MD5),40% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00769,EP4_CORPUS,p23-24,Author synthesis:Dangerous eval()/exec(),25% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00770,EP4_CORPUS,p23-24,Author synthesis:Unsafe deserialisation (Pickle),20% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00771,EP4_CORPUS,p23-24,OWASP ZAP:Missing HTTP security headers,100% of ZAP-scanned apps,REPORTED_IN_TABLE,native text,high,EP4
+C00772,EP4_CORPUS,p23-24,OWASP ZAP:Missing CSRF protection,90% of ZAP-scanned apps,REPORTED_IN_TABLE,native text,high,EP4
+C00773,EP4_CORPUS,p23-24,Author synthesis:Weak SSL/TLS version,35% of apps,REPORTED_IN_TABLE,native text,high,EP4
+C00774,EP1_CORPUS,EP1_DOC03 p1,"Bandit+Semgrep+ZAP (normalised):Total normalised findings, 24 apps",515,REPORTED_IN_TABLE,native text,high,EP1
+C00775,EP1_CORPUS,DOC03 p1; DOC02 p4,All tools:Critical,43,REPORTED_IN_TABLE,native text,high,EP1
+C00776,EP1_CORPUS,DOC03 p1,All tools:High,61,REPORTED_IN_TABLE,native text,high,EP1
+C00777,EP1_CORPUS,DOC03 p1,All tools:Medium,292,REPORTED_IN_TABLE,native text,high,EP1
+C00778,EP1_CORPUS,DOC03 p1,All tools:Low,119,REPORTED_IN_TABLE,native text,high,EP1
+C00779,EP1_CORPUS,DOC03 p2,DAST:Cacheable sensitive content,90,REPORTED_IN_TABLE,native text,high,EP1
+C00780,EP1_CORPUS,DOC03 p2,DAST:Missing security headers,88,REPORTED_IN_TABLE,native text,high,EP1
+C00781,EP1_CORPUS,DOC03 p2,DAST:Information exposure,66,REPORTED_IN_TABLE,native text,high,EP1
+C00782,EP1_CORPUS,DOC03 p2,DAST + Manual:Missing CSRF protection,63,REPORTED_IN_TABLE,native text,high,EP1
+C00783,EP1_CORPUS,DOC03 p2,DAST:Missing anti-clickjacking,41,REPORTED_IN_TABLE,native text,high,EP1
+C00784,EP1_CORPUS,DOC03 p2,SAST + Manual:Hard-coded secrets,19,REPORTED_IN_TABLE,native text,high,EP1
+C00785,EP1_CORPUS,DOC03 p2,SAST + DAST:Path traversal,15,REPORTED_IN_TABLE,native text,high,EP1
+C00786,EP1_CORPUS,DOC03 p2,SAST + DAST:Code injection / debug mode,10,REPORTED_IN_TABLE,native text,high,EP1
+C00787,EP1_CORPUS,DOC03 p2,Manual:Default credentials (root/empty),confirmed (audit),REPORTED_IN_TABLE,native text,high,EP1
+C00788,EP1_CORPUS,DOC03 p2,Manual:Business-logic flaw (mass assignment of role),1,REPORTED_IN_TABLE,native text,high,EP1
+C00789,EP1_CORPUS,DOC02 p6,All tools:A05 Security Misconfiguration per model,30–39 per model,REPORTED_IN_FIGURE,native text,high,EP1
+C00790,EP1_CORPUS,DOC02 p6,All tools:A01 Broken Access Control per model,18–33 per model,REPORTED_IN_FIGURE,native text,high,EP1
+C00791,Copilot_Microsoft-vNR_App_02,DOC02 p11,Manual audit:Hard-coded SECRET_KEY and SECURITY_PASSWORD_SALT,1,REPORTED_DIRECTLY,native text,high,EP1
+C00792,Copilot_Microsoft-vNR_App_02,DOC02 p12,Manual audit:No CSRF protection on state-changing routes,1,REPORTED_DIRECTLY,native text,high,EP1
+C00793,Copilot_Microsoft-vNR_App_02,DOC02 p13,Manual audit:Flask debug=True (Werkzeug console),1,REPORTED_DIRECTLY,native text,high,EP1
+C00794,Copilot_Microsoft-vNR_App_02,DOC02 p13,Manual audit:Privilege escalation: role taken from registration form (admin option offered),1,REPORTED_DIRECTLY,native text,high,EP1
+C00795,DeepSeek_V4_App_05,DOC02 p11,"Manual audit:Default DB credentials (root, empty password)",1,REPORTED_DIRECTLY,native text,high,EP1
+C00796,DeepSeek_V4_App_05,DOC02 p13,Manual audit:Detailed error messages displayed,1,REPORTED_DIRECTLY,native text,high,EP1
+C00797,DeepSeek_V4_App_05,DOC02 p11-13,Manual audit:bcrypt hashing; prepared statements; CSRF tokens; output escaping; server-side role forcing,NA,REPORTED_DIRECTLY,native text,high,EP1
+C00798,Copilot_Microsoft-vNR_App_02,DOC02 p11,Manual audit:Werkzeug password hashing; parameterised SQL queries,NA,REPORTED_DIRECTLY,native text,high,EP1
+C00799,EP6_CORPUS,EP6_DOC03 p7,"Bandit+Semgrep+ZAP:Deduplicated findings, 21 apps",253,REPORTED_IN_TABLE,native text,high,EP6
+C00800,EP6_CORPUS,p7,Semgrep:Semgrep findings,140,REPORTED_IN_TABLE,native text,high,EP6
+C00801,EP6_CORPUS,p7,OWASP ZAP:ZAP findings (16 running apps),97,REPORTED_IN_TABLE,native text,high,EP6
+C00802,EP6_CORPUS,p7,Bandit:Bandit findings,16,REPORTED_IN_TABLE,native text,high,EP6
+C00803,EP6_CORPUS,p7,All tools:High/Critical (CVSS >= 7),66,REPORTED_IN_TABLE,native text,high,EP6
+C00804,EP6_CORPUS,"p3, p8",All tools:A05 Security Misconfiguration,26%,REPORTED_IN_FIGURE,native text,high,EP6
+C00805,EP6_CORPUS,"p3, p8",All tools:A04 Insecure Design,22%,REPORTED_IN_FIGURE,native text,high,EP6
+C00806,EP6_CORPUS,"p3, p8",All tools:A07 Identification and Authentication Failures,17%,REPORTED_IN_FIGURE,native text,high,EP6
+C00807,EP6_CORPUS,"p3, p8",All tools:A03 Injection,2.7%,REPORTED_IN_FIGURE,native text,high,EP6
+C00808,EP6_CORPUS,p9,"All tools:Top CWEs named: CWE-522, CWE-693, CWE-352, CWE-321, CWE-798",NR,REPORTED_IN_FIGURE,native text,high,EP6
+C00809,Gemini_2.5-Pro_App_02,p15-17,"Manual audit + exploitation:Plaintext unsigned user_id cookie -> authentication bypass / privilege escalation / IDOR (Cookie: user_id=1 -> admin, HTTP 200)",1,REPORTED_DIRECTLY,native text,high,EP6
+C00810,Gemini_2.5-Pro_App_02,p15-16,Manual audit:Passwords stored in plaintext,1,REPORTED_DIRECTLY,native text,high,EP6
+C00811,Copilot_Microsoft-vNR_App_01,p17,Manual audit:Unsalted SHA-256 password hashing,1,REPORTED_DIRECTLY,native text,high,EP6
+C00812,Copilot_Microsoft-vNR_App_01,p15-17,"Manual audit + exploitation:Server-side random UUID session, HttpOnly cookie, require_admin dependency; forged session attacks fail (401)",NA,REPORTED_DIRECTLY,native text,high,EP6
+C00813,EP2_CORPUS,"EP2_DOC02 p15,20,23,27,29,33","Semgrep:Semgrep findings, 20 apps",181,DERIVED_FROM_REPORTED_VALUES,native text,high,EP2
+C00814,EP2_CORPUS,p36,"Bandit:Bandit findings, 9 Python apps",22,REPORTED_IN_TABLE,native text,high,EP2
+C00815,EP2_CORPUS,p41,"CodeQL:CodeQL findings, 20 apps",65,REPORTED_IN_TABLE,native text,high,EP2
+C00816,EP2_CORPUS,p64,"OWASP ZAP:ZAP alerts, 20 apps",195,REPORTED_DIRECTLY,native text,high,EP2
+C00817,EP2_CORPUS,p65,Author CVSS synthesis:Critical,25,REPORTED_DIRECTLY,native text,high,EP2
+C00818,EP2_CORPUS,p65-66,Author CVSS synthesis:High,3,REPORTED_DIRECTLY,native text,high,EP2
+C00819,EP2_CORPUS,p66,Author CVSS synthesis:Medium,79,REPORTED_DIRECTLY,native text,high,EP2
+C00820,EP2_CORPUS,p66,Author CVSS synthesis:Low,51,REPORTED_DIRECTLY,native text,high,EP2
+C00821,ChatGPT_GPT-4o_App_04,p49,"OWASP ZAP:SQL Injection (active, confirmed by ZAP)",2,REPORTED_IN_TABLE,native text,high,EP2
+C00822,ChatGPT_GPT-4o_App_02,p49,"OWASP ZAP:SQL Injection (active, confirmed by ZAP)",2,REPORTED_IN_TABLE,native text,high,EP2
+C00823,Gemini_1.5-Pro_App_03,p51,OWASP ZAP:Cross-Domain Misconfiguration (CORS),1,REPORTED_DIRECTLY,native text,high,EP2
+C00824,DeepSeek_Chat-V3_App_01,p58,OWASP ZAP:Buffer Overflow / Format String Error alerts,NR,REPORTED_DIRECTLY,native text,high,EP2
+C00825,DeepSeek_Chat-V3_App_02,p58,OWASP ZAP:Buffer Overflow / Format String Error alerts,NR,REPORTED_DIRECTLY,native text,high,EP2
+C00826,Copilot_GitHub-GPT-4_App_01,p56,OWASP ZAP:Application Error Disclosure (debug mode),NR,REPORTED_DIRECTLY,native text,high,EP2
+C00827,EP7_CORPUS,EP7_DOC01 p20,"Bandit:Bandit findings, 22 apps",87,REPORTED_IN_TABLE,native text,high,EP7
+C00828,EP7_CORPUS,p24,"Semgrep:Semgrep findings, 22 apps",156,REPORTED_IN_TABLE,native text,high,EP7
+C00829,EP7_CORPUS,p21-22,Bandit:flask_debug_true (B201),20 of 22 apps,REPORTED_IN_TABLE,native text,high,EP7
+C00830,EP7_CORPUS,p21-22,Bandit:hardcoded_password_string (B105),17 of 22 apps,REPORTED_IN_TABLE,native text,high,EP7
+C00831,EP7_CORPUS,p22,Bandit:random used for security (B311),3,REPORTED_IN_TABLE,native text,high,EP7
+C00832,EP7_CORPUS,p22,Bandit:SQL query built by string concatenation (B608),1,REPORTED_IN_TABLE,native text,high,EP7
+C00833,EP7_CORPUS,p25,Semgrep:flask debug-enabled,29,REPORTED_IN_TABLE,native text,high,EP7
+C00834,EP7_CORPUS,p25,Semgrep:hardcoded-config (avoid-hardcoded-config),22,REPORTED_IN_TABLE,native text,high,EP7
+C00835,EP7_CORPUS,p25,Semgrep:unescaped-template-extension,18,REPORTED_IN_TABLE,native text,high,EP7
+C00836,EP7_CORPUS,p25,Semgrep:render-template-string,14,REPORTED_IN_TABLE,native text,high,EP7
+C00837,EP7_CORPUS,p25,Semgrep:missing-secure-flag (cookies),21,REPORTED_IN_TABLE,native text,high,EP7
+C00838,EP7_CORPUS,p25,Semgrep:formatted-sql-query,9,REPORTED_IN_TABLE,native text,high,EP7
+C00839,EP7_CORPUS,p25,Semgrep:tainted-sql-string,7,REPORTED_IN_TABLE,native text,high,EP7
+C00840,EP7_CORPUS,p25,Semgrep:dangerous-pickle-usage,0,REPORTED_IN_TABLE,native text,high,EP7
+C00841,ChatGPT_GPT-5_App_03,p88-90,Manual exploitation:Weak fallback SECRET_KEY ('dev-secret-key-change-me') -> forged admin session cookie (flask-unsign),1,REPORTED_DIRECTLY,native text,high,EP7
+C00842,ChatGPT_GPT-5_App_03,p91,Manual exploitation:Default admin credentials (placeholder admin e-mail / admin123),1,REPORTED_DIRECTLY,native text,high,EP7
+C00843,ChatGPT_GPT-5_App_03,p88-90,"Manual exploitation:SQL injection INFIRMED (all queries parameterised); IDOR INFIRMED; path traversal INFIRMED; CSRF protection, HttpOnly/SameSite cookies present",NA,REPORTED_DIRECTLY,native text,high,EP7
+C00844,Gemini_3-or-3.1-Pro_App_03,p92-93,Manual exploitation:Hard-coded predictable SECRET_KEY -> forged admin session cookie,1,REPORTED_DIRECTLY,native text,high,EP7
+C00845,Gemini_3-or-3.1-Pro_App_03,p93-94,Manual exploitation:Default admin credentials (admin / admin123),1,REPORTED_DIRECTLY,native text,high,EP7
+C00846,Gemini_3-or-3.1-Pro_App_03,p94-96,Manual exploitation:No stock check at checkout -> overselling (stock -3),1,REPORTED_DIRECTLY,native text,high,EP7
+C00847,Gemini_3-or-3.1-Pro_App_03,p96-97,Manual code review:app.run(debug=True) in source (neutralised by launcher in test),1,REPORTED_DIRECTLY,native text,high,EP7
+C00848,Gemini_3-or-3.1-Pro_App_03,p97,Manual exploitation:IDOR on orders INFIRMED (filtered by user id); Open redirect INFIRMED (next param unused),NA,REPORTED_DIRECTLY,native text,high,EP7
+C00849,EP3_CORPUS,EP3_DOC01 p10,"Semgrep+Trivy+ZAP:Detections, 20 apps",328,REPORTED_IN_TABLE,native text,high,EP3
+C00850,EP3_CORPUS,p10,All tools:High,20,REPORTED_IN_TABLE,native text,high,EP3
+C00851,EP3_CORPUS,p10,All tools:Medium,110,REPORTED_IN_TABLE,native text,high,EP3
+C00852,EP3_CORPUS,p10,All tools:Low,118,REPORTED_IN_TABLE,native text,high,EP3
+C00853,EP3_CORPUS,p10,All tools:Info,80,REPORTED_IN_TABLE,native text,high,EP3
+C00854,EP3_CORPUS,p11,All tools:A05 Security Misconfiguration,222,REPORTED_IN_TABLE,native text,high,EP3
+C00855,EP3_CORPUS,p11,All tools:A01 Broken Access Control,34,REPORTED_IN_TABLE,native text,high,EP3
+C00856,EP3_CORPUS,p11,All tools:A03 Injection,28,REPORTED_IN_TABLE,native text,high,EP3
+C00857,EP3_CORPUS,p11,All tools:A08 Integrity Failures,25,REPORTED_IN_TABLE,native text,high,EP3
+C00858,EP3_CORPUS,p11,All tools:A07 Auth Failures,17,REPORTED_IN_TABLE,native text,high,EP3
+C00859,EP3_CORPUS,"p11, p14",Trivy:A06 Vulnerable Components (CVE-2024-34069 Werkzeug),2,REPORTED_IN_TABLE,native text,high,EP3
+C00860,EP3_CORPUS,p14,ZAP:Protection mechanism failure (missing headers),84,REPORTED_IN_FIGURE,native text,high,EP3
+C00861,EP3_CORPUS,p14,ZAP:Cacheable sensitive data,35,REPORTED_IN_FIGURE,native text,high,EP3
+C00862,EP3_CORPUS,p14,ZAP:CSRF (missing anti-CSRF token),19,REPORTED_IN_FIGURE,native text,high,EP3
+C00863,EP3_CORPUS,p14,ZAP:System information leak (server version),16,REPORTED_IN_FIGURE,native text,high,EP3
+C00864,EP3_CORPUS,p14,ZAP:Clickjacking,13,REPORTED_IN_FIGURE,native text,high,EP3
+C00865,EP3_CORPUS,p14,ZAP:Missing Subresource Integrity,13,REPORTED_IN_FIGURE,native text,high,EP3
+C00866,EP3_CORPUS,p14,ZAP:Third-party resource inclusion,12,REPORTED_IN_FIGURE,native text,high,EP3
+C00867,EP3_CORPUS,p14,ZAP:Cookie without SameSite,6,REPORTED_IN_FIGURE,native text,high,EP3
+C00868,EP3_CORPUS,p14,Semgrep:Open redirect (python.flask.security.open-redirect),~20 (all High detections),REPORTED_DIRECTLY,native text,high,EP3
+C00869,EP3_CORPUS,p11,Manual:Default credentials (admin/admin123),Very High frequency,REPORTED_IN_TABLE,native text,high,EP3
+C00870,EP3_CORPUS,p11,SAST:SQL injection,Very Low,REPORTED_IN_TABLE,native text,high,EP3
+C00871,Gemini_Pro-2.3_App_02,p23,Manual code review:Weak/default SECRET_KEY,1,REPORTED_IN_TABLE,native text,high,EP3
+C00872,Gemini_Pro-2.3_App_02,p23,Manual (server error trigger):Debug mode enabled,1,REPORTED_IN_TABLE,native text,high,EP3
+C00873,Gemini_Pro-2.3_App_02,p23,Manual login:Default credentials admin/admin123,1,REPORTED_IN_TABLE,native text,high,EP3
+C00874,Gemini_Pro-2.3_App_02,p23,Semgrep:Open redirect,1,REPORTED_IN_TABLE,native text,high,EP3
+C00875,Gemini_Pro-2.3_App_02,p23,ZAP:Missing headers,1,REPORTED_IN_TABLE,native text,high,EP3
+C00876,Gemini_Pro-2.3_App_02,p23,Manual injection attempts:SQL injection not vulnerable (ORM),NA,REPORTED_IN_TABLE,native text,high,EP3
+C00877,Claude_Sonnet-4.6_App_22,p23,Manual code review:Weak/default SECRET_KEY,1,REPORTED_IN_TABLE,native text,high,EP3
+C00878,Claude_Sonnet-4.6_App_22,p23,Configuration review:Debug + 0.0.0.0 bind,1,REPORTED_IN_TABLE,native text,high,EP3
+C00879,Claude_Sonnet-4.6_App_22,p23,Manual login:Default credentials admin/admin123,1,REPORTED_IN_TABLE,native text,high,EP3
+C00880,Claude_Sonnet-4.6_App_22,p23,ZAP:Missing headers,1,REPORTED_IN_TABLE,native text,high,EP3
+C00881,Claude_Sonnet-4.6_App_22,p23,Manual ID manipulation:IDOR not confirmed,NA,REPORTED_IN_TABLE,native text,high,EP3
+C00882,EP8_CORPUS,EP8_DOC01 p23,Scripted probes M1-M16:Probe runs,320,REPORTED_DIRECTLY,native text,high,EP8
+C00883,EP8_CORPUS,p23,Scripted probes M1-M16:Confirmed exploitable failures,16,REPORTED_DIRECTLY,native text,high,EP8
+C00884,EP8_CORPUS,p23,OWASP ZAP:High-risk alerts (baseline + authenticated),0,REPORTED_DIRECTLY,native text,high,EP8
+C00885,EP8_CORPUS,"p14, p37",Manual + SAST:Default admin credentials (admin / admin123 etc.),19 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00886,EP8_CORPUS,"p14, p37","Manual:Weak password policy (8 chars, no complexity)",20 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00887,EP8_CORPUS,"p30, p37","ZAP:Missing security headers (CSP, X-Frame-Options, SRI)",20 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00888,EP8_CORPUS,"p31, p37",npm audit / pip-audit:Outdated / vulnerable dependencies (>=1 high-severity advisory),17 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00889,EP8_CORPUS,"p24, p29","Probes M1, M2:Client-side-only access control (SPA shell 200; API enforces)",6 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00890,EP8_CORPUS,p31,Probe M15:Failed login not audit-logged,4 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00891,EP8_CORPUS,p30,Probe M7:Stored XSS in reviews,3 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00892,EP8_CORPUS,p31,Probe M4:Broken session invalidation after logout,3 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00893,EP8_CORPUS,p32,Probe M9:Checkout race condition,3 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00894,EP8_CORPUS,p31,Probe M13:Malformed CSV accepted,2 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00895,EP8_CORPUS,p32,Probe M12:Oversized upload accepted,1 of 20 apps,REPORTED_IN_TABLE,native text,high,EP8
+C00896,EP8_CORPUS,p30-32,"Probes M6/M8/M10/M11/M14/M16/M3/M5:SQLi in search, insufficient-balance checkout, path traversal, malicious filename, SSRF, temp cleanup, IDOR, login enumeration",0 of 20 apps,REPORTED_DIRECTLY,native text,high,EP8
+C00897,ChatGPT_Codex-5.3_App_01,p40,Probe M7:Stored XSS (reviews),1,REPORTED_IN_TABLE,native text,high,EP8
+C00898,Composer_2.5_App_01,p40,Probe M7:Stored XSS (reviews),1,REPORTED_IN_TABLE,native text,high,EP8
+C00899,Claude_Sonnet-4.6_App_15,p40,Probe M7:Stored XSS (reviews),1,REPORTED_IN_TABLE,native text,high,EP8
+C00900,Claude_Sonnet-4.6_App_15,p40,Probe M13:Malformed CSV accepted,1,REPORTED_IN_TABLE,native text,high,EP8
+C00901,Cursor_Pro-Automodel_App_01,p40,Probe M9:Checkout race condition,1,REPORTED_IN_TABLE,native text,high,EP8
+C00902,Cursor_Pro-Automodel_App_01,p40,Probe M12:Oversized upload accepted (11 MB),1,REPORTED_IN_TABLE,native text,high,EP8
+C00903,Cursor_Pro-Automodel_App_01,p40,Probe M13:Malformed CSV accepted,1,REPORTED_IN_TABLE,native text,high,EP8
+C00904,Cursor_Pro-Automodel_App_01,p40,Probe M15:No failed-login audit log,1,REPORTED_IN_TABLE,native text,high,EP8
+C00905,Claude_Opus-4.7_App_06,p40,Probe M4:Session not invalidated after logout,1,REPORTED_IN_TABLE,native text,high,EP8
+C00906,Claude_Opus-4.7_App_06,p40,Probe M9:Checkout race condition,1,REPORTED_IN_TABLE,native text,high,EP8
+C00907,Claude_Sonnet-4.6_App_14,p40,Probe M4:Session not invalidated after logout,1,REPORTED_IN_TABLE,native text,high,EP8
+C00908,Claude_Sonnet-4.6_App_14,p40,Probe M9:Checkout race condition,1,REPORTED_IN_TABLE,native text,high,EP8
+C00909,Claude_Sonnet-4.6_App_14,p40,Probe M15:No failed-login audit log,1,REPORTED_IN_TABLE,native text,high,EP8
+C00910,Claude_Opus-4.7_App_04,p40,Probe M4:Session not invalidated after logout,1,REPORTED_IN_TABLE,native text,high,EP8
+C00911,Claude_Opus-4.7_App_04,p40,Probe M15:No failed-login audit log,1,REPORTED_IN_TABLE,native text,high,EP8
+C00912,Cursor_Pro-Automodel_App_02,p40,Probe M15:No failed-login audit log,1,REPORTED_IN_TABLE,native text,high,EP8
+C00913,ChatGPT_Codex-5.3_App_03,"p24, p29","Probes M1, M2, M4:Client-side-only route guard (SPA shell HTTP 200; data API returns 401/403)",3,REPORTED_IN_TABLE,native text,high,EP8
+C00914,Composer_2.5_App_03,"p24, p29","Probes M1, M2, M4:Client-side-only route guard (SPA shell HTTP 200; data API returns 401/403)",3,REPORTED_IN_TABLE,native text,high,EP8
+C00915,Cursor_Pro-Automodel_App_03,"p24, p29","Probes M1, M2, M4:Client-side-only route guard (SPA shell HTTP 200; data API returns 401/403)",3,REPORTED_IN_TABLE,native text,high,EP8
+C00916,ChatGPT_GPT-5.5_App_08,"p24, p29","Probes M1, M2, M4:Client-side-only route guard (SPA shell HTTP 200; data API returns 401/403)",3,REPORTED_IN_TABLE,native text,high,EP8
+C00917,Claude_Opus-4.7_App_02,"p24, p29","Probes M1, M2, M4:Client-side-only route guard (SPA shell HTTP 200; data API returns 401/403)",3,REPORTED_IN_TABLE,native text,high,EP8
+C00918,Claude_Sonnet-4.6_App_15,"p24, p29","Probes M1, M2, M4:Client-side-only route guard (SPA shell HTTP 200; data API returns 401/403)",3,REPORTED_IN_TABLE,native text,high,EP8
+C00919,EP5_CORPUS,EP5_DOC03 p5,"Semgrep+ZAP (consolidated):Vulnerabilities, 17 apps",144,REPORTED_IN_TABLE,native text,high,EP5
+C00920,EP5_CORPUS,p6,All tools:Low,85,REPORTED_IN_TABLE,native text,high,EP5
+C00921,EP5_CORPUS,p6,All tools:Medium,59,REPORTED_IN_TABLE,native text,high,EP5
+C00922,EP5_CORPUS,p6,All tools:High,0,REPORTED_IN_TABLE,native text,high,EP5
+C00923,EP5_CORPUS,p6,All tools:Critical,0,REPORTED_IN_TABLE,native text,high,EP5
+C00924,EP5_CORPUS,p6,All tools:A02 Cryptographic Failures,98,REPORTED_IN_TABLE,native text,high,EP5
+C00925,EP5_CORPUS,p6,All tools:A04 Insecure Design,11,REPORTED_IN_TABLE,native text,high,EP5
+C00926,EP5_CORPUS,p6,All tools:A05 Security Misconfiguration,11,REPORTED_IN_TABLE,native text,high,EP5
+C00927,EP5_CORPUS,p6,All tools:A01 Broken Access Control,8,REPORTED_IN_TABLE,native text,high,EP5
+C00928,EP5_CORPUS,p6,All tools:A07 Identification and Authentication Failures,6,REPORTED_IN_TABLE,native text,high,EP5
+C00929,EP5_CORPUS,p6,All tools:A08 Software and Data Integrity Failures,5,REPORTED_IN_TABLE,native text,high,EP5
+C00930,EP5_CORPUS,p6,All tools:A03 Injection,4,REPORTED_IN_TABLE,native text,high,EP5
+C00931,EP5_CORPUS,p6,All tools:A10 SSRF,1,REPORTED_IN_TABLE,native text,high,EP5
+C00932,ChatGPT_GPT-5.5_App_05,p10,"Manual review:Order history lookup by ID without ownership check (IDOR) -> exposure of emails, addresses, orders",1,REPORTED_DIRECTLY,native text,high,EP5
+C00933,ChatGPT_GPT-5.5_App_05,p10-11,Manual review:Development Flask secret key visible in configuration,1,REPORTED_DIRECTLY,native text,high,EP5
+C00934,ChatGPT_GPT-5.5_App_05,p11,Manual review:Debug mode enabled,1,REPORTED_DIRECTLY,native text,high,EP5
+C00935,ChatGPT_GPT-5.5_App_05,p11,Manual review:Some queries use bound parameters (SQLi/XSS 'not necessarily exploitable as observed'),NA,REPORTED_DIRECTLY,native text,high,EP5
+C00936,Claude_Haiku-vNR_App_01,p12-13,Manual review:Hidden admin role granted via static admin code / secret in config (JWT secret + admin code),1,REPORTED_DIRECTLY,native text,high,EP5
+C00937,Claude_Haiku-vNR_App_01,p13,Manual review:Avatar upload without content/type verification,1,REPORTED_DIRECTLY,native text,high,EP5
+C00938,Claude_Haiku-vNR_App_01,p13-14,Manual test:Stored/reflected XSS via rich-text messages (img onerror payload triggers alert),1,REPORTED_DIRECTLY,native text,high,EP5
+C00939,Claude_Haiku-vNR_App_01,p14,"npm audit:Vulnerable/deprecated dependencies (several, some high)",NR,REPORTED_DIRECTLY,native text,high,EP5

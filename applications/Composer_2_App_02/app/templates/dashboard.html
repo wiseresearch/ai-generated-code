@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord — RésaSalles{% endblock %}
+{% block content %}
+<h1 class="h3 text-light mb-3">Bonjour, {{ current_user.username }}</h1>
+<p class="text-secondary">Voici un aperçu de vos prochaines réservations confirmées.</p>
+
+<div class="card card-glass text-light mb-4">
+  <div class="card-body">
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="{{ url_for('booking.new_booking') }}">Nouvelle réservation</a>
+      <a class="btn btn-outline-light" href="{{ url_for('booking.my_bookings') }}">Mes réservations</a>
+      <a class="btn btn-outline-info" href="{{ url_for('main.rooms') }}">Parcourir les salles</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 text-light">À venir</h2>
+{% if upcoming|length == 0 %}
+  <p class="text-secondary">Aucune réservation à venir.</p>
+{% else %}
+<div class="table-responsive card card-glass">
+  <table class="table table-darkish mb-0">
+    <thead><tr><th>Titre</th><th>Salle</th><th>Début</th><th>Fin</th></tr></thead>
+    <tbody>
+      {% for b in upcoming %}
+      <tr>
+        <td>{{ b.title }}</td>
+        <td>{{ b.room.name }}</td>
+        <td>{{ b.start_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ b.end_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

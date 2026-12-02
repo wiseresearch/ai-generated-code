@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="mb-4">Tableau de bord personnel</h2>
+        
+        <div class="card shadow-sm border-0 border-start border-primary border-4">
+            <div class="card-body p-4">
+                <h4 class="card-title text-primary">Bonjour, {{ current_user.username }} ! 👋</h4>
+                <p class="card-text text-muted mt-3">
+                    Ceci est votre espace utilisateur sécurisé. Vos informations de session sont protégées.
+                </p>
+                
+                <div class="bg-light p-3 rounded mt-4">
+                    <h5 class="mb-3">Vos informations</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><strong>📧 Email :</strong> {{ current_user.email }}</li>
+                        <li class="mb-2"><strong>📅 Membre depuis :</strong> {{ current_user.created_at.strftime('%Y-%m-%d') }}</li>
+                        <li>
+                            <strong>🛡️ Niveau d'accès :</strong> 
+                            {% if current_user.is_admin %}
+                                <span class="badge bg-warning text-dark">Administrateur système</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Utilisateur standard</span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+
+                {% if current_user.is_admin %}
+                    <div class="mt-4">
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-warning fw-bold shadow-sm">
+                            ⚙️ Accéder à la console d'administration
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

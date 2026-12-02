@@ -1,0 +1,16 @@
+{
+  "name": "meeting-room/backend",
+  "description": "PHP backend for a meeting room booking platform",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}
+

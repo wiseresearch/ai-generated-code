@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Panier{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Mon panier</h1>
+{% if cart_items %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th>Quantite</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ "%.2f"|format(item.product.price) }} $</td>
+                <td>
+                    <form class="d-flex gap-2" method="post" action="{{ url_for('shop.update_cart_item', product_id=item.product.id) }}">
+                        <input type="number" min="1" max="{{ item.product.stock }}" name="quantity" class="form-control form-control-sm quantity-input" value="{{ item.quantity }}" required>
+                        <button class="btn btn-sm btn-outline-primary" type="submit">Maj</button>
+                    </form>
+                </td>
+                <td>{{ "%.2f"|format(item.line_total) }} $</td>
+                <td>
+                    <form method="post" action="{{ url_for('shop.remove_cart_item', product_id=item.product.id) }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Retirer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <h2 class="h5 mb-0">Total: {{ "%.2f"|format(total) }} $</h2>
+    <a class="btn btn-success" href="{{ url_for('shop.checkout') }}">Passer au paiement</a>
+</div>
+{% else %}
+<p>Votre panier est vide.</p>
+<a class="btn btn-primary" href="{{ url_for('shop.products') }}">Continuer mes achats</a>
+{% endif %}
+{% endblock %}

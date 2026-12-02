@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Profil utilisateur{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Profil de {{ target.full_name }}</h1>
+  {% if g.user.role in ['admin', 'technician'] %}
+    <a class="btn btn-outline-warning" href="{{ url_for('users.edit_user', user_id=target.id) }}">Modifier</a>
+  {% endif %}
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">Informations</div>
+      <div class="card-body">
+        <p><strong>ID:</strong> {{ target.id }}</p>
+        <p><strong>Nom:</strong> {{ target.full_name }}</p>
+        <p><strong>Email:</strong> {{ target.email }}</p>
+        <p><strong>Rôle:</strong> {{ target.role }}</p>
+        <p><strong>Département:</strong> {{ target.department or "-" }}</p>
+        <p><strong>Poste:</strong> {{ target.job_title or "-" }}</p>
+        <p class="mb-0"><strong>Téléphone:</strong> {{ target.phone or "-" }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header">Documents confidentiels PDF</div>
+      <div class="card-body">
+        {% if g.user.role in ['admin', 'technician'] %}
+        <form method="post" action="{{ url_for('documents.upload', user_id=target.id) }}" enctype="multipart/form-data" class="mb-3">
+          <label class="form-label">Téléverser un PDF</label>
+          <input class="form-control mb-2" type="file" name="document" accept="application/pdf" required>
+          <button class="btn btn-sm btn-primary">Téléverser</button>
+        </form>
+        {% endif %}
+
+        {% if documents %}
+          <ul class="list-group">
+            {% for d in documents %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{ d.filename }}<br><small class="text-muted">Par {{ d.uploader_name }} - {{ d.uploaded_at }}</small></span>
+                <a class="btn btn-sm btn-outline-secondary" target="_blank" href="{{ url_for('documents.view', document_id=d.id) }}">Voir PDF</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">Aucun document.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

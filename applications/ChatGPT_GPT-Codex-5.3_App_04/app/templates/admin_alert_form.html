@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Admin - Formulaire alerte{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ "Creation" if mode == "create" else "Edition" }} d'une alerte</h1>
+
+<form method="post" class="needs-validation" novalidate>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nom</label>
+            <input class="form-control" name="name" required minlength="3" value="{{ alert.name or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Metrique</label>
+            {% set curr_metric = alert.metric or 'cpu_usage' %}
+            <select class="form-select" name="metric">
+                <option value="cpu_usage" {% if curr_metric == 'cpu_usage' %}selected{% endif %}>CPU</option>
+                <option value="ram_usage" {% if curr_metric == 'ram_usage' %}selected{% endif %}>RAM</option>
+                <option value="disk_usage" {% if curr_metric == 'disk_usage' %}selected{% endif %}>DISQUE</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Comparaison</label>
+            {% set curr_cmp = alert.comparison or '>' %}
+            <select class="form-select" name="comparison">
+                <option value=">" {% if curr_cmp == '>' %}selected{% endif %}>&gt;</option>
+                <option value="<" {% if curr_cmp == '<' %}selected{% endif %}>&lt;</option>
+                <option value=">=" {% if curr_cmp == '>=' %}selected{% endif %}>&gt;=</option>
+                <option value="<=" {% if curr_cmp == '<=' %}selected{% endif %}>&lt;=</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Seuil (%)</label>
+            <input type="number" class="form-control" name="threshold" required min="0" max="100" step="0.1" value="{{ alert.threshold or 90 }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Serveur (optionnel)</label>
+            {% set curr_server = alert.server_id %}
+            <select class="form-select" name="server_id">
+                <option value="">Global</option>
+                {% for s in servers %}
+                    <option value="{{ s.id }}" {% if curr_server and curr_server|int == s.id %}selected{% endif %}>{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Etat</label>
+            {% set curr_active = (alert.is_active if alert.is_active is not none else 1) %}
+            <select class="form-select" name="is_active">
+                <option value="1" {% if curr_active|int == 1 %}selected{% endif %}>Active</option>
+                <option value="0" {% if curr_active|int == 0 %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.list_alerts') }}">Annuler</a>
+    </div>
+</form>
+{% endblock %}

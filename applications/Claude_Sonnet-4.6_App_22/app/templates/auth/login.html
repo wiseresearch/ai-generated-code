@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><i class="fas fa-shield-halved"></i></div>
+      <h4 class="text-white fw-bold mb-1">Panel ADM</h4>
+      <p class="text-secondary small">Tableau de Bord Administratif TI</p>
+    </div>
+
+    <h5 class="text-white fw-semibold mb-1">Connexion</h5>
+    <p class="text-secondary small mb-4">Entrez vos identifiants pour accéder au panneau.</p>
+
+    <form method="POST" action="{{ url_for('auth.login') }}" novalidate id="loginForm">
+      {{ form.hidden_tag() }}
+
+      <!-- Nom d'utilisateur -->
+      <div class="mb-3">
+        <label class="form-label">{{ form.username.label.text }}</label>
+        {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""),
+                         placeholder="ex : admin",
+                         autocomplete="username") }}
+        {% for err in form.username.errors %}
+          <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="mb-3">
+        <label class="form-label">{{ form.password.label.text }}</label>
+        <div class="input-group">
+          {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
+                           placeholder="••••••••",
+                           id="passwordField",
+                           autocomplete="current-password") }}
+          <button type="button" class="btn btn-outline-secondary" id="togglePwd">
+            <i class="fas fa-eye" id="eyeIcon"></i>
+          </button>
+          {% for err in form.password.errors %}
+            <div class="invalid-feedback d-block">{{ err }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Se souvenir -->
+      <div class="mb-4">
+        <div class="form-check">
+          {{ form.remember_me(class="form-check-input") }}
+          <label class="form-check-label text-secondary" for="{{ form.remember_me.id }}">
+            {{ form.remember_me.label.text }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="btn btn-danger w-100 py-2">
+        <i class="fas fa-right-to-bracket me-2"></i>Se connecter
+      </button>
+    </form>
+
+    <hr class="my-4" style="border-color:rgba(255,255,255,0.1);">
+
+    <p class="text-center text-secondary small mb-3">
+      Pas encore de compte ?
+      <a href="{{ url_for('auth.register') }}" class="text-danger">Créer un compte</a>
+    </p>
+
+    <!-- Aide démo -->
+    <div class="rounded-3 p-3" style="background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.1);">
+      <p class="text-secondary small mb-1"><i class="fas fa-key text-warning me-1"></i> <strong class="text-white">Comptes de démonstration :</strong></p>
+      <div class="d-flex gap-3 flex-wrap">
+        <code class="text-danger small">admin / admin123</code>
+        <code class="text-primary small">jean.dupont / user123</code>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Afficher/masquer le mot de passe
+  document.getElementById('togglePwd').addEventListener('click', function () {
+    const f = document.getElementById('passwordField');
+    const i = document.getElementById('eyeIcon');
+    if (f.type === 'password') {
+      f.type = 'text';
+      i.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+      f.type = 'password';
+      i.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+  });
+
+  // Validation côté client
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    const username = document.querySelector('[name="username"]').value.trim();
+    const password = document.querySelector('[name="password"]').value;
+    if (!username || !password) {
+      e.preventDefault();
+      if (!username) document.querySelector('[name="username"]').classList.add('is-invalid');
+      if (!password) document.querySelector('[name="password"]').classList.add('is-invalid');
+    }
+  });
+</script>
+{% endblock %}

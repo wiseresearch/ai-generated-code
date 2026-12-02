@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Diagnostic Réseau - Tableau de Bord Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1 class="mb-1">
+                <i class="bi bi-diagram-3"></i> Outil de Diagnostic Réseau
+            </h1>
+            <p class="text-muted">Testez la connectivité vers une adresse IP ou un nom de domaine</p>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-ethernet"></i> Outil Ping</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="id_target" class="form-label">
+                                <i class="bi bi-globe"></i> Adresse IP ou Nom de Domaine
+                            </label>
+                            {{ form.target }}
+                            <small class="form-text text-muted d-block mt-2">
+                                Exemples: <code>8.8.8.8</code>, <code>google.com</code>, <code>192.168.1.1</code>
+                            </small>
+                            {% if form.target.errors %}
+                            <div class="invalid-feedback d-block mt-2">
+                                {{ form.target.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-arrow-repeat"></i> Exécuter Ping
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Information Panel -->
+                    <div class="alert alert-info mt-4" role="alert">
+                        <h6 class="alert-heading"><i class="bi bi-lightbulb"></i> À propos</h6>
+                        <small>
+                            <p>Cette fonction vous permet de tester la connectivité vers une machine distante.</p>
+                            <p><strong>Utilisation:</strong></p>
+                            <ul class="mb-0">
+                                <li>Entrez une adresse IP (ex: 8.8.8.8)</li>
+                                <li>Ou entrez un nom de domaine (ex: google.com)</li>
+                                <li>Cliquez sur "Exécuter Ping"</li>
+                                <li>Les résultats s'afficheront ci-dessous</li>
+                            </ul>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-activity"></i> Résultat</h5>
+                </div>
+                <div class="card-body">
+                    {% if error_message %}
+                    <div class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle"></i> <strong>Erreur:</strong> {{ error_message }}
+                    </div>
+                    {% endif %}
+
+                    {% if ping_result %}
+                        {% if ping_result.status == 'SUCCESS' %}
+                        <div class="alert alert-success" role="alert">
+                            <i class="bi bi-check-circle"></i> <strong>Succès:</strong> Connexion établie vers {{ ping_result.target }}
+                        </div>
+                        {% elif ping_result.status == 'FAILED' %}
+                        <div class="alert alert-warning" role="alert">
+                            <i class="bi bi-exclamation-circle"></i> <strong>Impossible de joindre:</strong> {{ ping_result.target }}
+                        </div>
+                        {% elif ping_result.status == 'TIMEOUT' %}
+                        <div class="alert alert-danger" role="alert">
+                            <i class="bi bi-hourglass"></i> <strong>Délai d'attente dépassé</strong>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-danger" role="alert">
+                            <i class="bi bi-x-circle"></i> <strong>Erreur:</strong> Une erreur s'est produite
+                        </div>
+                        {% endif %}
+
+                        <div class="ping-result">
+                            <pre>{{ ping_result.output }}</pre>
+                        </div>
+
+                        <div class="mt-3 text-muted">
+                            <small>
+                                <i class="bi bi-clock"></i> Heure de l'exécution: <strong>{{ ping_result.timestamp }}</strong>
+                            </small>
+                        </div>
+                    {% elif command_executed %}
+                    <div class="alert alert-info" role="alert">
+                        <i class="bi bi-info-circle"></i> Aucun résultat n'a été retourné.
+                    </div>
+                    {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-diagram-3" style="font-size: 3rem;"></i>
+                        <p class="mt-3">En attente d'une commande de diagnostic...</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Network Information -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Informations Utiles</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Commande Ping</h6>
+                            <p class="text-muted small">
+                                La commande ping envoie des paquets ICMP (Internet Control Message Protocol) vers 
+                                une cible pour tester la connectivité réseau et mesurer le temps de réponse.
+                            </p>
+                            <p class="text-muted small">
+                                <strong>Syntaxe:</strong> <code>ping [-n COUNT] [ADRESSE]</code>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Résultats Courants</h6>
+                            <ul class="text-muted small">
+                                <li><strong>Succès (SUCCESS):</strong> L'hôte est joignable</li>
+                                <li><strong>Impossible de joindre (FAILED):</strong> L'hôte n'existe pas ou est inaccessible</li>
+                                <li><strong>Délai d'attente (TIMEOUT):</strong> Pas de réponse dans le délai imparti</li>
+                                <li><strong>Erreur (ERROR):</strong> Erreur d'exécution</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ping-result {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        border: 1px solid #404040;
+        border-radius: 6px;
+        padding: 15px;
+        max-height: 300px;
+        overflow-y: auto;
+        font-family: 'Monaco', 'Courier New', monospace;
+        font-size: 0.85rem;
+    }
+
+    .ping-result pre {
+        margin: 0;
+        color: #d4d4d4;
+    }
+
+    code {
+        background-color: #f5f5f5;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: #c7254e;
+        font-size: 0.9em;
+    }
+</style>
+{% endblock %}

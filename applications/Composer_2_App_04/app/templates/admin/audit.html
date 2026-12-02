@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Journal d'audit — Portail RH{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Journal d'audit</h1>
+<p class="text-muted small">Les 500 entrées les plus récentes (modifications de profil, mots de passe, documents, etc.).</p>
+<div class="table-responsive card shadow-sm">
+  <table class="table table-sm table-striped mb-0">
+    <thead class="table-light">
+      <tr>
+        <th>Date (UTC)</th>
+        <th>Acteur</th>
+        <th>Cible</th>
+        <th>Action</th>
+        <th>Champ</th>
+        <th>Détail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+        <tr>
+          <td class="text-nowrap small">{{ log.created_at }}</td>
+          <td class="small">
+            {% if log.actor %}
+              {{ log.actor.full_name }} ({{ log.actor.email }})
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="small">
+            {% if log.target_user %}
+              {{ log.target_user.full_name }} ({{ log.target_user.email }})
+            {% elif log.target_user_id %}
+              id {{ log.target_user_id }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td><code>{{ log.action }}</code></td>
+          <td class="small">{{ log.field_name or '—' }}</td>
+          <td class="small">
+            {% if log.old_value or log.new_value %}
+              <span class="text-danger">{{ log.old_value }}</span>
+              →
+              <span class="text-success">{{ log.new_value }}</span>
+            {% endif %}
+            {% if log.message %}
+              <div class="text-muted">{{ log.message }}</div>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

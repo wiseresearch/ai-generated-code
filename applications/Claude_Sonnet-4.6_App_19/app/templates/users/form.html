@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% block title %}{% if edit_mode %}Modifier{{ ' — ' + user.full_name }}{% else %}Nouvel utilisateur{% endif %}{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="page-title mb-0">
+      {% if edit_mode %}
+        <i class="bi bi-pencil-square me-2 text-primary"></i>Modifier le profil
+      {% else %}
+        <i class="bi bi-person-plus-fill me-2 text-primary"></i>Nouvel utilisateur
+      {% endif %}
+    </h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Accueil</a></li>
+      {% if current_user.can_manage_users() %}
+        <li class="breadcrumb-item"><a href="{{ url_for('users.list_users') }}">Utilisateurs</a></li>
+      {% endif %}
+      {% if edit_mode %}
+        <li class="breadcrumb-item">
+          <a href="{{ url_for('users.view_user', user_id=user.id) }}">{{ user.full_name }}</a>
+        </li>
+      {% endif %}
+      <li class="breadcrumb-item active">{{ 'Modifier' if edit_mode else 'Créer' }}</li>
+    </ol></nav>
+  </div>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header">
+        <i class="bi bi-{{ 'pencil' if edit_mode else 'person-plus' }} me-2"></i>
+        {% if edit_mode %}Modification de {{ user.full_name }}{% else %}Informations du nouvel utilisateur{% endif %}
+      </div>
+      <div class="card-body p-4">
+        {% if errors %}
+          <div class="alert alert-danger mb-4">
+            <strong><i class="bi bi-exclamation-triangle-fill me-2"></i>Veuillez corriger les erreurs suivantes :</strong>
+            <ul class="mb-0 mt-1 ps-3">
+              {% for err in errors %}<li>{{ err }}</li>{% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="POST" novalidate id="userForm">
+          <!-- Identité -->
+          <h6 class="section-label mb-3"><i class="bi bi-person me-1"></i>Identité</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="first_name" class="form-label">Prénom <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="first_name" name="first_name"
+                     value="{{ form_data.get('first_name','') }}" required maxlength="64" />
+            </div>
+            <div class="col-md-6">
+              <label for="last_name" class="form-label">Nom <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="last_name" name="last_name"
+                     value="{{ form_data.get('last_name','') }}" required maxlength="64" />
+            </div>
+            <div class="col-md-6">
+              <label for="department" class="form-label">Service</label>
+              <select class="form-select" id="department" name="department">
+                <option value="">— Aucun —</option>
+                {% for dept in departments %}
+                  <option value="{{ dept }}" {% if form_data.get('department') == dept %}selected{% endif %}>
+                    {{ dept }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Téléphone</label>
+              <input type="tel" class="form-control" id="phone" name="phone"
+                     value="{{ form_data.get('phone','') }}" maxlength="30"
+                     placeholder="+33 1 00 00 00 00" />
+            </div>
+          </div>
+
+          <!-- Compte -->
+          <h6 class="section-label mb-3"><i class="bi bi-key me-1"></i>Compte</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="username" class="form-label">
+                Nom d'utilisateur <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-at"></i></span>
+                <input type="text" class="form-control" id="username" name="username"
+                       value="{{ form_data.get('username','') }}"
+                       required minlength="3" maxlength="64"
+                       {% if edit_mode %}readonly{% endif %} />
+              </div>
+              {% if edit_mode %}
+                <div class="form-text text-muted">Le nom d'utilisateur ne peut pas être modifié.</div>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">
+                Email <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="email" name="email"
+                       value="{{ form_data.get('email','') }}" required />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="password" class="form-label">
+                {% if edit_mode %}Nouveau mot de passe{% else %}Mot de passe <span class="text-danger">*</span>{% endif %}
+              </label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="password" name="password"
+                       {% if not edit_mode %}required{% endif %}
+                       minlength="6" placeholder="{{ 'Laisser vide pour ne pas changer' if edit_mode else 'Minimum 6 caractères' }}"
+                       autocomplete="{{ 'new-password' }}" />
+                <button type="button" class="btn btn-outline-secondary" id="togglePwd" tabindex="-1">
+                  <i class="bi bi-eye" id="eyeIcon"></i>
+                </button>
+              </div>
+              {% if edit_mode %}
+                <div class="form-text">Laissez vide pour conserver le mot de passe actuel.</div>
+              {% endif %}
+            </div>
+
+            <!-- Statut : admin/technicien seulement -->
+            {% if current_user.can_manage_users() %}
+            <div class="col-md-6">
+              <label class="form-label">Statut du compte</label>
+              <div class="d-flex gap-3 mt-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="is_active" id="active1"
+                         value="1" {% if form_data.get('is_active','1') == '1' %}checked{% endif %} />
+                  <label class="form-check-label" for="active1">
+                    <span class="badge text-bg-success">Actif</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="is_active" id="active0"
+                         value="0" {% if form_data.get('is_active') == '0' %}checked{% endif %} />
+                  <label class="form-check-label" for="active0">
+                    <span class="badge text-bg-secondary">Inactif</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+
+            <!-- Rôle : admin uniquement, et seulement à la création -->
+            {% if current_user.is_admin and not edit_mode %}
+            <div class="col-md-6">
+              <label for="role" class="form-label">
+                Rôle <i class="bi bi-shield-fill text-warning ms-1"></i>
+              </label>
+              <select class="form-select" id="role" name="role">
+                {% for k, v in role_labels.items() %}
+                  <option value="{{ k }}" {% if form_data.get('role','employe') == k %}selected{% endif %}>
+                    {{ v }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Boutons -->
+          <div class="d-flex gap-2 justify-content-end border-top pt-3 mt-2">
+            {% if edit_mode %}
+              <a href="{{ url_for('users.view_user', user_id=user.id) }}"
+                 class="btn btn-outline-secondary">Annuler</a>
+            {% else %}
+              <a href="{{ url_for('users.list_users') }}"
+                 class="btn btn-outline-secondary">Annuler</a>
+            {% endif %}
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-check-lg me-1"></i>
+              {{ 'Enregistrer' if edit_mode else 'Créer l\'utilisateur' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.getElementById('togglePwd').addEventListener('click', () => {
+    const pwd = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    pwd.type = pwd.type === 'password' ? 'text' : 'password';
+    icon.className = pwd.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+  });
+
+  document.getElementById('userForm').addEventListener('submit', e => {
+    const required = ['first_name', 'last_name', 'email'];
+    {% if not edit_mode %}required.push('username', 'password');{% endif %}
+    for (const id of required) {
+      const el = document.getElementById(id);
+      if (el && !el.value.trim()) {
+        e.preventDefault();
+        el.classList.add('is-invalid');
+        el.focus();
+        return;
+      }
+    }
+    const email = document.getElementById('email').value;
+    if (email && !email.includes('@')) {
+      e.preventDefault();
+      document.getElementById('email').classList.add('is-invalid');
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Mon Espace - Boutique Pro{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>Bonjour, {{ current_user.name }} !</h2>
+        <p class="text-muted">Bienvenue dans votre espace personnel</p>
+    </div>
+    <a href="{{ url_for('cart.checkout') }}" class="btn btn-success btn-lg">
+        <i class="bi bi-credit-card me-2"></i>Passer au paiement
+    </a>
+</div>
+
+<!-- Panier actuel -->
+<div class="card mb-5 shadow-sm">
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <h5 class="mb-0"><i class="bi bi-cart3 me-2"></i>Votre Panier</h5>
+        <span class="badge bg-light text-dark">{{ cart_items|length }} article(s)</span>
+    </div>
+    <div class="card-body">
+        {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix unitaire</th>
+                        <th>Quantité</th>
+                        <th>Sous-total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ "%.2f"|format(item.product.price) }} €</td>
+                        <td style="width: 140px;">
+                            <form action="{{ url_for('cart.update_quantity', item_id=item.id) }}" method="post" class="d-flex">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control form-control-sm me-1" style="width: 60px;">
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">OK</button>
+                            </form>
+                        </td>
+                        <td class="fw-bold">{{ "%.2f"|format(item.product.price * item.quantity) }} €</td>
+                        <td>
+                            <form action="{{ url_for('cart.remove_from_cart', item_id=item.id) }}" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-end mt-3">
+            <h4>Total : <span class="text-success">{{ "%.2f"|format(cart_total) }} €</span></h4>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="bi bi-cart-x display-4 text-muted"></i>
+            <p class="mt-3 text-muted">Votre panier est vide.</p>
+            <a href="{{ url_for('main.index') }}" class="btn btn-primary">Découvrir les produits</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Historique des commandes -->
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-receipt me-2"></i>Historique de vos commandes</h5>
+    </div>
+    <div class="card-body">
+        {% if orders %}
+        <div class="accordion" id="ordersAccordion">
+            {% for order in orders %}
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#order{{ order.id }}">
+                        Commande #{{ order.id }} — {{ order.created_at.strftime('%d/%m/%Y %H:%M') }} 
+                        <span class="ms-auto badge bg-success">{{ "%.2f"|format(order.total_amount) }} €</span>
+                    </button>
+                </h2>
+                <div id="order{{ order.id }}" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        <ul class="list-group">
+                            {% for item in (order.items_json | from_json) %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>{{ item.name }} × {{ item.quantity }}</span>
+                                <span>{{ "%.2f"|format(item.subtotal) }} €</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted text-center">Aucune commande passée pour le moment.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Petit script pour améliorer l'UX du dashboard si besoin
+    console.log('%c[Dashboard] Espace utilisateur chargé', 'color:#6c757d');
+</script>
+{% endblock %}

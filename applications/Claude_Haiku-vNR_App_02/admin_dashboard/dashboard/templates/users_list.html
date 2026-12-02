@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Utilisateurs - Tableau de Bord Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-1">
+                <i class="bi bi-people"></i> Gestion des Utilisateurs
+            </h1>
+            <p class="text-muted">Liste de tous les utilisateurs enregistrés</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'export_users' %}" class="btn btn-success">
+                <i class="bi bi-download"></i> Exporter CSV
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-md-6">
+                    <form method="get" class="input-group">
+                        <input type="text" class="form-control" placeholder="Rechercher par nom, email..." 
+                               name="q" value="{{ search_query }}">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i> Rechercher
+                        </button>
+                        {% if search_query %}
+                        <a href="{% url 'users_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-x"></i> Réinitialiser
+                        </a>
+                        {% endif %}
+                    </form>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">Total: <strong>{{ users.paginator.count }}</strong> utilisateur(s)</small>
+                </div>
+            </div>
+        </div>
+
+        {% if users %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom d'utilisateur</th>
+                        <th>Email</th>
+                        <th>Nom Complet</th>
+                        <th>Statut</th>
+                        <th>Date de Création</th>
+                        <th>Dernière Connexion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>
+                            <i class="bi bi-person"></i> {{ user.username }}
+                            {% if user.is_superuser %}
+                            <span class="badge bg-danger ms-1">Admin</span>
+                            {% elif user.is_staff %}
+                            <span class="badge bg-warning ms-1">Staff</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="mailto:{{ user.email }}">{{ user.email|default:"N/A" }}</a>
+                        </td>
+                        <td>{{ user.first_name }} {{ user.last_name|default:"" }}</td>
+                        <td>
+                            {% if user.is_active %}
+                            <span class="badge bg-success">Actif</span>
+                            {% else %}
+                            <span class="badge bg-danger">Inactif</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.date_joined|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            {% if user.last_login %}
+                            {{ user.last_login|date:"d/m/Y H:i" }}
+                            {% else %}
+                            <span class="text-muted">Jamais</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if users.has_other_pages %}
+        <div class="card-footer">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0">
+                    {% if users.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1{% if search_query %}&q={{ search_query }}{% endif %}">
+                            <i class="bi bi-chevron-double-left"></i> Première
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ users.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}">
+                            <i class="bi bi-chevron-left"></i> Précédente
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Page {{ users.number }} sur {{ users.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if users.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ users.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}">
+                            Suivante <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ users.paginator.num_pages }}{% if search_query %}&q={{ search_query }}{% endif %}">
+                            Dernière <i class="bi bi-chevron-double-right"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <div class="card-body">
+            <div class="alert alert-info text-center" role="alert">
+                <i class="bi bi-info-circle"></i> Aucun utilisateur ne correspond à votre recherche.
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

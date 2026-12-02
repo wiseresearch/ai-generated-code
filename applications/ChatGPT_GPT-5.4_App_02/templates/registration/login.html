@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="login-wrap">
+    <div class="panel" style="width: 100%; max-width: 420px;">
+        <h1 class="title">Connexion administrateur</h1>
+        <p class="subtitle">Authentifie-toi pour acceder au tableau de bord.</p>
+        {% if form.errors %}
+            <div class="message error">Identifiants invalides.</div>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <p>
+                <label for="{{ form.username.id_for_label }}">Nom d'utilisateur</label>
+                {{ form.username }}
+            </p>
+            <p>
+                <label for="{{ form.password.id_for_label }}">Mot de passe</label>
+                {{ form.password }}
+            </p>
+            <button type="submit">Se connecter</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

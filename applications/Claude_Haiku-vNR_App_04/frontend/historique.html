@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des Commandes - E-Commerce</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">🛍️ ShopHub</a>
+            <nav class="nav-menu">
+                <a href="index.html">Accueil</a>
+                <a href="#" onclick="goToCart(); return false;">Panier</a>
+                <a href="historique.html">Mon Historique</a>
+            </nav>
+            <div class="nav-icons">
+                <div class="user-icon" onclick="showAuthModal()" title="Connexion/Inscription">👤</div>
+                <div class="cart-icon" onclick="goToCart()" title="Voir le panier">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteneur principal -->
+    <div class="container">
+        <div style="margin-bottom: 2rem;">
+            <h1 style="margin-bottom: 1rem;">📦 Historique de mes Commandes</h1>
+            
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                <h3 style="margin-bottom: 1rem;">Rechercher une Commande</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" 
+                           id="order-search" 
+                           placeholder="Entrez l'ID ou le numéro de commande (ex: ORD-2025-001)" 
+                           style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;" />
+                    <button class="btn btn-primary" onclick="searchOrder()" style="padding: 0.75rem 2rem;">🔍 Rechercher</button>
+                    <button class="btn btn-secondary" onclick="loadMyOrders()" style="padding: 0.75rem 2rem;">Afficher Mes Commandes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Chargement des commandes...</p>
+        </div>
+
+        <!-- Container des commandes -->
+        <div class="orders-container" id="orders-container">
+            <!-- Les commandes seront insérées ici -->
+        </div>
+
+        <!-- État vide -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-state-icon">📭</div>
+            <p>Aucune commande trouvée.</p>
+            <p style="font-size: 0.9rem; color: var(--secondary-color);">Connectez-vous pour voir vos commandes ou utilisez la barre de recherche ci-dessus.</p>
+        </div>
+    </div>
+
+    <!-- Modal Authentification -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="auth-title">Connexion</span>
+                <button class="modal-close" onclick="closeModal('auth-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="login-form">
+                    <div class="form-group">
+                        <label>Nom d'utilisateur</label>
+                        <input type="text" id="login-username" />
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="login-password" />
+                    </div>
+                    <p style="text-align: center; margin-bottom: 1rem;">
+                        Pas de compte ? <a href="#" onclick="toggleAuthForm(); return false;" style="color: var(--primary-color); cursor: pointer;">S'inscrire</a>
+                    </p>
+                    <button class="btn btn-primary" onclick="loginUser()" style="width: 100%;">Se connecter</button>
+                </div>
+
+                <div id="register-form" style="display: none;">
+                    <div class="form-group">
+                        <label>Nom d'utilisateur</label>
+                        <input type="text" id="register-username" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="register-email" />
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="register-password" />
+                    </div>
+                    <div class="form-group">
+                        <label>Prénom (optionnel)</label>
+                        <input type="text" id="register-firstname" />
+                    </div>
+                    <div class="form-group">
+                        <label>Nom (optionnel)</label>
+                        <input type="text" id="register-lastname" />
+                    </div>
+                    <p style="text-align: center; margin-bottom: 1rem;">
+                        Vous avez un compte ? <a href="#" onclick="toggleAuthForm(); return false;" style="color: var(--primary-color); cursor: pointer;">Se connecter</a>
+                    </p>
+                    <button class="btn btn-primary" onclick="registerUser()" style="width: 100%;">S'inscrire</button>
+                </div>
+
+                <div id="user-profile" style="display: none;">
+                    <p style="margin-bottom: 1rem;">Bienvenue, <strong id="user-name"></strong>!</p>
+                    <p style="margin-bottom: 1rem; color: var(--secondary-color); font-size: 0.9rem;" id="user-email"></p>
+                    <button class="btn btn-danger" onclick="logoutUser()" style="width: 100%;">Se déconnecter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Détails Commande -->
+    <div class="modal" id="order-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="detail-order-number">Détails de la Commande</span>
+                <button class="modal-close" onclick="closeModal('order-detail-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="order-detail-content">
+                    <!-- Les détails seront insérés ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-container"></div>
+
+    <script src="js/historique.js"></script>
+</body>
+</html>

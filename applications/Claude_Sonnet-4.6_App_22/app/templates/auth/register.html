@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card" style="max-width:480px;">
+
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><i class="fas fa-user-plus"></i></div>
+      <h4 class="text-white fw-bold mb-1">Créer un compte</h4>
+      <p class="text-secondary small">Remplissez le formulaire pour rejoindre Panel ADM.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.register') }}" novalidate id="registerForm">
+      {{ form.hidden_tag() }}
+
+      <!-- Nom d'utilisateur -->
+      <div class="mb-3">
+        <label class="form-label">{{ form.username.label.text }}</label>
+        {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""),
+                         placeholder="ex : jean.dupont",
+                         autocomplete="username") }}
+        <div class="form-text text-secondary">Lettres, chiffres, points et tirets uniquement.</div>
+        {% for err in form.username.errors %}
+          <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">{{ form.email.label.text }}</label>
+        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""),
+                      placeholder="jean.dupont@exemple.com",
+                      autocomplete="email") }}
+        {% for err in form.email.errors %}
+          <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="mb-3">
+        <label class="form-label">{{ form.password.label.text }}</label>
+        <div class="input-group">
+          {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""),
+                           placeholder="Min. 6 caractères",
+                           id="pwd1",
+                           autocomplete="new-password") }}
+          <button type="button" class="btn btn-outline-secondary" onclick="toggleVis('pwd1','eye1')">
+            <i class="fas fa-eye" id="eye1"></i>
+          </button>
+        </div>
+        <!-- Indicateur de force -->
+        <div class="mt-2">
+          <div class="progress" style="height:4px;">
+            <div class="progress-bar" id="strengthBar" style="width:0%;transition:width .3s"></div>
+          </div>
+          <small id="strengthLabel" class="text-secondary"></small>
+        </div>
+        {% for err in form.password.errors %}
+          <div class="text-danger small mt-1">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Confirmation -->
+      <div class="mb-4">
+        <label class="form-label">{{ form.confirm_password.label.text }}</label>
+        <div class="input-group">
+          {{ form.confirm_password(class="form-control" + (" is-invalid" if form.confirm_password.errors else ""),
+                                   placeholder="Répétez le mot de passe",
+                                   id="pwd2",
+                                   autocomplete="new-password") }}
+          <button type="button" class="btn btn-outline-secondary" onclick="toggleVis('pwd2','eye2')">
+            <i class="fas fa-eye" id="eye2"></i>
+          </button>
+          {% for err in form.confirm_password.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-danger w-100 py-2" id="submitBtn">
+        <i class="fas fa-rocket me-2"></i>Créer mon compte
+      </button>
+    </form>
+
+    <hr class="my-4" style="border-color:rgba(255,255,255,0.1);">
+    <p class="text-center text-secondary small mb-0">
+      Déjà un compte ?
+      <a href="{{ url_for('auth.login') }}" class="text-danger">Se connecter</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function toggleVis(fieldId, iconId) {
+    const f = document.getElementById(fieldId);
+    const i = document.getElementById(iconId);
+    f.type = f.type === 'password' ? 'text' : 'password';
+    i.classList.toggle('fa-eye');
+    i.classList.toggle('fa-eye-slash');
+  }
+
+  // Indicateur de force du mot de passe
+  document.getElementById('pwd1').addEventListener('input', function () {
+    const v = this.value;
+    const bar = document.getElementById('strengthBar');
+    const lbl = document.getElementById('strengthLabel');
+    let score = 0;
+    if (v.length >= 6)  score++;
+    if (v.length >= 10) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const levels = [
+      { w: '0%',   c: '', t: '' },
+      { w: '25%',  c: 'bg-danger',  t: 'Très faible' },
+      { w: '50%',  c: 'bg-warning', t: 'Moyen' },
+      { w: '75%',  c: 'bg-info',    t: 'Bon' },
+      { w: '90%',  c: 'bg-success', t: 'Fort' },
+      { w: '100%', c: 'bg-success', t: 'Très fort' },
+    ];
+    const l = levels[score] || levels[0];
+    bar.style.width = l.w;
+    bar.className = 'progress-bar ' + l.c;
+    lbl.textContent = l.t;
+    lbl.className = 'small ' + (score >= 3 ? 'text-success' : 'text-warning');
+  });
+
+  // Validation côté client
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    let ok = true;
+    ['username', 'email', 'pwd1', 'pwd2'].forEach(id => {
+      const el = document.getElementById(id) || document.querySelector(`[name="${id}"]`);
+      if (el && !el.value.trim()) { el.classList.add('is-invalid'); ok = false; }
+    });
+    if (document.getElementById('pwd1').value !== document.getElementById('pwd2').value) {
+      document.getElementById('pwd2').classList.add('is-invalid');
+      ok = false;
+    }
+    if (!ok) e.preventDefault();
+  });
+</script>
+{% endblock %}

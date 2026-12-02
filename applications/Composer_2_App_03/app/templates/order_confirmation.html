@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Commande #{{ order.id }} — Boutique Démo{% endblock %}
+{% block content %}
+<h1 class="h3 text-success">Commande confirmée</h1>
+<p>Merci ! Votre commande <strong>#{{ order.id }}</strong> a été enregistrée. Les stocks ont été mis à jour.</p>
+<p>Total payé : <strong>{{ "%.2f"|format(order.total_cents / 100) }} €</strong> — Carte terminée par <strong>{{ order.card_last4 }}</strong></p>
+
+<h2 class="h5 mt-4">Articles</h2>
+<ul class="list-group">
+  {% for it in order.items %}
+  <li class="list-group-item d-flex justify-content-between">
+    <span>{{ it.product.name }} × {{ it.quantity }}</span>
+    <span>{{ "%.2f"|format(it.unit_price_cents * it.quantity / 100) }} €</span>
+  </li>
+  {% endfor %}
+</ul>
+<p class="mt-4"><a href="{{ url_for('shop.dashboard') }}" class="btn btn-primary">Retour à mon espace</a></p>
+{% endblock %}

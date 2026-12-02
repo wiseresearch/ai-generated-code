@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-12 col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Mon compte</h2>
+                <p class="mb-1"><strong>Utilisateur :</strong> {{ current_user.username }}</p>
+                <p class="mb-1"><strong>Email :</strong> {{ current_user.email }}</p>
+                <p class="mb-0"><strong>Role :</strong> {{ "Administrateur" if current_user.is_admin else "Client" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Activite</h2>
+                <p class="mb-1"><strong>Articles dans le panier :</strong> {{ cart_items }}</p>
+                <p class="mb-0"><strong>Commandes passees :</strong> {{ order_count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

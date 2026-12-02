@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block title %}Catalogue{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="card border-0 shadow-sm sticky-top" style="top:76px;">
+        <div class="card-body p-4">
+          <h6 class="fw-bold mb-3"><i class="bi bi-funnel me-2"></i>Filtres</h6>
+          <form action="{{ url_for('shop.products') }}" method="get">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Recherche</label>
+              <input type="text" name="q" class="form-control form-control-sm"
+                     placeholder="Nom, description…" value="{{ search }}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Catégorie</label>
+              <div class="d-grid gap-1">
+                <a href="{{ url_for('shop.products', q=search, sort=current_sort) }}"
+                   class="btn btn-sm {{ 'btn-dark' if not current_category else 'btn-outline-secondary' }}">
+                  Toutes
+                </a>
+                {% for cat in categories %}
+                <a href="{{ url_for('shop.products', category=cat, q=search, sort=current_sort) }}"
+                   class="btn btn-sm {{ 'btn-dark' if current_category == cat else 'btn-outline-secondary' }}">
+                  {{ cat }}
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Trier par</label>
+              <select name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="newest"     {{ 'selected' if current_sort == 'newest' }}>Nouveautés</option>
+                <option value="price_asc"  {{ 'selected' if current_sort == 'price_asc' }}>Prix croissant</option>
+                <option value="price_desc" {{ 'selected' if current_sort == 'price_desc' }}>Prix décroissant</option>
+                <option value="name"       {{ 'selected' if current_sort == 'name' }}>Nom A-Z</option>
+              </select>
+              {% if current_category %}
+              <input type="hidden" name="category" value="{{ current_category }}">
+              {% endif %}
+            </div>
+            <button type="submit" class="btn btn-warning w-100 btn-sm">
+              <i class="bi bi-search me-1"></i>Appliquer
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grille -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h4 class="fw-bold mb-0">
+            {% if current_category %}{{ current_category }}
+            {% elif search %}Résultats pour "{{ search }}"
+            {% else %}Tous les produits{% endif %}
+          </h4>
+          <small class="text-muted">{{ pagination.total }} produit{{ 's' if pagination.total > 1 }}</small>
+        </div>
+      </div>
+
+      {% if products %}
+      <div class="row g-4">
+        {% for product in products %}
+        <div class="col-sm-6 col-xl-4">
+          <div class="card product-card h-100 border-0 shadow-sm">
+            <div class="product-img-wrapper">
+              {% if product.image_url %}
+              <img src="{{ product.image_url }}" class="product-img" alt="{{ product.name }}" loading="lazy">
+              {% else %}
+              <div class="product-img-placeholder"><i class="bi bi-box-seam display-3 text-muted"></i></div>
+              {% endif %}
+              {% if product.stock == 0 %}
+              <span class="badge bg-danger position-absolute top-0 end-0 m-2">Rupture</span>
+              {% elif product.stock <= 5 %}
+              <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
+                {{ product.stock }} restant{{ 's' if product.stock > 1 }}
+              </span>
+              {% endif %}
+            </div>
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-light text-secondary border mb-2 small">{{ product.category }}</span>
+              <h6 class="fw-semibold mb-1">
+                <a href="{{ url_for('shop.product_detail', product_id=product.id) }}"
+                   class="text-dark text-decoration-none">{{ product.name }}</a>
+              </h6>
+              <p class="text-muted small flex-grow-1 text-clamp-2 mb-0">{{ product.description[:100] }}</p>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                <span class="fw-bold fs-5 text-primary">{{ product.formatted_price }}</span>
+                {% if product.in_stock %}
+                <form action="{{ url_for('cart.add_to_cart', product_id=product.id) }}" method="post">
+                  <button type="submit" class="btn btn-warning btn-sm">
+                    <i class="bi bi-cart-plus me-1"></i>Ajouter
+                  </button>
+                </form>
+                {% else %}
+                <span class="badge bg-danger">Rupture</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if pagination.pages > 1 %}
+      <nav class="mt-5 d-flex justify-content-center">
+        <ul class="pagination">
+          {% if pagination.has_prev %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('shop.products', page=pagination.prev_num, category=current_category, q=search, sort=current_sort) }}">
+              <i class="bi bi-chevron-left"></i>
+            </a>
+          </li>
+          {% endif %}
+          {% for p in pagination.iter_pages(left_edge=2, right_edge=2, left_current=2, right_current=2) %}
+            {% if p %}
+            <li class="page-item {{ 'active' if p == pagination.page }}">
+              <a class="page-link" href="{{ url_for('shop.products', page=p, category=current_category, q=search, sort=current_sort) }}">{{ p }}</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+          {% endfor %}
+          {% if pagination.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="{{ url_for('shop.products', page=pagination.next_num, category=current_category, q=search, sort=current_sort) }}">
+              <i class="bi bi-chevron-right"></i>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+
+      {% else %}
+      <div class="text-center py-5">
+        <i class="bi bi-search display-3 text-muted"></i>
+        <h5 class="mt-3 text-muted">Aucun produit trouvé</h5>
+        <a href="{{ url_for('shop.products') }}" class="btn btn-outline-dark mt-3">Voir tout</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

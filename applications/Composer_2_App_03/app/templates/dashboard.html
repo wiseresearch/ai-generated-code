@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Mon espace — Boutique Démo{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Tableau de bord</h1>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header">Mon profil</div>
+      <div class="card-body">
+        <p><strong>Nom :</strong> {{ current_user.full_name }}</p>
+        <p><strong>E-mail :</strong> {{ current_user.email }}</p>
+        <p><strong>Compte :</strong> {% if current_user.is_admin %}Administrateur{% else %}Client{% endif %}</p>
+        <a href="{{ url_for('shop.catalogue') }}" class="btn btn-primary btn-sm">Continuer mes achats</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header">Mes dernières commandes</div>
+      <div class="card-body p-0">
+        {% if orders %}
+        <div class="table-responsive">
+          <table class="table table-striped mb-0">
+            <thead><tr><th>#</th><th>Date</th><th>Total</th><th>Carte</th><th></th></tr></thead>
+            <tbody>
+              {% for o in orders %}
+              <tr>
+                <td>{{ o.id }}</td>
+                <td>{{ o.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>{{ "%.2f"|format(o.total_cents / 100) }} €</td>
+                <td>**** {{ o.card_last4 or '—' }}</td>
+                <td><a href="{{ url_for('shop.order_confirmation', order_id=o.id) }}">Détails</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="p-3 mb-0 text-muted">Aucune commande pour le moment.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

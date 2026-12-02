@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Mes Commandes - ShopPro{% endblock %}
+
+{% block content %}
+<div class="order-history-page">
+    <h1>Historique des Commandes</h1>
+    
+    <div class="order-search">
+        <input type="text" id="order-search" placeholder="Rechercher par ID de commande..." class="search-input">
+        <button onclick="searchOrder()" class="btn btn-primary">Rechercher</button>
+    </div>
+    
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+    
+    {% if order %}
+    <div class="order-detail">
+        <div class="order-header">
+            <h2>Commande #{{ order.id }}</h2>
+            <p>
+                Date:
+                {% if order.order_date.strftime is defined %}
+                    {{ order.order_date.strftime('%d/%m/%Y %H:%M') }}
+                {% else %}
+                    {{ order.order_date[:16] }}
+                {% endif %}
+            </p>
+            <p>Statut: <span class="order-status status-{{ order.status }}">{{ order.status }}</span></p>
+        </div>
+        
+        <div class="order-items">
+            <h3>Articles</h3>
+            {% for item in items %}
+            <div class="order-item">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" class="order-item-image">
+                <div class="order-item-info">
+                    <h4>{{ item.name }}</h4>
+                    <p>Quantité: {{ item.quantity }}</p>
+                    <p>Prix: {{ item.price_at_purchase }}€</p>
+                </div>
+                <div class="order-item-total">
+                    <p>{{ (item.price_at_purchase * item.quantity)|round(2) }}€</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="order-summary">
+            <div class="summary-row total-row">
+                <span>Total:</span>
+                <span>{{ order.total_amount|round(2) }}€</span>
+            </div>
+        </div>
+        
+        {% if order.shipping_address %}
+        <div class="order-shipping">
+            <h3>Adresse de livraison</h3>
+            <p>{{ order.shipping_address }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function searchOrder() {
+    const orderId = document.getElementById('order-search').value;
+    if (orderId) {
+        window.location.href = '/order/' + orderId;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('order-search');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchOrder();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

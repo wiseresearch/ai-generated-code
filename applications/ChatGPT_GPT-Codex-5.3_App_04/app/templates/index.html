@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Accueil - Monitoring TI{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container-fluid py-4">
+        <h1 class="display-6 fw-bold">Tableau de bord administratif</h1>
+        <p class="col-md-9 fs-5">
+            Supervisez vos serveurs, lancez vos commandes de maintenance et gerez vos alertes critiques
+            depuis une interface unique.
+        </p>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Se connecter</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary btn-lg">Creer un compte</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Visualisation</h5>
+                <p class="card-text">Graphiques temps reel CPU/RAM/Disque et tendances globales de la plateforme.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Console admin</h5>
+                <p class="card-text">Execution rapide de scripts de maintenance et redemarrage de services.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Alertes critiques</h5>
+                <p class="card-text">Configuration de seuils sauvegardes en SQLite avec gestion complete CRUD.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

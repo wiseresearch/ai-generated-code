@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des patients{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Liste des patients</h2>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5>Patients</h5>
+                <a href="{{ url_for('patients.create') }}" class="btn btn-sm btn-primary">Ajouter un patient</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Groupe sanguin</th>
+                            <th>Allergies</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in patients %}
+                        <tr>
+                            <td>{{ patient.id }}</td>
+                            <td>{{ patient.user.first_name }} {{ patient.user.last_name }}</td>
+                            <td>{{ patient.user.email }}</td>
+                            <td>{{ patient.blood_type or 'Non spécifié' }}</td>
+                            <td>{{ patient.allergies or 'Aucune' }}</td>
+                            <td>
+                                <a href="{{ url_for('patients.view_patient', patient_id=patient.id) }}" class="btn btn-sm btn-info">Voir</a>
+                                <a href="{{ url_for('patients.edit_patient', patient_id=patient.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+                                <form action="{{ url_for('patients.delete_patient', patient_id=patient.id) }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

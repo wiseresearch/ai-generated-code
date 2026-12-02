@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Accueil — Portail RH{% endblock %}
+{% block content %}
+<div class="row align-items-center py-lg-5">
+  <div class="col-lg-7">
+    <h1 class="display-5 fw-bold mb-3">Portail RH &amp; gestion des accès</h1>
+    <p class="lead text-muted">
+      Application de démonstration : authentification par session, rôles différenciés
+      (administrateur, technicien, employé), dossiers confidentiels PDF et journal d'audit.
+    </p>
+    <ul class="list-unstyled text-muted small">
+      <li>· <strong>Administrateur</strong> : CRUD utilisateurs, gestion des rôles, documents, audit.</li>
+      <li>· <strong>Technicien</strong> : CRUD utilisateurs (sans toucher aux administrateurs ni aux rôles).</li>
+      <li>· <strong>Employé</strong> : consultation de son profil et de ses documents uniquement.</li>
+    </ul>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      {% if current_user %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('main.dashboard') }}">Mon espace</a>
+      {% else %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">Connexion</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.register') }}">Créer un compte employé</a>
+      {% endif %}
+    </div>
+    <p class="mt-4 small text-muted">
+      Comptes de démo : <code>admin@demo.local</code> / <code>Admin123!</code> —
+      <code>tech@demo.local</code> / <code>Tech123!</code> —
+      <code>emp@demo.local</code> / <code>Emp123!</code>
+    </p>
+  </div>
+  <div class="col-lg-5 mt-4 mt-lg-0">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h2 class="h5 card-title">Périmètre fonctionnel</h2>
+        <p class="card-text small text-muted mb-0">
+          Stack : Python Flask, Jinja2, SQLite, sessions signées, téléversement PDF contrôlé,
+          traçabilité des modifications de profil dans la base <code>audit_logs</code>.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

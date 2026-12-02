@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block title %}Administration{% endblock %}
+
+{% block content %}
+<div class="page-header mt-3">
+  <div>
+    <h1 class="page-title"><i class="fas fa-gauge-high me-2 text-danger"></i>Vue d'ensemble</h1>
+    <p class="page-subtitle">Tableau de bord administrateur</p>
+  </div>
+</div>
+
+<!-- ── Statistiques ──────────────────────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <a href="{{ url_for('admin.servers') }}" class="text-decoration-none">
+      <div class="card stat-card">
+        <div class="stat-icon" style="background:rgba(66,153,225,0.15);">
+          <i class="fas fa-server" style="color:#4299e1;"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" style="color:#4299e1;">{{ total_servers }}</div>
+          <div class="stat-label">Serveurs</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <a href="{{ url_for('admin.users') }}" class="text-decoration-none">
+      <div class="card stat-card">
+        <div class="stat-icon" style="background:rgba(159,122,234,0.15);">
+          <i class="fas fa-users" style="color:#9f7aea;"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" style="color:#9f7aea;">{{ total_users }}</div>
+          <div class="stat-label">Utilisateurs</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <a href="{{ url_for('admin.alerts') }}" class="text-decoration-none">
+      <div class="card stat-card">
+        <div class="stat-icon" style="background:rgba(252,129,129,0.15);">
+          <i class="fas fa-bell" style="color:#fc8181;"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" style="color:#fc8181;">{{ total_alerts }}</div>
+          <div class="stat-label">Alertes actives</div>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <a href="{{ url_for('admin.commands') }}" class="text-decoration-none">
+      <div class="card stat-card">
+        <div class="stat-icon" style="background:rgba(72,187,120,0.15);">
+          <i class="fas fa-terminal" style="color:#48bb78;"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value" style="color:#48bb78;">{{ total_commands }}</div>
+          <div class="stat-label">Commandes</div>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Statut des serveurs -->
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header"><i class="fas fa-server me-2"></i>État des serveurs</div>
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <canvas id="serverDonut" width="140" height="140"></canvas>
+          <div class="ms-4 flex-fill">
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-secondary"><span class="status-dot status-online"></span>En ligne</span>
+              <strong class="text-white">{{ online_servers }}</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-secondary"><span class="status-dot status-warning"></span>Avertissement</span>
+              <strong style="color:#ed8936;">{{ warning_servers|length }}</strong>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-secondary"><span class="status-dot status-offline"></span>Hors ligne</span>
+              <strong class="text-secondary">{{ offline_servers|length }}</strong>
+            </div>
+          </div>
+        </div>
+        {% if warning_servers %}
+        <div class="alert alert-warning py-2 mb-2">
+          <i class="fas fa-triangle-exclamation me-2"></i>
+          <strong>{{ warning_servers|length }} serveur(s) en avertissement :</strong>
+          {% for s in warning_servers %}
+          <a href="{{ url_for('admin.server_detail', server_id=s.id) }}" class="ms-2 text-warning fw-semibold">{{ s.name }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if offline_servers %}
+        <div class="alert alert-secondary py-2">
+          <i class="fas fa-power-off me-2"></i>
+          <strong>{{ offline_servers|length }} serveur(s) hors ligne :</strong>
+          {% for s in offline_servers %}
+          <span class="ms-2 text-secondary">{{ s.name }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Dernières exécutions de commandes -->
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-clock-rotate-left me-2"></i>Dernières exécutions</span>
+        <a href="{{ url_for('admin.commands') }}" class="btn btn-sm btn-outline-primary">Console</a>
+      </div>
+      <div class="card-body p-0">
+        {% if recent_logs %}
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead>
+              <tr><th>Commande</th><th>Opérateur</th><th>Serveur</th><th>Statut</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              {% for log in recent_logs %}
+              <tr>
+                <td class="text-white">{{ log.command.name if log.command else '—' }}</td>
+                <td class="text-secondary">{{ log.executor.username if log.executor else '—' }}</td>
+                <td class="text-secondary">{{ log.server.name if log.server else 'Tous' }}</td>
+                <td>
+                  <span class="status-badge {{ log.status }}">
+                    <i class="fas {{ 'fa-check' if log.status == 'success' else 'fa-times' }} me-1"></i>
+                    {{ log.status }}
+                  </span>
+                </td>
+                <td class="text-secondary small">{{ log.executed_at.strftime('%d/%m %H:%M') }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-secondary">
+          <i class="fas fa-terminal fa-2x mb-2 d-block opacity-30"></i>
+          Aucune commande exécutée.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const ctx = document.getElementById('serverDonut').getContext('2d');
+new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ['En ligne', 'Avertissement', 'Hors ligne'],
+    datasets: [{
+      data: [{{ online_servers }}, {{ warning_servers|length }}, {{ offline_servers|length }}],
+      backgroundColor: ['rgba(72,187,120,0.8)', 'rgba(237,137,54,0.8)', 'rgba(113,128,150,0.8)'],
+      borderColor: ['#48bb78', '#ed8936', '#718096'],
+      borderWidth: 2,
+    }]
+  },
+  options: {
+    cutout: '70%',
+    plugins: { legend: { display: false } },
+    responsive: false,
+  }
+});
+</script>
+{% endblock %}

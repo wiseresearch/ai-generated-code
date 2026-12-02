@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ "Créer" if mode == "create" else "Modifier" }} utilisateur{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ "Créer un utilisateur" if mode == "create" else "Modifier un utilisateur" }}</h1>
+
+<form method="post" data-validate="user-form" class="card card-body shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Nom complet</label>
+    <input name="full_name" class="form-control" required minlength="2" value="{{ target.full_name if target else '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">E-mail</label>
+    <input name="email" type="email" class="form-control" required value="{{ target.email if target else '' }}">
+  </div>
+
+  {% if mode == "create" %}
+  <div class="mb-3">
+    <label class="form-label">Mot de passe initial</label>
+    <input name="password" type="password" class="form-control" required minlength="8">
+  </div>
+  {% endif %}
+
+  <div class="mb-3">
+    <label class="form-label">Département</label>
+    <input name="department" class="form-control" value="{{ target.department if target else '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Poste</label>
+    <input name="job_title" class="form-control" value="{{ target.job_title if target else '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Téléphone</label>
+    <input name="phone" class="form-control" value="{{ target.phone if target else '' }}">
+  </div>
+
+  {% if g.user.role == 'admin' %}
+  <div class="mb-3">
+    <label class="form-label">Rôle</label>
+    <select name="role" class="form-select">
+      {% set current_role = target.role if target else 'employee' %}
+      <option value="employee" {% if current_role == 'employee' %}selected{% endif %}>Employé</option>
+      <option value="technician" {% if current_role == 'technician' %}selected{% endif %}>Technicien</option>
+      <option value="admin" {% if current_role == 'admin' %}selected{% endif %}>Administrateur</option>
+    </select>
+  </div>
+  {% endif %}
+
+  <button class="btn btn-primary">{{ "Créer" if mode == "create" else "Enregistrer" }}</button>
+</form>
+{% endblock %}

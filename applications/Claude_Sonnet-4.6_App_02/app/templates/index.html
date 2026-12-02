@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero-section text-white py-5">
+  <div class="container py-4">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <span class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6">Nouveautés 2026</span>
+        <h1 class="display-4 fw-bold mb-3">
+          La tech de demain,<br>
+          <span class="text-warning">disponible aujourd'hui.</span>
+        </h1>
+        <p class="lead text-white-50 mb-4">
+          Ordinateurs, smartphones, audio, accessoires — le meilleur rapport qualité-prix avec livraison express.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('shop.products') }}" class="btn btn-warning btn-lg px-4 fw-semibold">
+            <i class="bi bi-grid me-2"></i>Voir le catalogue
+          </a>
+          {% if not current_user.is_authenticated %}
+          <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-person-plus me-2"></i>Créer un compte
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <div class="hero-icons">
+          <i class="bi bi-laptop display-1 text-warning"></i>
+          <i class="bi bi-phone display-2 text-white opacity-75"></i>
+          <i class="bi bi-headphones display-2 text-warning opacity-75"></i>
+          <i class="bi bi-smartwatch display-3 text-white opacity-50"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Avantages -->
+<section class="py-4 bg-white border-bottom">
+  <div class="container">
+    <div class="row g-3 text-center">
+      {% for icon, title, sub in [
+          ('truck','Livraison rapide','Sous 48h en France'),
+          ('shield-check','Paiement sécurisé','Simulation SSL'),
+          ('arrow-counterclockwise','Retours 30 jours','Satisfait ou remboursé'),
+          ('headset','Support 24/7','Chat ou email')
+      ] %}
+      <div class="col-6 col-md-3">
+        <i class="bi bi-{{ icon }} fs-2 text-warning"></i>
+        <p class="fw-semibold mb-0 mt-1 small">{{ title }}</p>
+        <p class="text-muted x-small mb-0">{{ sub }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Catégories -->
+{% if categories %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Parcourir par catégorie</h2>
+    <div class="d-flex flex-wrap gap-2">
+      {% for cat in categories %}
+      <a href="{{ url_for('shop.products', category=cat) }}"
+         class="btn btn-outline-dark rounded-pill px-4">{{ cat }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Produits vedettes -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="fw-bold mb-0">Produits phares</h2>
+      <a href="{{ url_for('shop.products') }}" class="btn btn-outline-dark btn-sm">
+        Voir tout <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      {% for product in featured %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <div class="product-img-wrapper">
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" class="product-img" alt="{{ product.name }}" loading="lazy">
+            {% else %}
+            <div class="product-img-placeholder"><i class="bi bi-box-seam display-3 text-muted"></i></div>
+            {% endif %}
+            {% if product.stock == 0 %}
+            <span class="badge bg-danger position-absolute top-0 end-0 m-2">Rupture</span>
+            {% elif product.stock <= 5 %}
+            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
+              Plus que {{ product.stock }} !
+            </span>
+            {% endif %}
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-light text-secondary border mb-2 w-fit small">{{ product.category }}</span>
+            <h6 class="fw-semibold mb-1">
+              <a href="{{ url_for('shop.product_detail', product_id=product.id) }}"
+                 class="text-dark text-decoration-none">{{ product.name }}</a>
+            </h6>
+            <p class="text-muted small flex-grow-1 text-clamp-2 mb-0">{{ product.description[:80] }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+              <span class="fw-bold fs-5 text-primary">{{ product.formatted_price }}</span>
+              {% if product.in_stock %}
+              <form action="{{ url_for('cart.add_to_cart', product_id=product.id) }}" method="post">
+                <button class="btn btn-warning btn-sm" type="submit">
+                  <i class="bi bi-cart-plus"></i>
+                </button>
+              </form>
+              {% else %}
+              <span class="text-muted small">Indisponible</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if not current_user.is_authenticated %}
+<section class="py-5 bg-dark text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Rejoignez TechShop</h2>
+    <p class="text-white-50 mb-4">Créez votre compte gratuit et commandez dès maintenant.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-warning btn-lg px-5 fw-semibold">
+      <i class="bi bi-person-plus me-2"></i>S'inscrire gratuitement
+    </a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

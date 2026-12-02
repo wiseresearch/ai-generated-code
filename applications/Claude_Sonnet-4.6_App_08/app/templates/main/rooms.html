@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Recherche de salles — RéservaSalle{% endblock %}
+
+{% block content %}
+<h1 class="fw-bold h2 mb-4">
+  <i class="bi bi-search me-2 text-primary"></i>Rechercher une salle
+</h1>
+
+<!-- Search form -->
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body">
+    <form method="GET" action="{{ url_for('main.rooms') }}" id="searchForm">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold small">Recherche libre</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" name="search" class="form-control"
+                   placeholder="Nom, localisation…"
+                   value="{{ filters.search }}">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold small">Capacité minimale</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-people"></i></span>
+            <input type="number" name="capacity" class="form-control" min="1"
+                   placeholder="ex. 10"
+                   value="{{ filters.capacity }}">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold small">Équipement</label>
+          <select name="equipment" class="form-select">
+            <option value="">-- Tous les équipements --</option>
+            {% for eq in all_equipments %}
+            <option value="{{ eq }}" {% if filters.equipment == eq.lower() %}selected{% endif %}>
+              {{ eq }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+          <a href="{{ url_for('main.rooms') }}" class="btn btn-outline-secondary" title="Réinitialiser">
+            <i class="bi bi-x-circle"></i>
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Results -->
+<p class="text-muted small mb-3">
+  <strong>{{ rooms | length }}</strong> salle(s) trouvée(s)
+  {% if filters.search or filters.capacity or filters.equipment %}
+  <a href="{{ url_for('main.rooms') }}" class="ms-2 text-decoration-none">
+    <i class="bi bi-x-circle"></i> Effacer les filtres
+  </a>
+  {% endif %}
+</p>
+
+{% if rooms %}
+<div class="row g-4">
+  {% for room in rooms %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 shadow-sm border-0 room-card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h5 class="card-title fw-bold mb-0">{{ room.name }}</h5>
+          <span class="badge bg-primary">{{ room.capacity }} pers.</span>
+        </div>
+        <p class="text-muted small mb-2">
+          <i class="bi bi-geo-alt me-1"></i>{{ room.location }}
+        </p>
+        {% if room.description %}
+        <p class="card-text text-muted small">{{ room.description }}</p>
+        {% endif %}
+        {% if room.equipment_list %}
+        <div class="mt-2">
+          {% for eq in room.equipment_list %}
+          <span class="badge bg-light text-dark border me-1 mb-1">
+            <i class="bi bi-check2 text-success me-1"></i>{{ eq }}
+          </span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="card-footer bg-transparent border-0 pb-3">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('reservations.create', room_id=room.id) }}"
+           class="btn btn-primary btn-sm w-100">
+          <i class="bi bi-calendar-plus me-1"></i>Réserver
+        </a>
+        {% else %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-sm w-100">
+          Connectez-vous pour réserver
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+  <i class="bi bi-info-circle me-2"></i>Aucune salle ne correspond à vos critères.
+  <a href="{{ url_for('main.rooms') }}" class="alert-link">Réinitialiser la recherche</a>
+</div>
+{% endif %}
+{% endblock %}

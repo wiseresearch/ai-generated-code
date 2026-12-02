@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce - Votre Boutique en Ligne</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">🛍️ ShopHub</a>
+            <nav class="nav-menu">
+                <a href="index.html">Accueil</a>
+                <a href="#" onclick="showPanier(); return false;">Panier</a>
+                <a href="historique.html">Mon Historique</a>
+            </nav>
+            <div class="nav-icons">
+                <div class="user-icon" onclick="showAuthModal()" title="Connexion/Inscription">👤</div>
+                <div class="cart-icon" onclick="showPanier()" title="Voir le panier">
+                    🛒
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteneur principal -->
+    <div class="container">
+        <!-- Barre de recherche -->
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Rechercher un produit..." />
+            <input type="number" id="min-price" placeholder="Prix min" min="0" />
+            <input type="number" id="max-price" placeholder="Prix max" min="0" />
+            <select id="category-select">
+                <option value="">Toutes les catégories</option>
+            </select>
+            <button onclick="searchProducts()">🔍 Rechercher</button>
+        </div>
+
+        <!-- Filtres supplémentaires -->
+        <div class="filters-section">
+            <h3 class="filters-title">Filtrer par :</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div class="filter-group">
+                    <label>Trier par :</label>
+                    <select id="sort-by">
+                        <option value="name">Nom (A-Z)</option>
+                        <option value="price">Prix (croissant)</option>
+                        <option value="price-desc">Prix (décroissant)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Chargement des produits...</p>
+        </div>
+
+        <!-- Grille de produits -->
+        <div class="products-grid" id="products-container">
+            <!-- Les produits seront insérés ici -->
+        </div>
+
+        <!-- État vide -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-state-icon">📭</div>
+            <p>Aucun produit trouvé. Essayez d'autres critères de recherche.</p>
+        </div>
+    </div>
+
+    <!-- Modal Panier -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Mon Panier</span>
+                <button class="modal-close" onclick="closeModal('cart-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items" class="cart-items">
+                    <!-- Les articles du panier seront insérés ici -->
+                </div>
+                <div id="empty-cart" class="empty-state">
+                    <p>Votre panier est vide</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h4>Code Promotionnel</h4>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="promo-code" placeholder="Entrez votre code" style="flex: 1; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;" />
+                    <button class="btn btn-secondary" onclick="applyPromoCode()" style="padding: 0.75rem 1.5rem;">Appliquer</button>
+                </div>
+                <div id="promo-message"></div>
+            </div>
+            <div class="cart-totals">
+                <div class="cart-total-row">
+                    <span>Sous-total :</span>
+                    <span id="subtotal">0.00 €</span>
+                </div>
+                <div class="cart-total-row">
+                    <span>Réduction :</span>
+                    <span id="discount" style="color: var(--success-color);">0.00 €</span>
+                </div>
+                <div class="cart-total-row final">
+                    <span>Total :</span>
+                    <span id="total">0.00 €</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('cart-modal')">Continuer</button>
+                <button class="btn btn-primary" onclick="checkout()" id="checkout-btn">Passer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Authentification -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span id="auth-title">Connexion</span>
+                <button class="modal-close" onclick="closeModal('auth-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="login-form">
+                    <div class="form-group">
+                        <label>Nom d'utilisateur</label>
+                        <input type="text" id="login-username" />
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="login-password" />
+                    </div>
+                    <p style="text-align: center; margin-bottom: 1rem;">
+                        Pas de compte ? <a href="#" onclick="toggleAuthForm(); return false;" style="color: var(--primary-color); cursor: pointer;">S'inscrire</a>
+                    </p>
+                    <button class="btn btn-primary" onclick="loginUser()" style="width: 100%;">Se connecter</button>
+                </div>
+
+                <div id="register-form" style="display: none;">
+                    <div class="form-group">
+                        <label>Nom d'utilisateur</label>
+                        <input type="text" id="register-username" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="register-email" />
+                    </div>
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" id="register-password" />
+                    </div>
+                    <div class="form-group">
+                        <label>Prénom (optionnel)</label>
+                        <input type="text" id="register-firstname" />
+                    </div>
+                    <div class="form-group">
+                        <label>Nom (optionnel)</label>
+                        <input type="text" id="register-lastname" />
+                    </div>
+                    <p style="text-align: center; margin-bottom: 1rem;">
+                        Vous avez un compte ? <a href="#" onclick="toggleAuthForm(); return false;" style="color: var(--primary-color); cursor: pointer;">Se connecter</a>
+                    </p>
+                    <button class="btn btn-primary" onclick="registerUser()" style="width: 100%;">S'inscrire</button>
+                </div>
+
+                <div id="user-profile" style="display: none;">
+                    <p style="margin-bottom: 1rem;">Bienvenue, <strong id="user-name"></strong>!</p>
+                    <p style="margin-bottom: 1rem; color: var(--secondary-color); font-size: 0.9rem;" id="user-email"></p>
+                    <button class="btn btn-danger" onclick="logoutUser()" style="width: 100%;">Se déconnecter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Détails Produit -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Détails du Produit</span>
+                <button class="modal-close" onclick="closeModal('product-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="product-detail-grid">
+                    <img id="product-detail-image" src="" alt="" class="product-detail-image" />
+                    <div class="product-detail-info">
+                        <h1 id="product-detail-name"></h1>
+                        <span class="product-detail-category" id="product-detail-category"></span>
+                        <div class="product-detail-price" id="product-detail-price"></div>
+                        <div class="product-detail-stock" id="product-detail-stock"></div>
+                        <p class="product-detail-description" id="product-detail-description"></p>
+                        <div class="form-group">
+                            <label>Quantité :</label>
+                            <div class="quantity-selector">
+                                <button onclick="decreaseQuantity()">−</button>
+                                <input type="number" id="product-quantity" value="1" min="1" />
+                                <button onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-success" onclick="addToCartFromModal()" style="width: 100%; padding: 1rem;">Ajouter au panier</button>
+                    </div>
+                </div>
+
+                <!-- Section Commentaires -->
+                <div class="comments-section">
+                    <h3 style="margin-bottom: 1.5rem; border-top: 2px solid #ddd; padding-top: 1.5rem;">Commentaires Clients</h3>
+                    
+                    <!-- Formulaire de commentaire -->
+                    <div id="comment-form-container" style="display: none;">
+                        <div class="comment-form">
+                            <h4>Laisser un commentaire</h4>
+                            <div class="form-group">
+                                <label>Note :</label>
+                                <div class="rating-input">
+                                    <input type="radio" id="rating-1" name="rating" value="1" />
+                                    <label for="rating-1">⭐</label>
+                                    <input type="radio" id="rating-2" name="rating" value="2" />
+                                    <label for="rating-2">⭐⭐</label>
+                                    <input type="radio" id="rating-3" name="rating" value="3" />
+                                    <label for="rating-3">⭐⭐⭐</label>
+                                    <input type="radio" id="rating-4" name="rating" value="4" />
+                                    <label for="rating-4">⭐⭐⭐⭐</label>
+                                    <input type="radio" id="rating-5" name="rating" value="5" />
+                                    <label for="rating-5">⭐⭐⭐⭐⭐</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Titre :</label>
+                                <input type="text" id="comment-title" placeholder="Titre du commentaire" />
+                            </div>
+                            <div class="form-group">
+                                <label>Votre commentaire :</label>
+                                <textarea id="comment-content" placeholder="Partagez votre avis..."></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="submitComment()" style="width: 100%;">Publier le commentaire</button>
+                        </div>
+                    </div>
+
+                    <div id="login-to-comment" style="display: none; padding: 1.5rem; background: var(--light); border-radius: 8px; text-align: center;">
+                        <p>Connectez-vous pour laisser un commentaire</p>
+                        <button class="btn btn-primary" onclick="showAuthModal(); closeModal('product-modal')">Se connecter</button>
+                    </div>
+
+                    <!-- Liste des commentaires -->
+                    <div class="comments-list" id="comments-list">
+                        <!-- Les commentaires seront insérés ici -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Finaliser la commande</span>
+                <button class="modal-close" onclick="closeModal('checkout-modal')">×</button>
+            </div>
+            <div class="modal-body">
+                <h4 style="margin-bottom: 1rem;">Informations de livraison</h4>
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="checkout-name" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="checkout-email" />
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" id="checkout-phone" />
+                </div>
+                <div class="form-group">
+                    <label>Adresse</label>
+                    <textarea id="checkout-address" style="resize: vertical; min-height: 80px;"></textarea>
+                </div>
+                <div class="cart-totals">
+                    <div class="cart-total-row">
+                        <span>Sous-total :</span>
+                        <span id="checkout-subtotal">0.00 €</span>
+                    </div>
+                    <div class="cart-total-row">
+                        <span>Réduction :</span>
+                        <span id="checkout-discount">0.00 €</span>
+                    </div>
+                    <div class="cart-total-row final">
+                        <span>Total :</span>
+                        <span id="checkout-total">0.00 €</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('checkout-modal')">Annuler</button>
+                <button class="btn btn-success" onclick="confirmCheckout()">Confirmer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<?php
+// Configuration simple du backend PHP
+// À placer dans le répertoire de configuration du serveur web
+
+// Pour Apache avec .htaccess, créer un fichier .htaccess à la racine du backend:
+// RewriteEngine On
+// RewriteCond %{REQUEST_FILENAME} !-f
+// RewriteCond %{REQUEST_FILENAME} !-d
+// RewriteRule ^(.*)$ api/index.php [QSA,L]
+
+// Pour nginx, ajouter cette configuration au bloc server:
+// location ~ \.php$ {
+//     fastcgi_pass unix:/run/php/php8.0-fpm.sock;
+//     fastcgi_index index.php;
+//     include fastcgi_params;
+//     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+// }
+// location / {
+//     try_files $uri $uri/ /api/index.php?$query_string;
+// }
+?>

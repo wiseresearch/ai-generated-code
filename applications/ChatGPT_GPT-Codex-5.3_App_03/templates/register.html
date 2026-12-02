@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Inscription (rôle Employé)</h1>
+        <form method="post" data-validate="register">
+          <div class="mb-3">
+            <label class="form-label">Nom complet</label>
+            <input name="full_name" class="form-control" required minlength="2">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">E-mail</label>
+            <input name="email" type="email" class="form-control" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Mot de passe</label>
+              <input name="password" type="password" class="form-control" required minlength="8">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Confirmer le mot de passe</label>
+              <input name="password_confirm" type="password" class="form-control" required minlength="8">
+            </div>
+          </div>
+          <hr>
+          <div class="mb-3">
+            <label class="form-label">Département</label>
+            <input name="department" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Poste</label>
+            <input name="job_title" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Téléphone</label>
+            <input name="phone" class="form-control">
+          </div>
+          <button class="btn btn-success w-100">Créer mon compte</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

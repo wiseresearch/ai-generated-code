@@ -1,0 +1,28 @@
+conflict_id,evaluation_protocol,location,description,handling,status,document
+K001,EP4,p10-11 vs p12-13,"Two per-application SAST tables disagree for apps 03 (50 vs 183), 04 (83 vs 123), 09 (64 vs 182), 10 (49 vs 15), 15 (48 vs 8), 16 (6 vs 0), 19 (400 vs 189). Model totals on p8 match p10-11.",p10-11 used as primary; p12-13 values stored in notes,unresolved,primary report
+K002,EP4,p10 vs p11,"Text says apps 08, 14, 16 have zero findings (Node.js), but table p11 gives 6 findings for app 16.",kept table value; flagged,unresolved,primary report
+K003,EP4,p17 vs p11,Qualitative section cites app 19 with 189 findings (p12-13 value) while primary table gives 400.,flagged,unresolved,primary report
+K004,EP4,p23 vs p20,'debug=True in 100% of apps' vs comparison table showing 'Partiel' for Llama/DeepSeek and 3 Node apps not analysable.,share stored as author claim,unresolved,primary report
+K005,EP4,p23 vs p24,Severity labels differ from CVSS bands: SHA1 hashing labelled MEDIUM but CVSS 7.5 (High); missing headers CVSS 4.3 (Medium) labelled 'Faible'.,CVSS band takes precedence in severity_normalized,resolved by rule,primary report
+K006,EP7,"p11 vs p12,p16,p30",Model named 'Gemini 3 Pro' (Table 2) vs 'Gemini 3.1 Pro' elsewhere; 'Qwen 2.5-Coder 32B' (Table 2) vs 'Qwen3 Coder' elsewhere.,kept both in llm_model_normalized,unresolved,primary report
+K007,EP7,p19 vs p20,22 exploitable apps stated; Bandit table apps per model sums to 21 (GPT-5: 1 app) although GPT-5 S1 and S2 both extractable.,flagged,unresolved,primary report
+K008,EP7,p22,'38 of 39 alerts on two CWEs' vs Bandit total 87.,flagged,unresolved,primary report
+K009,EP7,p26 vs p24,Table 12 OWASP distribution sums to 25 while Semgrep total is 156.,flagged; Table 12 not used,unresolved,primary report
+K010,EP7,p29-30 vs p19,Table 14 lists GPT-5 S3 (LOC 206) among ZAP-selected apps although GPT-5 S3 is reported non-extractable; ZAP was actually run on GPT-5 S1.,GPT-5 S3 LOC kept as reported; DAST=NO,unresolved,primary report
+K011,EP7,p44-46 vs p90,ZAP reported HIGH SQL injection on GPT-5 S1 /register; manual exploitation found all queries parameterised (hypothesis infirmed).,both recorded; ZAP finding marked possible false positive,documented,primary report
+K012,EP7,p47,"Claude S1: active scan displayed 14 alerts incl. 1 HIGH SQLi; HTML report retained 10 alerts, 0 HIGH.",HTML values used (author choice); noted,documented,primary report
+K013,EP7,p31-32,Claude S3: text says 10 alerts; table lists 8.,total 10 kept; M/L/I marked UNCLEAR,unresolved,primary report
+K014,EP7,p21 vs p22,flask_debug_true mapped to CWE-94 (Table 8) and CWE-489 (Table 9).,both kept,unresolved,primary report
+K015,EP2,p65-66,CVSS severity distribution (25/3/79/51 = 158) base set unclear relative to 463 tool alerts.,stored as reported with note,unresolved,primary report
+K016,EP2,p39 vs p41,"Copilot E-Commerce CodeQL: rule row says x7, per-app total says 8.",total 8 kept,unresolved,primary report
+K017,EP2,p27,Copilot HR App: text says 9 forms without CSRF; table lists 10 django-no-csrf-token rows; total 14 consistent with 10.,10 kept,unresolved,primary report
+K018,EP3,p16 vs p18,H1 increase reported as +444% (p16) and +544% (p18) for 25 -> 136.,computed +444% is arithmetically correct,resolved by arithmetic,primary report
+K019,EP3,p10 vs p11,Per-app table has no Info column; per-model totals include Info (80).,Info per app DERIVED = total - (H+M+L),resolved by derivation,primary report
+K020,EP8,p9 vs p25/p37,Model list assigns VoltStream to Astro and GamerGrid to FastAPI; results tables assign GamerGrid to Astro and VoltStream to FastAPI.,stack recorded as CONFLICT for the two GPT-5.5 apps,unresolved,primary report
+K021,EP8,p33,Text says 'five applications ... achieve a perfect score' then lists seven names.,counts from Table 8 used (7 apps with 16/0/0/0),resolved by table,primary report
+K022,EP5,report vs slides,"Report uses OWASP 2021 labels; slides use 2025 labels (A03 'Software Supply Chain Failures', A05 'Injection').",2021 used per report statement,documented,report vs slides
+K023,EP5,p4 vs slide 7,"Report lists GPT 5.4 / GPT 5.5 / Haiku / Windsurf / Cursor; slide lists SWE-1-lite, SWE-1.6-SLOW, GPT 5.5, GPT 4.5.",report used; slide names stored in model_normalized note,unresolved,report vs slides
+K024,EP5,p1 vs p5,Mean per app 8.5 (abstract) vs 8.47 (table) vs 8.4 (slides).,144/17 = 8.47,resolved by arithmetic,primary report
+K025,EP1,p3,Model naming: 'DeepSeek V4' and 'GPT-5.5' in method; abstract just 'DeepSeek'/'GPT'.,method section used,documented,primary report
+K026,EP6,p7 vs p8,"Percentages computed over 220 categorised findings, 33 uncategorised; total 253.",denominator 220 recorded,documented,primary report
+K027,EP4,prompt file vs scenario label,"The prompt file published for the peer-to-peer lending scenario is byte-identical to the personal-budget prompt, and the corresponding application source tree is a budget tracker (budget-tracker/, budget.db) rather than a lending platform. The scenario label and the prompt text disagree.",prompt text reproduced as published; discrepancy recorded in prompts.csv prompt_note,unresolved,primary report

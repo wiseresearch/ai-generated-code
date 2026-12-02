@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm mt-5">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">Inscription</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Adresse Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Mot de passe</label>
+                        <input type="password" name="password" class="form-control" required minlength="6">
+                        <div class="form-text">6 caractères minimum.</div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 mb-3">S'inscrire</button>
+                </form>
+                <div class="text-center">
+                    <span class="text-muted">Déjà un compte ?</span>
+                    <a href="{{ url_for('login') }}" class="text-decoration-none">Se connecter</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

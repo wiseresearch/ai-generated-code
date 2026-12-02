@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Modifier produit</h2>
+
+<form method="POST">
+
+    <input type="text" name="name" value="{{ product.name }}" required><br>
+
+    <textarea name="description">{{ product.description }}</textarea><br>
+
+    <input type="number" step="0.01" name="price" value="{{ product.price }}" required><br>
+
+    <button type="submit">Modifier</button>
+
+</form>
+
+{% endblock %}

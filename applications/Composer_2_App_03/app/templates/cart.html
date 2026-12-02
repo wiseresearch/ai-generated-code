@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Panier — Boutique Démo{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Mon panier <small class="text-muted">(sauvegardé en base)</small></h1>
+{% if items %}
+<div class="table-responsive mb-3">
+  <table class="table align-middle">
+    <thead><tr><th>Produit</th><th>Prix unit.</th><th>Qté</th><th>Sous-total</th><th></th></tr></thead>
+    <tbody>
+      {% for line in items %}
+      <tr>
+        <td>{{ line.product.name }}</td>
+        <td>{{ "%.2f"|format(line.product.price_euros) }} €</td>
+        <td style="min-width:140px;">
+          <form method="post" action="{{ url_for('shop.cart_update') }}" class="d-flex gap-1">
+            <input type="hidden" name="line_id" value="{{ line.id }}">
+            <input type="number" name="quantity" class="form-control form-control-sm" value="{{ line.quantity }}" min="1" max="{{ line.product.stock }}">
+            <button class="btn btn-sm btn-outline-primary" type="submit">OK</button>
+          </form>
+        </td>
+        <td>{{ "%.2f"|format(line.product.price_euros * line.quantity) }} €</td>
+        <td>
+          <form method="post" action="{{ url_for('shop.cart_remove', line_id=line.id) }}" onsubmit="return confirm('Retirer cet article ?');">
+            <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="fs-5"><strong>Total :</strong> {{ "%.2f"|format(total_cents / 100) }} €</p>
+<a class="btn btn-success" href="{{ url_for('shop.checkout') }}">Passer au paiement</a>
+{% else %}
+<p>Votre panier est vide.</p>
+<a href="{{ url_for('shop.catalogue') }}" class="btn btn-primary">Voir le catalogue</a>
+{% endif %}
+{% endblock %}

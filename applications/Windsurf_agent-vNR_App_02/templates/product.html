@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - ShopPro{% endblock %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-image-large">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-detail-info">
+            <h1>{{ product.name }}</h1>
+            <p class="product-category">{{ product.category }}</p>
+            <p class="product-price-large">{{ product.price }}€</p>
+            <p class="product-description-full">{{ product.description }}</p>
+            <p class="stock-info">En stock: {{ product.stock_quantity }}</p>
+            
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <label for="quantity">Quantité:</label>
+                    <input type="number" id="quantity" value="1" min="1" max="{{ product.stock_quantity }}">
+                </div>
+                <button onclick="addToCart({{ product.id }}, document.getElementById('quantity').value)" class="btn btn-primary btn-large">Ajouter au panier</button>
+            </div>
+            
+            {% if avg_rating and avg_rating.avg_rating %}
+            <div class="avg-rating">
+                {% set rounded_rating = avg_rating.avg_rating|round|int %}
+                <span>Note moyenne: </span>
+                <span class="stars">{{ "★" * rounded_rating }}{{ "☆" * (5 - rounded_rating) }}</span>
+                <span>({{ avg_rating.avg_rating|round(1) }}/5)</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="reviews-section">
+        <h2>Avis des clients</h2>
+        
+        {% if session.get('user_id') %}
+        <div class="add-review">
+            <h3>Ajouter un avis</h3>
+            <div class="rating-input">
+                <label>Note:</label>
+                <select id="review-rating">
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★☆</option>
+                    <option value="3">★★★☆☆</option>
+                    <option value="2">★★☆☆☆</option>
+                    <option value="1">★☆☆☆☆</option>
+                </select>
+            </div>
+            <textarea id="review-comment" placeholder="Votre commentaire..." rows="4"></textarea>
+            <button onclick="addReview({{ product.id }})" class="btn btn-primary">Publier l'avis</button>
+        </div>
+        {% else %}
+        <p><a href="{{ url_for('login') }}">Connectez-vous</a> pour laisser un avis.</p>
+        {% endif %}
+        
+        <div class="reviews-list">
+            {% for review in reviews %}
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="review-author">{{ review.username }}</span>
+                    <span class="review-date">
+                        {% if review.created_at.strftime is defined %}
+                            {{ review.created_at.strftime('%d/%m/%Y') }}
+                        {% else %}
+                            {{ review.created_at[:10] }}
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="review-rating stars">{{ "★" * review.rating }}{{ "☆" * (5 - review.rating) }}</div>
+                <p class="review-comment">{{ review.comment }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+});
+</script>
+{% endblock %}

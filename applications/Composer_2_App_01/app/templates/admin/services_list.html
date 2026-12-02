@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Services surveillés{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Services surveillés</h2>
+  <a class="btn btn-primary" href="{{ url_for('admin.service_new') }}">Nouveau</a>
+</div>
+<table class="table table-striped bg-white shadow-sm rounded">
+  <thead><tr><th>Nom</th><th>Slug</th><th>État</th><th></th></tr></thead>
+  <tbody>
+    {% for s in items %}
+    <tr>
+      <td>{{ s.name }}</td>
+      <td><code>{{ s.slug }}</code></td>
+      <td><span class="badge bg-{% if s.status=='running' %}success{% elif s.status=='stopped' %}secondary{% else %}warning text-dark{% endif %}">{{ s.status }}</span></td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.service_edit', sid=s.id) }}">Modifier</a>
+        <form class="d-inline" method="post" action="{{ url_for('admin.service_delete', sid=s.id) }}" onsubmit="return confirm('Supprimer ce service ?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Journal console{% endblock %}
+{% block content %}
+<h2 class="mb-3">Journal des actions console</h2>
+<table class="table table-sm table-striped bg-white shadow-sm">
+  <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Statut</th><th>Message</th></tr></thead>
+  <tbody>
+    {% for l in logs %}
+    <tr>
+      <td>{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      <td>{{ l.user.username if l.user else '—' }}</td>
+      <td><code>{{ l.action_key }}</code></td>
+      <td>{{ l.status }}</td>
+      <td class="small">{{ l.message }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('admin.overview') }}">← Retour au tableau admin</a></p>
+{% endblock %}

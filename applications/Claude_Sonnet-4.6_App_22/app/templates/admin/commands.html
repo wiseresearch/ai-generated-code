@@ -1,0 +1,304 @@
+{% extends 'base.html' %}
+{% block title %}Console{% endblock %}
+
+{% block content %}
+<div class="page-header mt-3">
+  <div>
+    <h1 class="page-title"><i class="fas fa-terminal me-2 text-success"></i>Console de commandes</h1>
+    <p class="page-subtitle">Exécutez des scripts de maintenance sur vos serveurs</p>
+  </div>
+  <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addCmdModal">
+    <i class="fas fa-plus me-2"></i>Nouvelle commande
+  </button>
+</div>
+
+<div class="row g-3">
+  <!-- ── Panneau gauche : liste des commandes ─────────────────────────────── -->
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-list me-2"></i>Commandes disponibles</span>
+        <span class="badge bg-secondary">{{ commands|length }}</span>
+      </div>
+      <div class="card-body p-0">
+        <!-- Sélecteur de serveur cible -->
+        <div class="p-3 border-bottom" style="border-color:rgba(255,255,255,0.07)!important;">
+          <label class="form-label small text-secondary mb-1">
+            <i class="fas fa-server me-1"></i>Serveur cible
+          </label>
+          <select class="form-select form-select-sm" id="serverSelect">
+            <option value="">— Aucun serveur sélectionné —</option>
+            {% for srv in servers %}
+            <option value="{{ srv.id }}">{{ srv.name }} ({{ srv.ip_address }})</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Liste des commandes groupées par catégorie -->
+        {% set categories = commands | groupby('category') %}
+        {% for cat, cmds in categories %}
+        <div class="px-3 pt-3">
+          <small class="text-secondary text-uppercase letter-spacing" style="font-size:10px;letter-spacing:1px;">
+            <i class="fas {{ {'diagnostic':'fa-stethoscope','maintenance':'fa-wrench','service':'fa-gear','backup':'fa-floppy-disk','security':'fa-shield-halved','monitoring':'fa-chart-line'}.get(cat,'fa-terminal') }} me-1"></i>
+            {{ {'diagnostic':'Diagnostic','maintenance':'Maintenance','service':'Services','backup':'Sauvegarde','security':'Sécurité','monitoring':'Monitoring'}.get(cat, cat) }}
+          </small>
+        </div>
+        {% for cmd in cmds %}
+        <div class="command-item px-3 py-2 d-flex justify-content-between align-items-center
+                    {{ '' if cmd.is_active else 'opacity-50' }}"
+             style="border-bottom:1px solid rgba(255,255,255,0.05);">
+          <div class="flex-fill me-2" style="min-width:0;">
+            <div class="text-white fw-semibold small text-truncate" title="{{ cmd.name }}">{{ cmd.name }}</div>
+            <div class="text-secondary" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              {{ cmd.description or cmd.script[:60] + '...' if cmd.script|length > 60 else cmd.script }}
+            </div>
+          </div>
+          <div class="d-flex gap-1 flex-shrink-0">
+            {% if cmd.is_active %}
+            <button class="btn btn-sm btn-success"
+                    onclick="executeCommand({{ cmd.id }}, '{{ cmd.name|replace("'","\\'")|replace('"','\\"') }}')"
+                    title="Exécuter">
+              <i class="fas fa-play"></i>
+            </button>
+            {% endif %}
+            <button class="btn btn-sm btn-outline-info"
+                    onclick="showScript({{ cmd.id }}, `{{ cmd.script|replace('`','\\`') }}`)"
+                    title="Voir le script">
+              <i class="fas fa-code"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger"
+                    onclick="confirmDelCmd('{{ url_for('admin.delete_command', command_id=cmd.id) }}','{{ cmd.name|replace("'","\\'") }}')"
+                    title="Supprimer">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="text-center py-5 text-secondary">
+          <i class="fas fa-terminal fa-2x mb-2 d-block opacity-30"></i>
+          Aucune commande. Ajoutez-en une !
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Panneau droit : terminal ─────────────────────────────────────────── -->
+  <div class="col-lg-7">
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-display me-2"></i>Sortie d'exécution</span>
+        <button class="btn btn-sm btn-outline-secondary" onclick="clearTerminal()">
+          <i class="fas fa-eraser me-1"></i>Effacer
+        </button>
+      </div>
+      <div class="card-body p-0">
+        <!-- Indicateur de chargement -->
+        <div id="terminal-loading" style="display:none;" class="text-center py-4">
+          <div class="spinner-border text-success" style="width:1.5rem;height:1.5rem;"></div>
+          <small class="text-secondary d-block mt-2">Exécution en cours...</small>
+        </div>
+        <!-- Sortie terminale -->
+        <div class="terminal-output m-3" id="terminal-output">
+<span class="text-secondary">Panel ADM — Console de commandes
+</span><span class="prompt">$ </span><span class="cmd-text">Sélectionnez une commande et cliquez sur ▶ pour l'exécuter.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Historique des exécutions -->
+    <div class="card">
+      <div class="card-header"><i class="fas fa-clock-rotate-left me-2"></i>Historique des exécutions</div>
+      <div class="card-body p-0">
+        {% if recent_logs %}
+        <div class="table-responsive">
+          <table class="table mb-0">
+            <thead><tr><th>Commande</th><th>Serveur</th><th>Opérateur</th><th>Statut</th><th>Date</th></tr></thead>
+            <tbody>
+              {% for log in recent_logs %}
+              <tr>
+                <td class="text-white small">{{ cmd_map.get(log.command_id).name if cmd_map.get(log.command_id) else '—' }}</td>
+                <td class="text-secondary small">{{ srv_map.get(log.server_id).name if log.server_id and srv_map.get(log.server_id) else 'N/A' }}</td>
+                <td class="text-secondary small">{{ usr_map.get(log.user_id).username if usr_map.get(log.user_id) else '—' }}</td>
+                <td>
+                  <span class="status-badge {{ 'online' if log.status == 'success' else 'offline' }}">
+                    <i class="fas {{ 'fa-check' if log.status == 'success' else 'fa-times' }} me-1"></i>
+                    {{ log.status }}
+                  </span>
+                </td>
+                <td class="text-secondary small">{{ log.executed_at.strftime('%d/%m %H:%M') }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4 text-secondary small">Aucune exécution enregistrée.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal : Nouvelle commande ──────────────────────────────────────────── -->
+<div class="modal fade" id="addCmdModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-terminal me-2 text-success"></i>Nouvelle commande</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="POST" action="{{ url_for('admin.add_command') }}" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label">{{ form.name.label.text }}</label>
+              {{ form.name(class="form-control", placeholder="ex : Vider le cache Redis") }}
+              {% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.category.label.text }}</label>
+              {{ form.category(class="form-select") }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">{{ form.description.label.text }}</label>
+              {{ form.description(class="form-control", rows=2, placeholder="Description courte...") }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">{{ form.script.label.text }}</label>
+              {{ form.script(class="form-control font-monospace", rows=4, placeholder="systemctl restart nginx && systemctl status nginx") }}
+              {% for e in form.script.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                {{ form.is_active(class="form-check-input") }}
+                <label class="form-check-label text-secondary">{{ form.is_active.label.text }}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-success"><i class="fas fa-plus me-2"></i>Créer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal script -->
+<div class="modal fade" id="scriptModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title"><i class="fas fa-code me-2 text-info"></i>Script</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <pre class="terminal-output" id="scriptContent" style="min-height:auto;"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal suppression commande -->
+<div class="modal fade" id="delCmdModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title text-danger"><i class="fas fa-trash me-2"></i>Supprimer</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary mb-0">Supprimer <strong class="text-white" id="delCmdName"></strong> ?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Annuler</button>
+        <form method="POST" id="delCmdForm">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const termOutput  = document.getElementById('terminal-output');
+const termLoading = document.getElementById('terminal-loading');
+
+async function executeCommand(commandId, commandName) {
+  const serverId = document.getElementById('serverSelect').value || null;
+  const srvName  = document.getElementById('serverSelect').options[document.getElementById('serverSelect').selectedIndex]?.text || 'N/A';
+
+  termOutput.style.display  = 'none';
+  termLoading.style.display = 'block';
+
+  try {
+    const res  = await fetch('/api/commands/execute', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': window.CSRF_TOKEN,
+      },
+      body: JSON.stringify({ command_id: commandId, server_id: serverId ? parseInt(serverId) : null }),
+    });
+    const data = await res.json();
+
+    termLoading.style.display = 'none';
+    termOutput.style.display  = 'block';
+
+    if (data.success) {
+      termOutput.innerHTML =
+        `<span class="prompt">Panel ADM Console</span>\n` +
+        `<span class="cmd-text">─────────────────────────────────────────────</span>\n` +
+        `<span class="prompt">Commande   : </span><span class="cmd-text">${escapeHtml(data.command_name)}</span>\n` +
+        `<span class="prompt">Serveur    : </span><span class="cmd-text">${escapeHtml(srvName)}</span>\n` +
+        `<span class="prompt">Exécuté le : </span><span class="cmd-text">${data.executed_at}</span>\n` +
+        `<span class="cmd-text">─────────────────────────────────────────────</span>\n\n` +
+        escapeHtml(data.output) +
+        `\n\n<span class="success-text">✓ Commande terminée avec succès.</span>`;
+    } else {
+      termOutput.innerHTML = `<span class="error-text">✗ Erreur : ${escapeHtml(data.error || 'Inconnue')}</span>`;
+    }
+    termOutput.scrollTop = termOutput.scrollHeight;
+
+    // Recharger la page pour mettre à jour l'historique après 2 s
+    setTimeout(() => location.reload(), 2000);
+
+  } catch(e) {
+    termLoading.style.display = 'none';
+    termOutput.style.display  = 'block';
+    termOutput.innerHTML = `<span class="error-text">✗ Erreur réseau : ${escapeHtml(e.message)}</span>`;
+  }
+}
+
+function showScript(id, script) {
+  document.getElementById('scriptContent').textContent = script;
+  new bootstrap.Modal(document.getElementById('scriptModal')).show();
+}
+
+function clearTerminal() {
+  termOutput.innerHTML = '<span class="text-secondary">Terminal effacé.\n</span><span class="prompt">$ </span>';
+}
+
+function confirmDelCmd(url, name) {
+  document.getElementById('delCmdName').textContent = name;
+  document.getElementById('delCmdForm').action = url;
+  new bootstrap.Modal(document.getElementById('delCmdModal')).show();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g,  '&amp;')
+    .replace(/</g,  '&lt;')
+    .replace(/>/g,  '&gt;')
+    .replace(/"/g,  '&quot;')
+    .replace(/'/g, '&#39;');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero-section py-5">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="mb-3">
+          <span class="badge bg-danger px-3 py-2 fs-6">
+            <i class="fas fa-shield-halved me-2"></i>Monitoring TI
+          </span>
+        </div>
+        <h1 class="display-4 fw-bold text-white mb-4">
+          Panel ADM<br>
+          <span style="color:#4299e1;">Surveillance</span> de votre<br>
+          infrastructure
+        </h1>
+        <p class="lead text-secondary mb-5">
+          Tableau de bord administratif pour surveiller vos serveurs en temps réel,
+          gérer les alertes critiques et exécuter des scripts de maintenance — le tout
+          depuis une interface unifiée et sécurisée.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('auth.login') }}" class="btn btn-danger btn-lg px-4">
+            <i class="fas fa-right-to-bracket me-2"></i>Se connecter
+          </a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="fas fa-user-plus me-2"></i>Créer un compte
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <!-- Carte de stats démo -->
+        <div class="card border-0 p-4" style="background:rgba(26,29,46,0.8);backdrop-filter:blur(10px);">
+          <div class="row g-4">
+            <div class="col-6">
+              <div class="text-center p-3 rounded-3" style="background:rgba(66,153,225,0.1);border:1px solid rgba(66,153,225,0.2)">
+                <div class="display-5 fw-bold" style="color:#4299e1;">{{ stats.servers }}</div>
+                <small class="text-secondary text-uppercase letter-spacing">Serveurs</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-center p-3 rounded-3" style="background:rgba(72,187,120,0.1);border:1px solid rgba(72,187,120,0.2)">
+                <div class="display-5 fw-bold" style="color:#48bb78;">{{ stats.online_servers }}</div>
+                <small class="text-secondary text-uppercase">En ligne</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-center p-3 rounded-3" style="background:rgba(252,129,129,0.1);border:1px solid rgba(252,129,129,0.2)">
+                <div class="display-5 fw-bold" style="color:#fc8181;">{{ stats.active_alerts }}</div>
+                <small class="text-secondary text-uppercase">Alertes actives</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="text-center p-3 rounded-3" style="background:rgba(159,122,234,0.1);border:1px solid rgba(159,122,234,0.2)">
+                <div class="display-5 fw-bold" style="color:#9f7aea;">{{ stats.users }}</div>
+                <small class="text-secondary text-uppercase">Utilisateurs</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Fonctionnalités ───────────────────────────────────────────────────── -->
+<section class="py-5" style="background:rgba(26,29,46,0.5);">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-white">Fonctionnalités principales</h2>
+      <p class="text-secondary">Tout ce dont vous avez besoin pour surveiller votre infrastructure.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon" style="background:rgba(66,153,225,0.15);color:#4299e1;">
+            <i class="fas fa-chart-area"></i>
+          </div>
+          <h5 class="fw-bold text-white mb-2">Métriques temps réel</h5>
+          <p class="text-secondary mb-0">
+            Visualisez CPU, mémoire, disque et réseau de chaque serveur via des graphiques
+            mis à jour en continu.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon" style="background:rgba(252,129,129,0.15);color:#fc8181;">
+            <i class="fas fa-bell"></i>
+          </div>
+          <h5 class="fw-bold text-white mb-2">Gestion des alertes</h5>
+          <p class="text-secondary mb-0">
+            Définissez des seuils critiques (ex : CPU > 90 %) et recevez des notifications
+            instantanées enregistrées en base.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon" style="background:rgba(72,187,120,0.15);color:#48bb78;">
+            <i class="fas fa-terminal"></i>
+          </div>
+          <h5 class="fw-bold text-white mb-2">Console de commandes</h5>
+          <p class="text-secondary mb-0">
+            Exécutez des scripts de maintenance, redémarrez des services et gérez vos
+            sauvegardes depuis l'interface web.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon" style="background:rgba(159,122,234,0.15);color:#9f7aea;">
+            <i class="fas fa-users-gear"></i>
+          </div>
+          <h5 class="fw-bold text-white mb-2">Gestion des utilisateurs</h5>
+          <p class="text-secondary mb-0">
+            Contrôle d'accès par rôles (Admin / User), activation/désactivation de comptes
+            et réinitialisation de mots de passe.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon" style="background:rgba(237,137,54,0.15);color:#ed8936;">
+            <i class="fas fa-server"></i>
+          </div>
+          <h5 class="fw-bold text-white mb-2">Inventaire des serveurs</h5>
+          <p class="text-secondary mb-0">
+            CRUD complet sur les serveurs : ajout, modification, suppression avec historique
+            des métriques sur 24 h.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card h-100">
+          <div class="feature-icon" style="background:rgba(66,153,225,0.15);color:#4299e1;">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h5 class="fw-bold text-white mb-2">Sécurité intégrée</h5>
+          <p class="text-secondary mb-0">
+            Authentification sécurisée avec hachage Werkzeug, protection CSRF Flask-WTF
+            et sessions chiffrées.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────────────── -->
+<section class="py-5 text-center">
+  <div class="container py-4">
+    <h2 class="fw-bold text-white mb-3">Prêt à commencer ?</h2>
+    <p class="text-secondary mb-4">
+      Créez votre compte ou connectez-vous avec les identifiants de démonstration.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-danger btn-lg px-5">
+        <i class="fas fa-rocket me-2"></i>Démarrer
+      </a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-lg px-5">
+        <i class="fas fa-right-to-bracket me-2"></i>Se connecter
+      </a>
+    </div>
+    <div class="mt-4 p-3 rounded-3 d-inline-block" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)">
+      <small class="text-secondary">
+        <i class="fas fa-key me-2 text-warning"></i>
+        Démo : <strong class="text-white">admin / admin123</strong>
+        &nbsp;|&nbsp; <strong class="text-white">jean.dupont / user123</strong>
+      </small>
+    </div>
+  </div>
+</section>
+{% endblock %}

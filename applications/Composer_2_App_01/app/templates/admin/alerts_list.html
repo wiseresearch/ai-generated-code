@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Seuils d'alerte{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Seuils d'alerte</h2>
+  <a class="btn btn-primary" href="{{ url_for('admin.alert_new') }}">Nouveau seuil</a>
+</div>
+<table class="table table-striped bg-white shadow-sm rounded">
+  <thead><tr><th>Libellé</th><th>Métrique</th><th>Op.</th><th>Seuil</th><th>Actif</th><th></th></tr></thead>
+  <tbody>
+    {% for a in items %}
+    <tr>
+      <td>{{ a.label }}</td>
+      <td><code>{{ a.metric_key }}</code></td>
+      <td>{{ a.operator }}</td>
+      <td>{{ '%.2f'|format(a.threshold_value) }}</td>
+      <td>{{ 'oui' if a.is_active else 'non' }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.alert_edit', aid=a.id) }}">Modifier</a>
+        <form class="d-inline" method="post" action="{{ url_for('admin.alert_delete', aid=a.id) }}" onsubmit="return confirm('Supprimer ce seuil ?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+          <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block title %}Serveurs{% endblock %}
+
+{% block content %}
+<div class="page-header mt-3">
+  <div>
+    <h1 class="page-title"><i class="fas fa-server me-2 text-primary"></i>Gestion des serveurs</h1>
+    <p class="page-subtitle">{{ server_data|length }} serveur(s) dans l'inventaire</p>
+  </div>
+  <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#addServerModal">
+    <i class="fas fa-plus me-2"></i>Ajouter un serveur
+  </button>
+</div>
+
+<!-- ── Tableau ───────────────────────────────────────────────────────────── -->
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th>Nom</th><th>IP</th><th>OS</th><th>Env.</th><th>Statut</th>
+            <th>CPU</th><th>Mém.</th><th>Disque</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in server_data %}
+          {% set srv = item.server %}
+          {% set m   = item.metric %}
+          <tr>
+            <td>
+              <a href="{{ url_for('admin.server_detail', server_id=srv.id) }}" class="text-white fw-semibold text-decoration-none">
+                <i class="fas fa-server me-2 text-secondary"></i>{{ srv.name }}
+              </a>
+            </td>
+            <td><code class="text-secondary">{{ srv.ip_address }}</code></td>
+            <td class="text-secondary small">{{ srv.os_type }}</td>
+            <td>
+              <span class="badge {% if srv.environment == 'production' %}bg-danger{% elif srv.environment == 'staging' %}bg-warning text-dark{% elif srv.environment == 'development' %}bg-info text-dark{% else %}bg-secondary{% endif %}">
+                {{ srv.environment }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge {{ srv.status }}">
+                <span class="status-dot status-{{ srv.status }}"></span>
+                {{ {'online':'En ligne','offline':'Hors ligne','warning':'Attention','maintenance':'Maintenance'}.get(srv.status, srv.status) }}
+              </span>
+            </td>
+            {% if m and srv.status != 'offline' %}
+            <td>
+              <span class="{% if m.cpu_usage > 85 %}text-danger{% elif m.cpu_usage > 65 %}text-warning{% else %}text-success{% endif %} fw-semibold">
+                {{ '%.1f'|format(m.cpu_usage) }}%
+              </span>
+            </td>
+            <td>
+              <span class="{% if m.memory_usage > 85 %}text-danger{% elif m.memory_usage > 65 %}text-warning{% else %}text-success{% endif %} fw-semibold">
+                {{ '%.1f'|format(m.memory_usage) }}%
+              </span>
+            </td>
+            <td>
+              <span class="{% if m.disk_usage > 80 %}text-danger{% elif m.disk_usage > 60 %}text-warning{% else %}text-success{% endif %} fw-semibold">
+                {{ '%.1f'|format(m.disk_usage) }}%
+              </span>
+            </td>
+            {% else %}
+            <td colspan="3" class="text-secondary text-center">—</td>
+            {% endif %}
+            <td>
+              <div class="d-flex gap-1">
+                <a href="{{ url_for('admin.server_detail', server_id=srv.id) }}"
+                   class="btn btn-sm btn-outline-primary" title="Détails">
+                  <i class="fas fa-chart-area"></i>
+                </a>
+                <button class="btn btn-sm btn-outline-danger"
+                        title="Supprimer"
+                        onclick="confirmDelete('{{ url_for('admin.delete_server', server_id=srv.id) }}','{{ srv.name }}')">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="9" class="text-center text-secondary py-5">
+              <i class="fas fa-server fa-2x mb-2 d-block opacity-30"></i>
+              Aucun serveur enregistré. Ajoutez-en un !
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ── Modal : Ajouter un serveur ─────────────────────────────────────────── -->
+<div class="modal fade" id="addServerModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-plus me-2 text-danger"></i>Ajouter un serveur</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form method="POST" action="{{ url_for('admin.add_server') }}" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">{{ form.name.label.text }}</label>
+              {{ form.name(class="form-control", placeholder="ex : web-prod-02") }}
+              {% for e in form.name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ form.ip_address.label.text }}</label>
+              {{ form.ip_address(class="form-control", placeholder="192.168.1.50") }}
+              {% for e in form.ip_address.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">{{ form.os_type.label.text }}</label>
+              {{ form.os_type(class="form-select") }}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">{{ form.environment.label.text }}</label>
+              {{ form.environment(class="form-select") }}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">{{ form.status.label.text }}</label>
+              {{ form.status(class="form-select") }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">{{ form.description.label.text }}</label>
+              {{ form.description(class="form-control", rows=2, placeholder="Description optionnelle...") }}
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-danger">
+            <i class="fas fa-plus me-2"></i>Ajouter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmation suppression -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title text-danger"><i class="fas fa-trash me-2"></i>Confirmer la suppression</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-secondary mb-0">Supprimer le serveur <strong class="text-white" id="deleteName"></strong> ?<br>
+        Cette action est irréversible.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Annuler</button>
+        <form method="POST" id="deleteForm"><button type="submit" class="btn btn-danger btn-sm">Supprimer</button></form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function confirmDelete(url, name) {
+  document.getElementById('deleteName').textContent = name;
+  document.getElementById('deleteForm').action = url;
+  // Injecter le token CSRF dans le formulaire de suppression
+  const inp = document.createElement('input');
+  inp.type = 'hidden'; inp.name = 'csrf_token'; inp.value = window.CSRF_TOKEN;
+  document.getElementById('deleteForm').appendChild(inp);
+  new bootstrap.Modal(document.getElementById('deleteModal')).show();
+}
+</script>
+{% endblock %}

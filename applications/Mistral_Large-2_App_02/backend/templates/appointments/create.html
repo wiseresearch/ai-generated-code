@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Créer un rendez-vous{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h5>Créer un rendez-vous</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="patient_id" class="form-label">Patient</label>
+                        <select class="form-select" id="patient_id" name="patient_id" required>
+                            {% for patient in patients %}
+                                <option value="{{ patient.id }}">{{ patient.user.first_name }} {{ patient.user.last_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="doctor_id" class="form-label">Médecin</label>
+                        <select class="form-select" id="doctor_id" name="doctor_id" required>
+                            {% for doctor in doctors %}
+                                <option value="{{ doctor.id }}">{{ doctor.user.first_name }} {{ doctor.user.last_name }} ({{ doctor.specialization }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date et heure</label>
+                        <input type="datetime-local" class="form-control" id="date" name="date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reason" class="form-label">Raison</label>
+                        <textarea class="form-control" id="reason" name="reason" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Créer</button>
+                    <a href="{{ url_for('appointments.list_appointments') }}" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

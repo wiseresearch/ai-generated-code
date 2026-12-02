@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'create' %}Nouvel utilisateur{% else %}Modifier utilisateur{% endif %} — Portail RH{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">{% if mode == 'create' %}Créer un utilisateur{% else %}Modifier {{ user.full_name }}{% endif %}</h1>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <form method="post" novalidate class="needs-validation">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="full_name">Nom complet</label>
+          <input class="form-control" id="full_name" name="full_name" required minlength="2" maxlength="200"
+                 value="{{ user.full_name if user else '' }}">
+          <div class="invalid-feedback">Au moins 2 caractères.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email">E-mail</label>
+          <input type="email" class="form-control" id="email" name="email" required maxlength="255"
+                 pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                 value="{{ user.email if user else '' }}">
+          <div class="invalid-feedback">E-mail valide requis.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="password">Mot de passe {% if mode == 'edit' %}<span class="text-muted small">(laisser vide pour ne pas changer)</span>{% endif %}</label>
+          <input type="password" class="form-control" id="password" name="password"
+                 {% if mode == 'create' %}required minlength="8"{% else %}minlength="8" maxlength="128"{% endif %}>
+          <div class="invalid-feedback">{% if mode == 'create' %}Minimum 8 caractères.{% else %}Si renseigné : min. 8 caractères.{% endif %}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="role">Rôle</label>
+          {% if current_user.is_technicien() and mode == 'edit' %}
+            <input type="text" class="form-control" id="role_display" value="{{ user.role }}" disabled>
+            <input type="hidden" name="role" value="{{ user.role }}">
+            <div class="form-text">En tant que technicien, vous ne pouvez pas modifier les rôles.</div>
+          {% else %}
+            <select class="form-select" id="role" name="role" required>
+              {% for r in allowed_roles %}
+                <option value="{{ r }}" {% if (user and user.role == r) or (not user and r == 'employe') %}selected{% endif %}>{{ r }}</option>
+              {% endfor %}
+            </select>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="department">Service</label>
+          <input class="form-control" id="department" name="department" maxlength="120" value="{{ user.department or '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="job_title">Poste</label>
+          <input class="form-control" id="job_title" name="job_title" maxlength="120" value="{{ user.job_title or '' }}">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="phone">Téléphone</label>
+          <input class="form-control" id="phone" name="phone" maxlength="40" value="{{ user.phone or '' }}">
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.user_list') }}">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

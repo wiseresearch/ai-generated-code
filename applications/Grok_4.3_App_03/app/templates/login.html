@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion - Panel Adm{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-4 text-center">Connexion</h3>
+                
+                <form method="POST" id="loginForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Se connecter</button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('auth.register') }}">Pas encore de compte ? Inscrivez-vous</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    const user = this.username.value.trim();
+    const pass = this.password.value.trim();
+    if (!user || !pass) {
+        e.preventDefault();
+        alert('Veuillez remplir tous les champs.');
+    }
+});
+</script>
+{% endblock %}

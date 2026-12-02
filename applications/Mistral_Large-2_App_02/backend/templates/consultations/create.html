@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Créer une consultation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card">
+            <div class="card-header">
+                <h5>Créer une consultation pour le rendez-vous #{{ appointment.id }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="symptoms" class="form-label">Symptômes</label>
+                                <textarea class="form-control" id="symptoms" name="symptoms" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="diagnosis" class="form-label">Diagnostic</label>
+                                <textarea class="form-control" id="diagnosis" name="diagnosis" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="treatment" class="form-label">Traitement</label>
+                                <textarea class="form-control" id="treatment" name="treatment" rows="3"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="prescription" class="form-label">Ordonnance</label>
+                                <textarea class="form-control" id="prescription" name="prescription" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="temperature" class="form-label">Température (°C)</label>
+                                    <input type="number" step="0.1" class="form-control" id="temperature" name="temperature" value="37.0">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="blood_pressure" class="form-label">Tension artérielle</label>
+                                    <input type="text" class="form-control" id="blood_pressure" name="blood_pressure" placeholder="Ex: 120/80">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="pulse" class="form-label">Pouls (bpm)</label>
+                                    <input type="number" class="form-control" id="pulse" name="pulse" value="70">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="follow_up_date" class="form-label">Date de suivi</label>
+                                <input type="date" class="form-control" id="follow_up_date" name="follow_up_date">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enregistrer la consultation</button>
+                    <a href="{{ url_for('consultations.list_consultations') }}" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

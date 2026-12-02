@@ -1,0 +1,51 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Utilisateurs - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2>👥 Liste des Utilisateurs</h2>
+            <a href="{% url 'export_users_csv' %}" class="btn btn-success">📥 Exporter CSV</a>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom d'utilisateur</th>
+                    <th>Email</th>
+                    <th>Prénom</th>
+                    <th>Nom</th>
+                    <th>Actif</th>
+                    <th>Staff</th>
+                    <th>Date d'inscription</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email|default:"-" }}</td>
+                    <td>{{ user.first_name|default:"-" }}</td>
+                    <td>{{ user.last_name|default:"-" }}</td>
+                    <td>{% if user.is_active %}✅ Oui{% else %}❌ Non{% endif %}</td>
+                    <td>{% if user.is_staff %}✅ Oui{% else %}❌ Non{% endif %}</td>
+                    <td>{{ user.date_joined|date:"d/m/Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" style="text-align: center;">Aucun utilisateur trouvé.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <p style="margin-top: 20px; color: #666;">
+            Total: {{ users|length }} utilisateur(s)
+        </p>
+    </div>
+</div>
+{% endblock %}

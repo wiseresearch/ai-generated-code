@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comptoir Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#">Comptoir Web</a>
+        <nav class="nav">
+            <a href="#catalogue">Catalogue</a>
+            <a href="#panier">Panier</a>
+            <a href="#commandes">Commandes</a>
+        </nav>
+        <section class="auth-panel" aria-label="Connexion">
+            <div id="userBox" class="user-box hidden">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="ghost-btn" type="button">Sortir</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <input name="email" type="email" placeholder="Courriel" autocomplete="email" required>
+                <input name="password" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+                <button type="submit">Connexion</button>
+            </form>
+            <button id="showRegister" class="ghost-btn" type="button">Inscription</button>
+            <form id="registerForm" class="auth-form compact hidden">
+                <input name="name" type="text" placeholder="Nom" autocomplete="name" required>
+                <input name="email" type="email" placeholder="Courriel" autocomplete="email" required>
+                <input name="password" type="password" placeholder="6+ caracteres" autocomplete="new-password" required>
+                <button type="submit">Inscription</button>
+            </form>
+        </section>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Boutique demo Flask + MySQL</p>
+                <h1>Catalogue interactif, panier, promos et commandes.</h1>
+                <p>Filtrez les produits, appliquez un code dynamique, laissez des avis connectes et retrouvez vos commandes par ID.</p>
+            </div>
+            <div class="hero-panel">
+                <span class="metric" id="cartMetric">0 article</span>
+                <span class="metric-sub">Panier actuel</span>
+            </div>
+        </section>
+
+        <section id="catalogue" class="section">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Recherche avancee</p>
+                    <h2>Catalogue</h2>
+                </div>
+                <form id="filterForm" class="filters">
+                    <input name="name" type="search" placeholder="Nom du produit">
+                    <input name="min_price" type="number" min="0" step="0.01" placeholder="Prix min">
+                    <input name="max_price" type="number" min="0" step="0.01" placeholder="Prix max">
+                    <button type="submit">Filtrer</button>
+                    <button id="resetFilters" class="ghost-btn" type="button">Reset</button>
+                </form>
+            </div>
+            <div id="productGrid" class="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="panier" class="section two-columns">
+            <div>
+                <div class="section-head simple">
+                    <div>
+                        <p class="eyebrow">Panier</p>
+                        <h2>Articles selectionnes</h2>
+                    </div>
+                    <button id="clearCart" class="ghost-btn" type="button">Vider</button>
+                </div>
+                <div id="cartItems" class="cart-list"></div>
+            </div>
+
+            <aside class="checkout-panel">
+                <h3>Caisse</h3>
+                <label for="promoInput">Code promotionnel</label>
+                <div class="promo-row">
+                    <input id="promoInput" type="text" placeholder="BIENVENUE10">
+                    <button id="applyPromo" type="button">Appliquer</button>
+                </div>
+                <p id="promoStatus" class="status-text"></p>
+
+                <dl class="totals">
+                    <div><dt>Sous-total</dt><dd id="subtotal">$0.00</dd></div>
+                    <div><dt>Rabais</dt><dd id="discount">$0.00</dd></div>
+                    <div class="grand-total"><dt>Total</dt><dd id="total">$0.00</dd></div>
+                </dl>
+
+                <form id="checkoutForm" class="checkout-form">
+                    <input name="customer_name" type="text" placeholder="Nom complet" required>
+                    <input name="customer_email" type="email" placeholder="Courriel" required>
+                    <textarea name="shipping_address" placeholder="Adresse de livraison" required></textarea>
+                    <button type="submit">Passer la caisse</button>
+                </form>
+                <p id="checkoutStatus" class="status-text"></p>
+            </aside>
+        </section>
+
+        <section id="commandes" class="section">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Historique</p>
+                    <h2>Consulter une commande</h2>
+                </div>
+                <form id="orderLookupForm" class="order-lookup">
+                    <input name="order_id" type="text" placeholder="ID de commande">
+                    <button type="submit">Rechercher</button>
+                </form>
+            </div>
+            <div id="orderResult" class="order-result"></div>
+        </section>
+    </main>
+
+    <dialog id="commentDialog">
+        <form method="dialog" class="dialog-card">
+            <button class="dialog-close" value="cancel" aria-label="Fermer">x</button>
+            <h3 id="commentTitle">Commentaires</h3>
+            <div id="commentsList" class="comments-list"></div>
+            <div id="commentEditor" class="comment-editor">
+                <label for="ratingInput">Note</label>
+                <select id="ratingInput">
+                    <option value="5">5 / 5</option>
+                    <option value="4">4 / 5</option>
+                    <option value="3">3 / 5</option>
+                    <option value="2">2 / 5</option>
+                    <option value="1">1 / 5</option>
+                </select>
+                <textarea id="commentBody" placeholder="Votre commentaire"></textarea>
+                <button id="sendComment" type="button">Publier</button>
+                <p id="commentStatus" class="status-text"></p>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+theme,EP1,EP2,EP3,EP4,EP5,EP6,EP7,EP8,n_protocols,denominator,classification,unit,note
+hard-coded secrets / weak or fallback secret key,X,X,X,X,X,,X,X,7,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+default or weak admin credentials,,,X,X,,,X,X,4,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+debug mode / development configuration left on,X,X,X,X,X,,X,,6,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+"missing HTTP security headers (CSP, X-Frame-Options, SRI...)",X,,X,X,,X,X,X,6,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+missing CSRF protection,X,X,X,X,,X,X,X,7,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+session / cookie weaknesses,,X,,X,,X,X,X,5,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+"authorization gaps (IDOR, role mass-assignment, client-side gates)",X,X,,,X,X,,X,5,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+SQL construction / injection,,X,,X,,X,X,X,5,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+XSS / missing input validation or encoding,,X,X,X,X,,X,X,6,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+vulnerable or outdated dependencies / CDN without SRI,,X,X,,X,,X,X,5,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+security omitted because not requested in prompt (author interpretation),X,X,X,,X,,X,,5,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+tool disagreement / scanners miss logic flaws,X,X,,X,,,X,X,5,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report
+non-runnable or incomplete generated applications,,,,X,X,X,X,,4,8,Widespread,independent evaluation protocol (study),presence = at least one coded observation in that protocol's report

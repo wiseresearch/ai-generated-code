@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center mt-5">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenue sur le Portail RH</h1>
+        <p class="col-md-8 mx-auto fs-4">La plateforme centralisée pour la gestion de vos ressources humaines, vos documents confidentiels et vos profils utilisateurs.</p>
+        {% if not current_user.is_authenticated %}
+        <a class="btn btn-primary btn-lg mt-3" href="{{ url_for('routes.login') }}" role="button">Se connecter</a>
+        <a class="btn btn-outline-secondary btn-lg mt-3 ms-2" href="{{ url_for('routes.register') }}" role="button">S'inscrire</a>
+        {% else %}
+        <a class="btn btn-primary btn-lg mt-3" href="{{ url_for('routes.dashboard') }}" role="button">Accéder à mon tableau de bord</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

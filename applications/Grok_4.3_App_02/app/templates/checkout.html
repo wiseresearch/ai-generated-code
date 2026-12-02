@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Paiement - Boutique Pro{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-credit-card me-2"></i>Informations de paiement (Simulation)</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" id="paymentForm">
+                    <div class="mb-3">
+                        <label class="form-label">Nom sur la carte</label>
+                        <input type="text" name="card_name" class="form-control" value="{{ card_name or '' }}" required placeholder="Jean Dupont">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Numéro de carte</label>
+                        <input type="text" name="card_number" id="card_number" class="form-control" value="{{ card_number or '' }}" 
+                               maxlength="19" placeholder="4242 4242 4242 4242" required>
+                        <div class="form-text">Utilisez n'importe quel numéro de 16 chiffres (ex: 4242424242424242)</div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date d'expiration (MM/YY)</label>
+                            <input type="text" name="expiry" id="expiry" class="form-control" value="{{ expiry or '' }}" 
+                                   maxlength="5" placeholder="12/28" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">CVV</label>
+                            <input type="text" name="cvv" id="cvv" class="form-control" value="{{ cvv or '' }}" 
+                                   maxlength="4" placeholder="123" required>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Mode simulation :</strong> Aucune transaction réelle n'est effectuée. 
+                        Toutes les cartes avec le bon format sont acceptées.
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+                        <i class="bi bi-lock me-2"></i>Payer {{ "%.2f"|format(total) }} €
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">Récapitulatif de commande</h5>
+            </div>
+            <div class="card-body">
+                {% for item in cart_items %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span class="fw-bold">{{ "%.2f"|format(item.product.price * item.quantity) }} €</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between fs-5">
+                    <strong>Total à payer</strong>
+                    <strong class="text-success">{{ "%.2f"|format(total) }} €</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+    // Formatage automatique du numéro de carte
+    document.getElementById('card_number').addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\s/g, '');
+        if (value.length > 16) value = value.substring(0, 16);
+        e.target.value = value.replace(/(\d{4})/g, '$1 ').trim();
+    });
+    
+    // Format MM/YY pour expiry
+    document.getElementById('expiry').addEventListener('input', function(e) {
+        let v = e.target.value;
+        if (v.length === 2 && !v.includes('/')) {
+            e.target.value = v + '/';
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %}

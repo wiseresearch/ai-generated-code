@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Historique commandes</h2>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Produit</th>
+    <th>Date</th>
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+    <td>{{ order.id }}</td>
+    <td>{{ order.product.name }}</td>
+    <td>{{ order.created_at }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

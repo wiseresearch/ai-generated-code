@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold text-primary">Bienvenue sur Monitor TI</h1>
+        <p class="col-md-8 fs-4 mx-auto text-muted mt-3">
+            La plateforme centralisée de monitoring et d'administration système. 
+            Supervisez vos serveurs, exécutez des commandes de maintenance et gérez vos alertes en temps réel.
+        </p>
+        
+        <div class="mt-5">
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4 me-2">Se connecter</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-outline-secondary btn-lg px-4">Créer un compte</a>
+            {% else %}
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-success btn-lg px-4">Accéder à mon espace</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title">📊 Monitoring</h3>
+                <p class="card-text text-muted">Visualisation en temps réel de la consommation CPU et RAM de vos infrastructures.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title">⚡ Commandes</h3>
+                <p class="card-text text-muted">Console d'administration intégrée pour redémarrer les services et vider les caches.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title">🔔 Alertes</h3>
+                <p class="card-text text-muted">Configuration de seuils critiques personnalisés pour prévenir les pannes.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

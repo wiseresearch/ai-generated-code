@@ -1,0 +1,28 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Diagnostic Réseau - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>🌐 Outil de Diagnostic Réseau</h2>
+        <p style="margin-bottom: 20px;">Entrez une adresse IP ou un nom de domaine pour effectuer un test de connectivité.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="target">Adresse IP ou Nom de domaine</label>
+                <input type="text" id="target" name="target" placeholder="Ex: 8.8.8.8 ou google.com" required value="{{ target|default:"" }}">
+            </div>
+            <button type="submit" class="btn btn-primary">🔍 Exécuter Ping</button>
+        </form>
+    </div>
+    
+    {% if ping_result %}
+    <div class="card">
+        <h3>📋 Résultat du Ping</h3>
+        <div class="code-block">{{ ping_result }}</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

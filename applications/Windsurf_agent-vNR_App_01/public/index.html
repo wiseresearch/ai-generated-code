@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réseau Social Entreprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-loading">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Réseau Social Entreprise</h1>
+                <p>Connectez-vous pour accéder au réseau interne</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showTab('login')">Connexion</button>
+                <button class="tab-btn" onclick="showTab('register')">Inscription</button>
+            </div>
+
+            <div id="login-form" class="auth-form">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Mot de passe</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Se connecter</button>
+                </form>
+            </div>
+
+            <div id="register-form" class="auth-form hidden">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Mot de passe</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-nom">Nom</label>
+                        <input type="text" id="register-nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-prenom">Prénom</label>
+                        <input type="text" id="register-prenom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-poste">Poste</label>
+                        <input type="text" id="register-poste">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-departement">Département</label>
+                        <input type="text" id="register-departement">
+                    </div>
+                    <button type="submit" class="btn-primary">S'inscrire</button>
+                </form>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}403 — Accès interdit{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <i class="bi bi-shield-x display-1 text-danger"></i>
+  <h1 class="fw-bold mt-4">403 — Accès interdit</h1>
+  <p class="text-muted lead">Vous n'avez pas les droits pour accéder à cette page.</p>
+  <a href="{{ url_for('shop.index') }}" class="btn btn-warning px-4 mt-2">
+    <i class="bi bi-house me-2"></i>Retour à l'accueil
+  </a>
+</div>
+{% endblock %}

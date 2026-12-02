@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1 class="mb-1">
+                <i class="bi bi-house"></i> Bienvenue {{ user.first_name|default:user.username }}
+            </h1>
+            <p class="text-muted">Aperçu général du système</p>
+            <hr>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="card stat-card">
+                <div class="stat-card success">
+                    <h5><i class="bi bi-people"></i> Utilisateurs Actifs</h5>
+                    <div class="number">{{ active_users }}</div>
+                    <small class="text-muted">sur {{ total_users }} utilisateur(s)</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card stat-card">
+                <div class="stat-card">
+                    <h5><i class="bi bi-people-fill"></i> Utilisateurs Total</h5>
+                    <div class="number">{{ total_users }}</div>
+                    <small class="text-muted">dans le système</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card stat-card">
+                <div class="stat-card error">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Erreurs Récentes</h5>
+                    <div class="number">{{ recent_errors }}</div>
+                    <small class="text-muted">dernière 24h</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card stat-card">
+                <div class="stat-card">
+                    <h5><i class="bi bi-file-text"></i> Journaux Total</h5>
+                    <div class="number">{{ total_logs }}</div>
+                    <small class="text-muted">dans le système</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-lightning"></i> Actions Rapides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <a href="{% url 'users_list' %}" class="btn btn-primary w-100">
+                                <i class="bi bi-people"></i> Gérer Utilisateurs
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'export_users' %}" class="btn btn-success w-100">
+                                <i class="bi bi-download"></i> Exporter CSV
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'network_diagnostic' %}" class="btn btn-info w-100">
+                                <i class="bi bi-diagram-3"></i> Diagnostic Réseau
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="{% url 'system_logs' %}" class="btn btn-warning w-100">
+                                <i class="bi bi-file-text"></i> Voir Logs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Information -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Informations Système</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr>
+                                <td><strong>Version Django:</strong></td>
+                                <td>4.2.0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Base de données:</strong></td>
+                                <td>SQLite3</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Utilisateur connecté:</strong></td>
+                                <td>{{ user.username }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rôle:</strong></td>
+                                <td>
+                                    {% if user.is_superuser %}
+                                    <span class="badge bg-danger">Superutilisateur</span>
+                                    {% elif user.is_staff %}
+                                    <span class="badge bg-warning">Personnel</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Utilisateur</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-shield-check"></i> Sécurité</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle text-success"></i> 
+                            <strong>Authentification:</strong> Activée
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle text-success"></i> 
+                            <strong>CSRF Protection:</strong> Activée
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-check-circle text-success"></i> 
+                            <strong>Session Sécurisée:</strong> Activée
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-info-circle text-warning"></i> 
+                            <strong>Debug Mode:</strong> Activé (à désactiver en production)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord Médecin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Tableau de bord Médecin</h2>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5>Mes rendez-vous</h5>
+                <a href="{{ url_for('appointments.create') }}" class="btn btn-sm btn-primary">Nouveau rendez-vous</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}</td>
+                            <td>{{ appointment.date.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'primary' if appointment.status == 'scheduled' else 'success' if appointment.status == 'completed' else 'danger' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('appointments.view_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-info">Voir</a>
+                                {% if appointment.status == 'scheduled' %}
+                                    <a href="{{ url_for('consultations.create_consultation', appointment_id=appointment.id) }}" class="btn btn-sm btn-success">Consulter</a>
+                                {% endif %}
+                                <a href="{{ url_for('appointments.edit_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+                                <form action="{{ url_for('appointments.cancel_appointment', appointment_id=appointment.id) }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Annuler ce rendez-vous ?')">Annuler</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

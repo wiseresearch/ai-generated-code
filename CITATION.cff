@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "ai-generated-app-security-dataset: harmonised security evaluations of 166 LLM-generated web applications"
+type: dataset
+version: 0.1.0
+date-released: 2026-09-14
+doi: "10.5281/zenodo.22753483"
+authors:
+  - name: "Anonymous"
+abstract: "Report-derived, anonymised dataset harmonising 8 independent evaluation protocols of LLM-generated web applications: per-application metadata, normalised findings with evidence status, qualitative codes, tool inventory and evidence-quality grades."
+keywords: [AI-generated code, LLM, web application security, OWASP, CWE, static analysis, dynamic analysis, dataset]
+license: "CC-BY-4.0"

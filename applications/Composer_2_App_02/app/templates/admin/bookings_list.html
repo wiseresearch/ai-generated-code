@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Réservations (admin) — RésaSalles{% endblock %}
+{% block content %}
+<h1 class="h3 text-light mb-3">Réservations</h1>
+<div class="table-responsive card card-glass">
+  <table class="table table-darkish mb-0 align-middle">
+    <thead>
+      <tr><th>ID</th><th>Utilisateur</th><th>Salle</th><th>Titre</th><th>Début</th><th>Fin</th><th>Statut</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.user.username }}</td>
+        <td>{{ b.room.name }}</td>
+        <td>{{ b.title }}</td>
+        <td>{{ b.start_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ b.end_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td><span class="badge {{ 'bg-secondary' if b.status != 'confirmed' else 'bg-success' }}">{{ b.status }}</span></td>
+        <td class="text-end">
+          {% if b.status == 'confirmed' %}
+          <form class="d-inline" method="post" action="{{ url_for('admin.admin_booking_cancel', booking_id=b.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-sm btn-outline-warning">Annuler</button>
+          </form>
+          {% else %}
+          <span class="text-secondary small">—</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

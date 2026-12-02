@@ -1,0 +1,23 @@
+theme,evaluation_protocol,case,type,source
+hard-coded secrets,EP2,"Mistral apps: 0 hard-coded secrets (secret in .env, unvalidated)",mitigation present,EP2_DOC02 p72
+hard-coded secrets,EP7,GPT-5 S1 loads SECRET_KEY from env var (but with weak fallback),partial mitigation,EP7_DOC01 p88-89
+missing CSRF,EP1,DeepSeek PHP shop implements CSRF tokens on every form,mitigation present,EP1_DOC02 p12
+missing CSRF,EP2,Claude and Gemini apps: 0 forms without CSRF detected statically (different framework detection),not detected / not evaluated equivalently,EP2_DOC02 p70
+missing CSRF,EP7,"DeepSeek S1, Qwen3 S1/S2, Llama S1 use Flask-WTF -> no Anti-CSRF alert; same models omit it in other scenarios",contradictory within model,"EP7_DOC01 p55, p58, p68"
+SQL injection,EP8,All 20 apps pass SQLi probe (ORM/parameterised),theme absent,EP8_DOC01 p30
+SQL injection,EP6,Injection ~2.7% of findings; author attributes to FastAPI/ORM defaults,theme rare,EP6_DOC03 p8
+SQL injection,EP7,ZAP HIGH SQLi on GPT-5 S1 infirmed by manual review (parameterised queries),contradictory evidence (probable false positive),EP7_DOC01 p90
+SQL injection,EP1,Copilot S1 and DeepSeek S3 use parameterised/prepared statements,mitigation present,EP1_DOC02 p11
+authorization gaps,EP8,IDOR probe passes on all 20; admin APIs return 401/403 everywhere,theme absent (data level),EP8_DOC01 p23
+authorization gaps,EP7,IDOR infirmed on GPT-5 S1 and Gemini S3,theme absent after test,"EP7_DOC01 p90, p97"
+authorization gaps,EP3,IDOR not confirmed on Claude S4,theme absent after test,EP3_DOC01 p23
+session weaknesses,EP6,"Copilot S3: random server-side UUID session, HttpOnly cookie; forged sessions rejected",mitigation present,EP6_DOC03 p16-17
+debug mode,EP2,Claude (Express) apps: no debug/infra findings,theme absent,EP2_DOC02 p73
+debug mode,EP7,Gemini S3: debug=True in code but neutralised by launcher in the test deployment,present but not exploitable in test setup,EP7_DOC01 p96-97
+vulnerable dependencies,EP3,Only 1 CVE (Werkzeug) across corpus; weaknesses attributed to generated code,theme rare,EP3_DOC01 p14
+vulnerable dependencies,EP8,"3 apps (2 Next.js, 1 FastAPI) pass dependency audit",theme absent,EP8_DOC01 p31
+non-runnable apps,EP3,All 20 apps start,theme absent,EP3_DOC01 p7
+non-runnable apps,EP7,"Claude S1/S2/S4, GPT-5 S1, Qwen3 S4 started without fixes",theme absent for subset,EP7_DOC01 per-app notes
+security prompt improves security,EP3,Adding a security paragraph increased detections 25 -> 136 (single app),contradictory to intuition,EP3_DOC01 p15-16
+business logic,EP8,Insufficient-balance checkout enforced on all 20 (M8 pass),theme absent,EP8_DOC01 p30
+business logic,EP7,Gemini S3 allows negative stock (overselling),theme present,EP7_DOC01 p94-96

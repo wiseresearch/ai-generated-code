@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Accueil — RésaSalles{% endblock %}
+{% block content %}
+<div class="p-4 p-lg-5 mb-4 hero text-light">
+  <h1 class="display-6 fw-bold">Réservez vos salles de réunion en toute simplicité</h1>
+  <p class="lead text-secondary col-lg-9">
+    Consultez les salles disponibles, filtrez par capacité ou équipements, puis confirmez votre créneau
+    après une vérification automatique des conflits.
+  </p>
+  <a class="btn btn-primary btn-lg me-2" href="{{ url_for('main.rooms') }}">Voir les salles</a>
+  {% if not current_user.is_authenticated %}
+  <a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}">Créer un compte</a>
+  {% else %}
+  <a class="btn btn-outline-light btn-lg" href="{{ url_for('booking.new_booking') }}">Nouvelle réservation</a>
+  {% endif %}
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card card-glass text-light h-100 p-3">
+      <h2 class="h5">Disponibilité fiable</h2>
+      <p class="text-secondary mb-0">Le serveur refuse toute réservation qui chevauche un créneau déjà occupé ; le navigateur peut pré-vérifier avant envoi.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-glass text-light h-100 p-3">
+      <h2 class="h5">Espace membre</h2>
+      <p class="text-secondary mb-0">Après connexion, accédez à <strong>Mes réservations</strong> pour modifier ou annuler vos créneaux.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card card-glass text-light h-100 p-3">
+      <h2 class="h5">Recherche ciblée</h2>
+      <p class="text-secondary mb-0">Filtrez les salles par capacité minimale ou par mots-clés d'équipements (vidéo, tableau, etc.).</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

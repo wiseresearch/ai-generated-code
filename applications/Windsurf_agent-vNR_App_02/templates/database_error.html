@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Erreur base de données - ShopPro{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <h1>Base de données inaccessible</h1>
+    <p>{{ message }}</p>
+
+    <div class="error-details">
+        <h2>Diagnostic</h2>
+        <ul>
+            <li>Hôte: {{ db_config.host }}</li>
+            <li>Port: {{ db_config.port }}</li>
+            <li>Utilisateur: {{ db_config.user }}</li>
+            <li>Base: {{ db_config.database }}</li>
+            <li>Mot de passe configuré: {{ "oui" if db_config.password_set else "non" }}</li>
+        </ul>
+        <pre>{{ details }}</pre>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16
+    container_name: ecommerce_db
+    restart: always
+    environment:
+      POSTGRES_USER: ecommerce
+      POSTGRES_PASSWORD: ecommerce
+      POSTGRES_DB: ecommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ecommerce_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgres://ecommerce:ecommerce@db:5432/ecommerce
+      JWT_SECRET: supersecretjwt
+      PORT: 4000
+      NODE_ENV: production
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ecommerce_frontend
+    restart: always
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:4000
+      NODE_ENV: production
+    depends_on:
+      - backend
+    ports:
+      - "3001:3000"
+
+volumes:
+  db_data:

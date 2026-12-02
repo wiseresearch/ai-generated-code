@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Gestion des Utilisateurs</h2>
+<p class="text-muted">Accès réservé aux Administrateurs et Techniciens</p>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Utilisateur</th>
+                    <th>Nom complet</th>
+                    <th>Email</th>
+                    <th>Rôle</th>
+                    <th>Créé le</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td><strong>{{ u.username }}</strong></td>
+                    <td>
+                        <form method="POST" action="{{ url_for('edit_user', user_id=u.id) }}" class="d-flex gap-1">
+                            <input type="text" name="full_name" value="{{ u.full_name or '' }}" class="form-control form-control-sm" style="width:140px">
+                    </td>
+                    <td>
+                            <input type="email" name="email" value="{{ u.email or '' }}" class="form-control form-control-sm" style="width:160px">
+                    </td>
+                    <td>
+                        {% if current_user.role == 'admin' %}
+                            <select name="role" class="form-select form-select-sm">
+                                <option value="employee" {% if u.role == 'employee' %}selected{% endif %}>Employé</option>
+                                <option value="technician" {% if u.role == 'technician' %}selected{% endif %}>Technicien</option>
+                                <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>Administrateur</option>
+                            </select>
+                        {% else %}
+                            <span class="badge bg-{{ 'danger' if u.role == 'admin' else 'warning' if u.role == 'technician' else 'info' }}">
+                                {{ u.role }}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>{{ u.created_at[:10] }}</td>
+                    <td class="d-flex gap-1">
+                            <button type="submit" class="btn btn-sm btn-primary">Enregistrer</button>
+                        </form>
+
+                        {% if current_user.role == 'admin' and u.id != current_user.id %}
+                        <form method="POST" action="{{ url_for('delete_user', user_id=u.id) }}" onsubmit="return confirm('Supprimer cet utilisateur ?');" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">← Retour au dashboard</a>
+</div>
+{% endblock %}

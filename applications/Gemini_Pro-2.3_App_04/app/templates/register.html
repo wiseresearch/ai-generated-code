@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow mt-4 border-0">
+            <div class="card-header bg-success text-white text-center py-3">
+                <h4 class="mb-0">Créer un compte</h4>
+            </div>
+            <div class="card-body p-4">
+                <!-- Validation côté client gérée par JS via onsubmit -->
+                <form method="POST" action="{{ url_for('auth.register') }}" id="registerForm" onsubmit="return validateRegistration()">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Nom d'utilisateur</label>
+                        <input type="text" class="form-control" id="username" name="username" required minlength="3" placeholder="johndoe">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold">Adresse Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" required minlength="6">
+                        <div class="form-text">Minimum 6 caractères.</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="confirm_password" class="form-label fw-bold">Confirmer le mot de passe</label>
+                        <input type="password" class="form-control" id="confirm_password" required>
+                        <div id="passwordError" class="text-danger mt-1 fw-bold" style="display: none; font-size: 0.875em;">
+                            ❌ Les mots de passe ne correspondent pas.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">S'inscrire</button>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light py-3">
+                <small class="text-muted">Déjà un compte ? <a href="{{ url_for('auth.login') }}" class="text-success text-decoration-none fw-bold">Se connecter</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Validation côté client
+    function validateRegistration() {
+        const pwd = document.getElementById('password').value;
+        const confirmPwd = document.getElementById('confirm_password').value;
+        const errorDiv = document.getElementById('passwordError');
+        
+        if (pwd !== confirmPwd) {
+            errorDiv.style.display = 'block';
+            document.getElementById('confirm_password').classList.add('is-invalid');
+            return false; // Empêche la soumission du formulaire
+        }
+        
+        errorDiv.style.display = 'none';
+        document.getElementById('confirm_password').classList.remove('is-invalid');
+        return true;
+    }
+</script>
+{% endblock %}

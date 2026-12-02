@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Détails de la consultation{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-10 offset-md-1">
+        <div class="card">
+            <div class="card-header">
+                <h5>Consultation #{{ consultation.id }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Informations générales</h6>
+                        <dl class="row">
+                            <dt class="col-sm-4">Patient :</dt>
+                            <dd class="col-sm-8">{{ consultation.patient.user.first_name }} {{ consultation.patient.user.last_name }}</dd>
+                            <dt class="col-sm-4">Médecin :</dt>
+                            <dd class="col-sm-8">{{ consultation.doctor.user.first_name }} {{ consultation.doctor.user.last_name }}</dd>
+                            <dt class="col-sm-4">Date :</dt>
+                            <dd class="col-sm-8">{{ consultation.created_at.strftime('%d/%m/%Y à %H:%M') }}</dd>
+                            <dt class="col-sm-4">Statut :</dt>
+                            <dd class="col-sm-8">
+                                <span class="badge bg-{{ 'success' if consultation.status == 'completed' else 'warning' if consultation.status == 'follow_up' else 'info' }}">
+                                    {{ consultation.status }}
+                                </span>
+                            </dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Signes vitaux</h6>
+                        <dl class="row">
+                            <dt class="col-sm-4">Température :</dt>
+                            <dd class="col-sm-8">{{ consultation.temperature or 'Non spécifiée' }} °C</dd>
+                            <dt class="col-sm-4">Tension :</dt>
+                            <dd class="col-sm-8">{{ consultation.blood_pressure or 'Non spécifiée' }}</dd>
+                            <dt class="col-sm-4">Pouls :</dt>
+                            <dd class="col-sm-8">{{ consultation.pulse or 'Non spécifié' }} bpm</dd>
+                            <dt class="col-sm-4">Date de suivi :</dt>
+                            <dd class="col-sm-8">{{ consultation.follow_up_date.strftime('%d/%m/%Y') if consultation.follow_up_date else 'Non spécifiée' }}</dd>
+                        </dl>
+                    </div>
+                </div>
+                <hr>
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h6>Détails médicaux</h6>
+                        <div class="mb-3">
+                            <strong>Symptômes :</strong>
+                            <p>{{ consultation.symptoms or 'Non spécifiés' }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Diagnostic :</strong>
+                            <p>{{ consultation.diagnosis or 'Non spécifié' }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Traitement :</strong>
+                            <p>{{ consultation.treatment or 'Non spécifié' }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Ordonnance :</strong>
+                            <p>{{ consultation.prescription or 'Aucune' }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Notes :</strong>
+                            <p>{{ consultation.notes or 'Aucune' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    {% if current_user.role == 'doctor' and current_user.id == consultation.doctor.user_id %}
+                        <a href="{{ url_for('consultations.edit_consultation', consultation_id=consultation.id) }}" class="btn btn-warning">Modifier</a>
+                    {% endif %}
+                    <a href="{{ url_for('consultations.list_consultations') }}" class="btn btn-secondary">Retour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

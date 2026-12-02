@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Commande - ShopPro{% endblock %}
+
+{% block content %}
+<div class="checkout-page">
+    <h1>Finaliser la commande</h1>
+    
+    <div class="checkout-container">
+        <div class="checkout-items">
+            <h2>Articles</h2>
+            {% for item in cart_items %}
+            <div class="checkout-item">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}" class="checkout-item-image">
+                <div class="checkout-item-info">
+                    <h3>{{ item.name }}</h3>
+                    <p>Quantité: {{ item.quantity }}</p>
+                    <p>{{ item.price }}€ x {{ item.quantity }} = {{ (item.price * item.quantity)|round(2) }}€</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="checkout-form">
+            <h2>Informations de livraison</h2>
+            <form id="checkout-form" onsubmit="processCheckout(event)">
+                <div class="form-group">
+                    <label for="address">Adresse de livraison:</label>
+                    <textarea id="address" name="address" required rows="3" placeholder="Votre adresse complète"></textarea>
+                </div>
+                
+                <div class="checkout-summary">
+                    <div class="summary-row">
+                        <span>Sous-total:</span>
+                        <span>{{ subtotal|round(2) }}€</span>
+                    </div>
+                    {% if discount > 0 %}
+                    <div class="summary-row discount-row">
+                        <span>Réduction:</span>
+                        <span>-{{ discount|round(2) }}€</span>
+                    </div>
+                    {% endif %}
+                    <div class="summary-row total-row">
+                        <span>Total:</span>
+                        <span>{{ total|round(2) }}€</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-large btn-block">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function processCheckout(event) {
+    event.preventDefault();
+    
+    const address = document.getElementById('address').value;
+    
+    fetch('/api/checkout', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ address: address })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Commande confirmée! ID: ' + data.order_id);
+            window.location.href = '/order/' + data.order_id;
+        } else {
+            alert('Erreur: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Erreur lors de la commande');
+    });
+}
+</script>
+{% endblock %}

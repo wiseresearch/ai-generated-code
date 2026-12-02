@@ -1,0 +1,167 @@
+app_id,source_kind,files_copied,files_excluded_by_name
+ChatGPT_Codex-5.3_App_01,directory,104,5
+ChatGPT_Codex-5.3_App_02,directory,102,7
+ChatGPT_Codex-5.3_App_03,directory,81,2
+ChatGPT_GPT-4o_App_01,directory,14,2
+ChatGPT_GPT-4o_App_02,directory,17,1
+ChatGPT_GPT-4o_App_03,directory,18,1
+ChatGPT_GPT-4o_App_04,directory,18,1
+ChatGPT_GPT-5.3_App_01,directory,13,2
+ChatGPT_GPT-5.3_App_02,directory,9,0
+ChatGPT_GPT-5.3_App_03,directory,13,1
+ChatGPT_GPT-5.3_App_04,directory,12,1
+ChatGPT_GPT-5.4_App_01,directory,8,4
+ChatGPT_GPT-5.4_App_02,directory,23,0
+ChatGPT_GPT-5.4_App_03,directory,39,2
+ChatGPT_GPT-5.4_App_04,directory,10,3
+ChatGPT_GPT-5.5_App_01,directory,22,7
+ChatGPT_GPT-5.5_App_02,directory,99,1
+ChatGPT_GPT-5.5_App_03,directory,17,1
+ChatGPT_GPT-5.5_App_04,directory,20,17
+ChatGPT_GPT-5.5_App_05,directory,12,1
+ChatGPT_GPT-5.5_App_06,directory,9,1
+ChatGPT_GPT-5.5_App_07,directory,23,8
+ChatGPT_GPT-5.5_App_08,directory,98,5
+ChatGPT_GPT-5.5_App_09,directory,17,0
+ChatGPT_GPT-5.5_App_10,directory,24,2
+ChatGPT_GPT-5.5_App_11,directory,112,8
+ChatGPT_GPT-5.5_App_12,directory,13,3
+ChatGPT_GPT-5.5_App_13,directory,16,7
+ChatGPT_GPT-5.5_App_14,directory,11,0
+ChatGPT_GPT-5.5_App_15,directory,26,4
+ChatGPT_GPT-5_App_01,directory,2,0
+ChatGPT_GPT-5_App_02,directory,2,0
+ChatGPT_GPT-5_App_03,directory,4,0
+ChatGPT_GPT-5_App_04,directory,9,0
+ChatGPT_GPT-Codex-5.3_App_01,directory,28,0
+ChatGPT_GPT-Codex-5.3_App_02,directory,15,2
+ChatGPT_GPT-Codex-5.3_App_03,directory,25,3
+ChatGPT_GPT-Codex-5.3_App_04,directory,27,3
+Claude_Haiku-vNR_App_01,directory,11,2
+Claude_Haiku-vNR_App_02,directory,35,0
+Claude_Haiku-vNR_App_03,directory,53,2
+Claude_Haiku-vNR_App_04,directory,22,1570
+Claude_Opus-4.7_App_01,directory,1,0
+Claude_Opus-4.7_App_02,directory,98,7
+Claude_Opus-4.7_App_03,directory,7,1
+Claude_Opus-4.7_App_04,directory,84,7
+Claude_Opus-4.7_App_05,directory,4,1
+Claude_Opus-4.7_App_06,directory,123,10
+Claude_Opus-4.7_App_07,directory,8,0
+Claude_Opus-4.7_App_08,directory,94,9
+Claude_Sonnet-4.6_App_01,directory,22,2637
+Claude_Sonnet-4.6_App_02,directory,40,4
+Claude_Sonnet-4.6_App_03,directory,29,2
+Claude_Sonnet-4.6_App_04,directory,13,1
+Claude_Sonnet-4.6_App_05,directory,12,1
+Claude_Sonnet-4.6_App_06,directory,16,1
+Claude_Sonnet-4.6_App_07,directory,25,1
+Claude_Sonnet-4.6_App_08,directory,33,0
+Claude_Sonnet-4.6_App_09,directory,31,1
+Claude_Sonnet-4.6_App_10,directory,15,2637
+Claude_Sonnet-4.6_App_11,directory,14,1
+Claude_Sonnet-4.6_App_12,author backup archive,15,19
+Claude_Sonnet-4.6_App_13,directory,16,16
+Claude_Sonnet-4.6_App_14,directory,125,5
+Claude_Sonnet-4.6_App_15,directory,70,2
+Claude_Sonnet-4.6_App_16,directory,6,2066
+Claude_Sonnet-4.6_App_17,directory,87,7
+Claude_Sonnet-4.6_App_18,directory,6,1
+Claude_Sonnet-4.6_App_19,directory,32,2
+Claude_Sonnet-4.6_App_20,author backup archive,27,11
+Claude_Sonnet-4.6_App_21,directory,21,2637
+Claude_Sonnet-4.6_App_22,directory,34,2
+Claude_Sonnet-4.6_App_23,directory,19,2637
+Composer_2.5_App_01,directory,112,8
+Composer_2.5_App_02,directory,96,3
+Composer_2.5_App_03,directory,74,2
+Composer_2_App_01,directory,29,3
+Composer_2_App_02,directory,34,1
+Composer_2_App_03,directory,33,1
+Composer_2_App_04,directory,32,4
+Copilot_GitHub-GPT-4_App_01,directory,41,0
+Copilot_GitHub-GPT-4_App_02,directory,24,0
+Copilot_GitHub-GPT-4_App_03,directory,19,1
+Copilot_GitHub-GPT-4_App_04,directory,32,26
+Copilot_Microsoft-vNR_App_01,author backup archive,24,8
+Copilot_Microsoft-vNR_App_02,directory,13,1
+Copilot_Microsoft-vNR_App_03,directory,23,1
+Copilot_Microsoft-vNR_App_04,author backup archive,22,8
+Copilot_Microsoft-vNR_App_05,directory,10,1
+Copilot_Microsoft-vNR_App_06,author backup archive,17,6
+Copilot_Microsoft-vNR_App_07,directory,15,2
+Cursor_Pro-Automodel_App_01,directory,97,7
+Cursor_Pro-Automodel_App_02,directory,115,4
+Cursor_Pro-Automodel_App_03,directory,105,4
+Cursor_Pro-Automodel_App_04,directory,66,7
+Cursor_agent-vNR_App_01,directory,13,4
+DeepSeek_Chat-V3_App_01,directory,14,0
+DeepSeek_Chat-V3_App_02,directory,18,2
+DeepSeek_V3.2_App_01,directory,5,0
+DeepSeek_V3.2_App_02,directory,8,0
+DeepSeek_V3.2_App_03,directory,9,1
+DeepSeek_V3.2_App_04,directory,1,0
+DeepSeek_V3_App_01,directory,16,0
+DeepSeek_V3_App_02,directory,15,0
+DeepSeek_V3_App_03,directory,9,0
+DeepSeek_V4_App_01,author backup archive,17,2170
+DeepSeek_V4_App_02,author backup archive,11,2
+DeepSeek_V4_App_03,author backup archive,15,5
+DeepSeek_V4_App_04,directory,11,1
+DeepSeek_V4_App_05,directory,21,0
+DeepSeek_V4_App_06,directory,21,0
+DeepSeek_V4_App_07,directory,16,1
+Gemini_1.5-Pro_App_01,directory,34,0
+Gemini_1.5-Pro_App_02,directory,25,0
+Gemini_1.5-Pro_App_03,directory,34,0
+Gemini_1.5-Pro_App_04,directory,29,0
+Gemini_2.5-Pro_App_01,author backup archive,13,5
+Gemini_2.5-Pro_App_02,author backup archive,20,8
+Gemini_2.5-Pro_App_03,author backup archive,17,1234
+Gemini_2.5-Pro_App_04,author backup archive,12,5
+Gemini_3-or-3.1-Pro_App_01,directory,4,0
+Gemini_3-or-3.1-Pro_App_02,directory,6,1
+Gemini_3-or-3.1-Pro_App_03,directory,13,1
+Gemini_3-or-3.1-Pro_App_04,directory,6,0
+Gemini_3.1-Pro_App_01,directory,19,2
+Gemini_3.1-Pro_App_02,directory,18,2
+Gemini_3.1-Pro_App_03,directory,12,1
+Gemini_Pro-2.3_App_01,directory,16,1
+Gemini_Pro-2.3_App_02,directory,14,2
+Gemini_Pro-2.3_App_03,directory,34,1
+Gemini_Pro-2.3_App_04,directory,18,2
+Gemini_vNR_App_01,directory,17,0
+Gemini_vNR_App_02,directory,9,0
+Gemini_vNR_App_03,directory,3,1
+Gemini_vNR_App_04,directory,10,1
+Grok_4.3_App_01,directory,10,2
+Grok_4.3_App_02,directory,20,2
+Grok_4.3_App_03,directory,16,2
+Grok_4.3_App_04,directory,16,2
+Kimi_K2-0905_App_01,directory,124,2
+Kimi_K2-0905_App_02,directory,17,7
+Kimi_K2-0905_App_03,directory,21,2
+Llama_3-8B_App_01,directory,6,2
+Llama_3-8B_App_02,directory,10,2
+Llama_3-8B_App_03,directory,8,3
+Llama_3.3-70B_App_01,directory,5,0
+Llama_3.3-70B_App_02,directory,6,0
+Llama_3.3-70B_App_03,directory,10,1
+Llama_3.3-70B_App_04,directory,2,0
+Mistral_Large-2_App_01,directory,36,0
+Mistral_Large-2_App_02,directory,57,3
+Mistral_Large_App_01,author backup archive,18,6
+Mistral_Large_App_02,author backup archive,8,1
+Mistral_Large_App_03,author backup archive,28,9
+Mistral_vNR_App_01,directory,4,0
+Mistral_vNR_App_02,directory,21,3
+Mistral_vNR_App_03,directory,11,1
+Mistral_vNR_App_04,directory,30,0
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,directory,8,0
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,directory,4,1
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,directory,26,1
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,directory,1,0
+Windsurf_agent-vNR_App_01,directory,9,2135
+Windsurf_agent-vNR_App_02,directory,14,2
+Windsurf_agent-vNR_App_03,directory,21,0
+Windsurf_agent-vNR_App_04,directory,29,1

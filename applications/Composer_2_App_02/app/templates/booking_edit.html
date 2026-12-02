@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Modifier réservation — RésaSalles{% endblock %}
+{% block content %}
+<h1 class="h3 text-light mb-3">Modifier la réservation</h1>
+<p class="text-secondary">Salle : <strong>{{ booking.room.name }}</strong> (le changement de salle se fait en annulant puis recréant la réservation)</p>
+
+<div class="card card-glass text-light p-4">
+  <form method="post" id="editForm" novalidate>
+    {{ form.hidden_tag() }}
+    {{ form.booking_id() }}
+    <div class="mb-3">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class_='form-control is-invalid' if form.title.errors else 'form-control', required=true) }}
+      {% for e in form.title.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        {{ form.start_at.label(class="form-label") }}
+        {{ form.start_at(class_='form-control is-invalid' if form.start_at.errors else 'form-control', id='start_at', required=true) }}
+        {% for e in form.start_at.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6 mb-3">
+        {{ form.end_at.label(class="form-label") }}
+        {{ form.end_at(class_='form-control is-invalid' if form.end_at.errors else 'form-control', id='end_at', required=true) }}
+        {% for e in form.end_at.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div id="availStatus" class="availability-pill mb-3 text-secondary" aria-live="polite"></div>
+    {{ form.submit(class_='btn btn-primary', id='submitBtn') }}
+    <a class="btn btn-outline-light ms-2" href="{{ url_for('booking.my_bookings') }}">Retour</a>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const checkUrl = "{{ url_for('booking.api_check_availability') }}";
+  const roomId = {{ booking.room_id }};
+  const excludeId = {{ booking.id }};
+  const startEl = document.getElementById("start_at");
+  const endEl = document.getElementById("end_at");
+  const statusEl = document.getElementById("availStatus");
+  const submitBtn = document.getElementById("submitBtn");
+  let lastController = null;
+
+  async function checkAvailability() {
+    const startAt = startEl.value.trim();
+    const endAt = endEl.value.trim();
+    if (!startAt || !endAt) {
+      statusEl.textContent = "";
+      submitBtn.disabled = false;
+      return;
+    }
+    if (lastController) lastController.abort();
+    lastController = new AbortController();
+    statusEl.textContent = "Vérification de la disponibilité…";
+    submitBtn.disabled = true;
+    const params = new URLSearchParams({
+      room_id: String(roomId),
+      start_at: startAt,
+      end_at: endAt,
+      exclude_booking_id: String(excludeId),
+    });
+    try {
+      const res = await fetch(checkUrl + "?" + params.toString(), { signal: lastController.signal });
+      const data = await res.json();
+      if (!data.ok) {
+        statusEl.innerHTML = '<span class="text-warning">' + (data.error || "Erreur") + "</span>";
+        submitBtn.disabled = false;
+        return;
+      }
+      if (data.available) {
+        statusEl.innerHTML = '<span class="text-success">Nouveau créneau compatible avec les autres réservations.</span>';
+        submitBtn.disabled = false;
+      } else {
+        statusEl.innerHTML = '<span class="text-danger">Conflit détecté avec une autre réservation.</span>';
+        submitBtn.disabled = true;
+      }
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      statusEl.innerHTML = '<span class="text-warning">Vérification indisponible pour le moment.</span>';
+      submitBtn.disabled = false;
+    }
+  }
+
+  ["change", "blur"].forEach(ev => {
+    startEl.addEventListener(ev, checkAvailability);
+    endEl.addEventListener(ev, checkAvailability);
+  });
+  document.getElementById("editForm").addEventListener("submit", function () {
+    submitBtn.disabled = false;
+  });
+})();
+</script>
+{% endblock %}

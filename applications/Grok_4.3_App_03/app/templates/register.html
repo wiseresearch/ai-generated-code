@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription - Panel Adm{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-4 text-center">Créer un compte</h3>
+                
+                <form method="POST" id="regForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" value="{{ username or '' }}" required minlength="3">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" value="{{ email or '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mot de passe (min. 6 caractères)</label>
+                        <input type="password" name="password" class="form-control" required minlength="6">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirmer le mot de passe</label>
+                        <input type="password" name="confirm" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">S'inscrire</button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('auth.login') }}">Déjà inscrit ? Connectez-vous</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('regForm').addEventListener('submit', function(e) {
+    const pass = this.password.value;
+    const confirm = this.confirm.value;
+    if (pass !== confirm) {
+        e.preventDefault();
+        alert('Les mots de passe ne correspondent pas.');
+    }
+});
+</script>
+{% endblock %}

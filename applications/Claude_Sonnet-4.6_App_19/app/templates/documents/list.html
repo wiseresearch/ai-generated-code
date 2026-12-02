@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block title %}Documents — {{ user.full_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="page-title mb-0">
+      <i class="bi bi-folder2-open me-2 text-primary"></i>Documents confidentiels
+    </h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb mb-0 small">
+      <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">Accueil</a></li>
+      {% if current_user.can_manage_users() %}
+        <li class="breadcrumb-item"><a href="{{ url_for('users.list_users') }}">Utilisateurs</a></li>
+      {% endif %}
+      <li class="breadcrumb-item">
+        <a href="{{ url_for('users.view_user', user_id=user.id) }}">{{ user.full_name }}</a>
+      </li>
+      <li class="breadcrumb-item active">Documents</li>
+    </ol></nav>
+  </div>
+</div>
+
+<!-- Info utilisateur -->
+<div class="card mb-4">
+  <div class="card-body d-flex align-items-center gap-3">
+    <div class="avatar avatar-lg">{{ user.first_name[0] }}{{ user.last_name[0] }}</div>
+    <div>
+      <h5 class="mb-1 fw-bold">{{ user.full_name }}</h5>
+      <div class="text-muted small">
+        <span class="badge text-bg-secondary {{ user.role_badge_class }} me-2">{{ user.role_label }}</span>
+        {{ user.department or '' }}
+      </div>
+    </div>
+    <div class="ms-auto text-end">
+      <div class="fs-2 fw-bold text-primary">{{ docs | length }}</div>
+      <div class="text-muted small">document{{ 's' if docs|length != 1 }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Formulaire d'upload (admin/technicien) -->
+{% if current_user.can_manage_users() %}
+<div class="card mb-4">
+  <div class="card-header"><i class="bi bi-cloud-upload me-2"></i>Téléverser un document PDF</div>
+  <div class="card-body">
+    <form method="POST"
+          action="{{ url_for('documents.upload_document', user_id=user.id) }}"
+          enctype="multipart/form-data"
+          id="uploadForm">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+          <label for="file" class="form-label">Fichier PDF <span class="text-danger">*</span></label>
+          <input type="file" class="form-control" id="file" name="file"
+                 accept=".pdf,application/pdf" required />
+          <div class="form-text">Taille max : 16 Mo — PDF uniquement</div>
+        </div>
+        <div class="col-md-4">
+          <label for="doc_type" class="form-label">Type de document</label>
+          <select class="form-select" id="doc_type" name="doc_type">
+            {% for k, v in doc_types.items() %}
+              <option value="{{ k }}">{{ v }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-upload me-1"></i>Téléverser
+          </button>
+        </div>
+      </div>
+      <!-- Barre de progression fictive (UX) -->
+      <div class="progress mt-2 d-none" id="uploadProgress" style="height:4px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated w-100"></div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<!-- Liste des documents -->
+<div class="card">
+  <div class="card-header"><i class="bi bi-files me-2"></i>{{ docs | length }} document{{ 's' if docs|length != 1 }}</div>
+  {% if docs %}
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Fichier</th>
+          <th>Type</th>
+          <th class="d-none d-md-table-cell">Taille</th>
+          <th class="d-none d-md-table-cell">Téléversé par</th>
+          <th class="d-none d-md-table-cell">Date</th>
+          <th style="width:130px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for doc in docs %}
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-file-earmark-pdf-fill text-danger fs-5"></i>
+              <span class="fw-semibold small text-truncate" style="max-width:200px;"
+                    title="{{ doc.original_filename }}">
+                {{ doc.original_filename }}
+              </span>
+            </div>
+          </td>
+          <td>
+            <span class="badge text-bg-light text-dark border">{{ doc.doc_type_label }}</span>
+          </td>
+          <td class="d-none d-md-table-cell text-muted small">{{ doc.file_size_human }}</td>
+          <td class="d-none d-md-table-cell text-muted small">
+            {% if doc.uploader %}
+              {{ doc.uploader.full_name }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="d-none d-md-table-cell text-muted small">
+            {{ doc.uploaded_at.strftime('%d/%m/%Y %H:%M') }}
+          </td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="{{ url_for('documents.view_document', doc_id=doc.id) }}"
+                 target="_blank" class="btn btn-sm btn-outline-primary" title="Voir">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a href="{{ url_for('documents.download_document', doc_id=doc.id) }}"
+                 class="btn btn-sm btn-outline-secondary" title="Télécharger">
+                <i class="bi bi-download"></i>
+              </a>
+              {% if current_user.can_manage_users() %}
+              <form method="POST"
+                    action="{{ url_for('documents.delete_document', doc_id=doc.id) }}"
+                    data-confirm="Supprimer « {{ doc.original_filename }} » définitivement ?">
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="bi bi-folder2"></i>
+      Aucun document pour cet utilisateur.
+      {% if current_user.can_manage_users() %}
+        <br><span class="text-muted small">Utilisez le formulaire ci-dessus pour en ajouter.</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.getElementById('uploadForm')?.addEventListener('submit', function(e) {
+    const f = document.getElementById('file').files[0];
+    if (!f) { e.preventDefault(); alert('Veuillez sélectionner un fichier.'); return; }
+    if (!f.name.toLowerCase().endsWith('.pdf')) {
+      e.preventDefault(); alert('Seuls les fichiers PDF sont acceptés.'); return;
+    }
+    if (f.size > 16 * 1024 * 1024) {
+      e.preventDefault(); alert('Le fichier dépasse la limite de 16 Mo.'); return;
+    }
+    document.getElementById('uploadProgress').classList.remove('d-none');
+  });
+</script>
+{% endblock %}

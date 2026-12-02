@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Connexion{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card border-0 shadow">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <i class="bi bi-person-circle display-4 text-warning"></i>
+            <h2 class="fw-bold mt-2">Connexion</h2>
+          </div>
+
+          <form method="post" novalidate>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Adresse e-mail</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" name="email" class="form-control"
+                       placeholder="vous@example.com"
+                       value="{{ email | default('') }}" required autofocus>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Mot de passe</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" name="password" id="pwField" class="form-control"
+                       placeholder="Votre mot de passe" required>
+                <button class="btn btn-outline-secondary" type="button" id="togglePw">
+                  <i class="bi bi-eye" id="toggleIcon"></i>
+                </button>
+              </div>
+            </div>
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="remember" id="remember">
+                <label class="form-check-label text-muted small" for="remember">Se souvenir de moi</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-warning w-100 fw-semibold py-2">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+            </button>
+          </form>
+
+          <hr class="my-4">
+          <p class="text-center text-muted small mb-3">
+            Pas encore de compte ?
+            <a href="{{ url_for('auth.register') }}" class="text-warning fw-semibold text-decoration-none">S'inscrire</a>
+          </p>
+
+          <!-- Comptes de démo -->
+          <div class="p-3 bg-light rounded small">
+            <p class="fw-semibold mb-2 text-muted"><i class="bi bi-info-circle me-1"></i>Comptes de démo :</p>
+            <div class="d-flex flex-column gap-1">
+              <button class="btn btn-sm btn-outline-secondary text-start fill-demo"
+                      data-email="admin@shop.fr" data-pass="Admin1234!">
+                <i class="bi bi-shield-check text-warning me-1"></i>admin@shop.fr / Admin1234!
+              </button>
+              <button class="btn btn-sm btn-outline-secondary text-start fill-demo"
+                      data-email="alice@example.com" data-pass="Alice1234!">
+                <i class="bi bi-person me-1"></i>alice@example.com / Alice1234!
+              </button>
+              <button class="btn btn-sm btn-outline-secondary text-start fill-demo"
+                      data-email="bob@example.com" data-pass="Bob1234!">
+                <i class="bi bi-person me-1"></i>bob@example.com / Bob1234!
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('togglePw').addEventListener('click', function () {
+  const f = document.getElementById('pwField');
+  const i = document.getElementById('toggleIcon');
+  f.type = f.type === 'password' ? 'text' : 'password';
+  i.classList.toggle('bi-eye'); i.classList.toggle('bi-eye-slash');
+});
+document.querySelectorAll('.fill-demo').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelector('input[name="email"]').value = this.dataset.email;
+    document.getElementById('pwField').value = this.dataset.pass;
+  });
+});
+</script>
+{% endblock %}

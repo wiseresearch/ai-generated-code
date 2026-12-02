@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des consultations{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Liste des consultations</h2>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Médecin</th>
+                            <th>Date</th>
+                            <th>Diagnostic</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for consultation in consultations %}
+                        <tr>
+                            <td>{{ consultation.id }}</td>
+                            <td>{{ consultation.patient.user.first_name }} {{ consultation.patient.user.last_name }}</td>
+                            <td>{{ consultation.doctor.user.first_name }} {{ consultation.doctor.user.last_name }}</td>
+                            <td>{{ consultation.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>{{ consultation.diagnosis or 'Non spécifié' }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if consultation.status == 'completed' else 'warning' if consultation.status == 'follow_up' else 'info' }}">
+                                    {{ consultation.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('consultations.view_consultation', consultation_id=consultation.id) }}" class="btn btn-sm btn-info">Voir</a>
+                                {% if current_user.role == 'doctor' and current_user.id == consultation.doctor.user_id %}
+                                    <a href="{{ url_for('consultations.edit_consultation', consultation_id=consultation.id) }}" class="btn btn-sm btn-warning">Modifier</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Logs d'erreurs - Administration serveurs{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="page-head">
+        <div>
+            <h1>Logs d'erreurs systeme</h1>
+            <div class="muted">Affichage des dernieres entrees du fichier configure</div>
+        </div>
+    </div>
+    <pre>{{ content }}</pre>
+</section>
+{% endblock %}

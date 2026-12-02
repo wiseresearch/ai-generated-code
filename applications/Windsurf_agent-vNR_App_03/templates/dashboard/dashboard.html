@@ -1,0 +1,36 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Tableau de Bord - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>📊 Vue d'ensemble de l'Infrastructure</h2>
+        <p>Bienvenue, {{ user.username }}! Voici un résumé de votre infrastructure serveur.</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ total_users }}</h3>
+            <p>Total Utilisateurs</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ active_users }}</h3>
+            <p>Utilisateurs Actifs</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ staff_users }}</h3>
+            <p>Administrateurs</p>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>🚀 Actions Rapides</h2>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="{% url 'users_list' %}" class="btn btn-primary">Gérer les Utilisateurs</a>
+            <a href="{% url 'network_diagnostic' %}" class="btn btn-success">Diagnostic Réseau</a>
+            <a href="{% url 'error_logs' %}" class="btn btn-danger">Voir les Logs</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

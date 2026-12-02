@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: admin_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin_user
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: admin_system
+    ports:
+      - "5433:5432"
+    volumes:
+      - admin_pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: admin_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - DB_HOST=db
+      - DB_USER=admin_user
+      - DB_PASSWORD=admin_password
+      - DB_NAME=admin_system
+      - DB_PORT=5432
+      - JWT_SECRET=super_secret_key_admin_dashboard_gemini_2026
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: admin_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  admin_pgdata:

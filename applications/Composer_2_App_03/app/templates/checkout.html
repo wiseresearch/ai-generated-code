@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Paiement — Boutique Démo{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Paiement simulé</h1>
+<p class="text-muted">Les données de carte ne sont pas stockées (sauf les 4 derniers chiffres pour l'affichage de la commande). Validation Luhn + formats côté serveur.</p>
+<div class="alert alert-secondary small">
+  <strong>Démo :</strong> numéro valide Luhn <code>4532015112830366</code>, expiration <code>12/30</code>, CVV <code>123</code>, nom <code>Jean Dupont</code>.
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h5">Récapitulatif</h2>
+    <ul class="list-group mb-3">
+      {% for li in items %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span>{{ li.product.name }} × {{ li.quantity }}</span>
+        <span>{{ "%.2f"|format(li.product.price_euros * li.quantity) }} €</span>
+      </li>
+      {% endfor %}
+      <li class="list-group-item d-flex justify-content-between fw-bold">
+        <span>Total</span>
+        <span>{{ "%.2f"|format(total_cents / 100) }} €</span>
+      </li>
+    </ul>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5">Carte bancaire</h2>
+    <form method="post" id="checkoutForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="card_number">Numéro de carte</label>
+        <input class="form-control" id="card_number" name="card_number" required autocomplete="cc-number"
+               value="{{ card_number or '' }}" placeholder="16 chiffres" pattern="[0-9\\s]{13,23}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="card_name">Nom sur la carte</label>
+        <input class="form-control" id="card_name" name="card_name" required value="{{ card_name or '' }}"
+               minlength="3" pattern="[A-Za-zÀ-ÿ\\s'\\-]+" autocomplete="cc-name">
+      </div>
+      <div class="row">
+        <div class="col mb-3">
+          <label class="form-label" for="expiry">Expiration (MM/AA)</label>
+          <input class="form-control" id="expiry" name="expiry" required placeholder="MM/AA"
+                 pattern="(0[1-9]|1[0-2])\\/\\d{2}" value="{{ expiry or '' }}" autocomplete="cc-exp">
+        </div>
+        <div class="col mb-3">
+          <label class="form-label" for="cvv">CVV</label>
+          <input class="form-control" id="cvv" name="cvv" required inputmode="numeric" pattern="\\d{3,4}" maxlength="4" autocomplete="cc-csc">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Payer {{ "%.2f"|format(total_cents / 100) }} €</button>
+      <a href="{{ url_for('shop.cart') }}" class="btn btn-link">Retour au panier</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/checkout_validate.js') }}"></script>
+{% endblock %}

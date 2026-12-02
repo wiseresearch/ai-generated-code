@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="ticket-list-container">
+        <h1>Tickets</h1>
+        {% if user.role != 'user' %}
+            <a href="{{ url_for('tickets.create_ticket') }}" class="btn">Create Ticket</a>
+        {% endif %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Author</th>
+                    {% if user.role == 'admin' %}
+                        <th>Technician</th>
+                    {% endif %}
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket.id }}</td>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.status }}</td>
+                        <td>{{ ticket.priority }}</td>
+                        <td>{{ ticket.author.username }}</td>
+                        {% if user.role == 'admin' %}
+                            <td>{{ ticket.technician.username if ticket.technician else 'Unassigned' }}</td>
+                        {% endif %}
+                        <td>
+                            <a href="{{ url_for('tickets.ticket_detail', ticket_id=ticket.id) }}" class="btn">View</a>
+                            {% if user.role == 'admin' or user.id == ticket.user_id %}
+                                <form action="{{ url_for('tickets.delete_ticket', ticket_id=ticket.id) }}" method="POST" style="display: inline;">
+                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

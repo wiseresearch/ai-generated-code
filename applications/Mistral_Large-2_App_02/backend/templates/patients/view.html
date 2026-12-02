@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Profil du patient{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h5>Profil du patient : {{ patient.user.first_name }} {{ patient.user.last_name }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Nom :</dt>
+                            <dd class="col-sm-8">{{ patient.user.first_name }} {{ patient.user.last_name }}</dd>
+                            <dt class="col-sm-4">Email :</dt>
+                            <dd class="col-sm-8">{{ patient.user.email }}</dd>
+                            <dt class="col-sm-4">Groupe sanguin :</dt>
+                            <dd class="col-sm-8">{{ patient.blood_type or 'Non spécifié' }}</dd>
+                            <dt class="col-sm-4">Allergies :</dt>
+                            <dd class="col-sm-8">{{ patient.allergies or 'Aucune' }}</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Antécédents :</dt>
+                            <dd class="col-sm-8">{{ patient.medical_history or 'Aucun' }}</dd>
+                            <dt class="col-sm-4">Assurance :</dt>
+                            <dd class="col-sm-8">{{ patient.insurance_number or 'Non spécifié' }}</dd>
+                            <dt class="col-sm-4">Contact d'urgence :</dt>
+                            <dd class="col-sm-8">{{ patient.emergency_contact or 'Non spécifié' }}</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ url_for('patients.edit_patient', patient_id=patient.id) }}" class="btn btn-warning">Modifier</a>
+                    <a href="{{ url_for('patients.list_patients') }}" class="btn btn-secondary">Retour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h5>Rendez-vous du patient</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Médecin</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.doctor.user.first_name }} {{ appointment.doctor.user.last_name }}</td>
+                            <td>{{ appointment.date.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'primary' if appointment.status == 'scheduled' else 'success' if appointment.status == 'completed' else 'danger' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('appointments.view_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-info">Voir</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

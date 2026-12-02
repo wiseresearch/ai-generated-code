@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agora Interne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="authView" class="auth-shell">
+      <section class="auth-panel">
+        <div>
+          <p class="eyebrow">Reseau social interne</p>
+          <h1>Agora Interne</h1>
+          <p class="intro">Un espace prive pour publier les nouvelles d'equipe, mettre a jour son profil et echanger directement entre collegues.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-auth-tab="login" type="button">Connexion</button>
+          <button class="tab" data-auth-tab="register" type="button">Inscription</button>
+        </div>
+
+        <form id="loginForm" class="form auth-form">
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Mot de passe
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary" type="submit">Se connecter</button>
+        </form>
+
+        <form id="registerForm" class="form auth-form hidden">
+          <label>Nom complet
+            <input name="name" type="text" autocomplete="name" required minlength="2">
+          </label>
+          <label>Email professionnel
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Mot de passe
+            <input name="password" type="password" autocomplete="new-password" required minlength="8">
+          </label>
+          <button class="primary" type="submit">Creer le compte</button>
+        </form>
+      </section>
+    </main>
+
+    <main id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <strong>Agora Interne</strong>
+            <span id="roleBadge">Employe</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-item active" data-view="wallView" type="button">Mur public</button>
+          <button class="nav-item" data-view="messagesView" type="button">Messages prives</button>
+          <button class="nav-item" data-view="profileView" type="button">Profil</button>
+          <button id="adminNav" class="nav-item hidden" data-view="adminView" type="button">Administration</button>
+        </nav>
+        <button id="logoutBtn" class="ghost" type="button">Deconnexion</button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Bienvenue</p>
+            <h2 id="pageTitle">Mur public</h2>
+          </div>
+          <div class="current-user">
+            <img id="currentAvatar" class="avatar" src="/avatar.svg" alt="">
+            <div>
+              <strong id="currentName"></strong>
+              <span id="currentTitle"></span>
+            </div>
+          </div>
+        </header>
+
+        <p id="notice" class="notice hidden"></p>
+
+        <section id="wallView" class="view active-view">
+          <form id="postForm" class="composer">
+            <div class="toolbar" aria-label="Formatage">
+              <button type="button" data-command="bold" title="Gras"><strong>B</strong></button>
+              <button type="button" data-command="italic" title="Italique"><em>I</em></button>
+              <button type="button" data-command="underline" title="Souligne"><u>U</u></button>
+              <button type="button" data-command="insertUnorderedList" title="Liste">•</button>
+              <button type="button" data-command="formatBlock" data-value="blockquote" title="Citation">"</button>
+              <button type="button" id="linkBtn" title="Lien">@</button>
+            </div>
+            <div id="postEditor" class="editor" contenteditable="true" aria-label="Message public"></div>
+            <button class="primary" type="submit">Publier</button>
+          </form>
+          <div id="postsList" class="feed"></div>
+        </section>
+
+        <section id="messagesView" class="view">
+          <form id="privateMessageForm" class="split-panel">
+            <label>Destinataire
+              <select id="recipientSelect" name="recipient_id" required></select>
+            </label>
+            <label>Message
+              <textarea name="body" rows="5" required maxlength="2000"></textarea>
+            </label>
+            <button class="primary" type="submit">Envoyer</button>
+          </form>
+          <div id="messagesList" class="feed"></div>
+        </section>
+
+        <section id="profileView" class="view">
+          <form id="avatarForm" class="profile-avatar">
+            <img id="profileAvatar" class="avatar xl" src="/avatar.svg" alt="">
+            <label class="file-picker">Changer l'avatar
+              <input name="avatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            </label>
+            <button class="secondary" type="submit">Telecharger</button>
+          </form>
+
+          <form id="profileForm" class="form profile-form">
+            <label>Nom complet
+              <input name="name" type="text" required>
+            </label>
+            <label>Poste
+              <input name="title" type="text">
+            </label>
+            <label>Departement
+              <input name="department" type="text">
+            </label>
+            <label>Telephone
+              <input name="phone" type="text">
+            </label>
+            <label>Lieu
+              <input name="location" type="text">
+            </label>
+            <label class="wide">Bio
+              <textarea name="bio" rows="5"></textarea>
+            </label>
+            <button class="primary" type="submit">Enregistrer</button>
+          </form>
+        </section>
+
+        <section id="adminView" class="view">
+          <div id="adminUsers" class="admin-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

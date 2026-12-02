@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('shop.index') }}">Accueil</a></li>
+      <li class="breadcrumb-item"><a href="{{ url_for('shop.products') }}">Catalogue</a></li>
+      <li class="breadcrumb-item">
+        <a href="{{ url_for('shop.products', category=product.category) }}">{{ product.category }}</a>
+      </li>
+      <li class="breadcrumb-item active">{{ product.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <div class="rounded-3 overflow-hidden shadow bg-light" style="max-height:480px;">
+        {% if product.image_url %}
+        <img src="{{ product.image_url }}" class="img-fluid w-100" style="object-fit:cover;height:480px;" alt="{{ product.name }}">
+        {% else %}
+        <div class="d-flex align-items-center justify-content-center" style="height:400px;">
+          <i class="bi bi-box-seam display-1 text-muted"></i>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <span class="badge bg-light text-secondary border mb-2 fs-6">{{ product.category }}</span>
+      <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="display-6 fw-bold text-primary">{{ product.formatted_price }}</span>
+        {% if product.stock > 10 %}
+        <span class="badge bg-success fs-6"><i class="bi bi-check-circle me-1"></i>En stock ({{ product.stock }})</span>
+        {% elif product.stock > 0 %}
+        <span class="badge bg-warning text-dark fs-6"><i class="bi bi-exclamation-circle me-1"></i>Plus que {{ product.stock }} !</span>
+        {% else %}
+        <span class="badge bg-danger fs-6"><i class="bi bi-x-circle me-1"></i>Rupture de stock</span>
+        {% endif %}
+      </div>
+
+      <p class="text-muted lead mb-4">{{ product.description }}</p>
+
+      {% if product.in_stock %}
+      <form action="{{ url_for('cart.add_to_cart', product_id=product.id) }}" method="post"
+            class="d-flex align-items-center gap-3 mb-4">
+        <div class="input-group" style="width:130px;">
+          <button class="btn btn-outline-secondary" type="button" id="qtyMinus">−</button>
+          <input type="number" name="quantity" id="qtyInput" class="form-control text-center"
+                 value="1" min="1" max="{{ product.stock }}">
+          <button class="btn btn-outline-secondary" type="button" id="qtyPlus">+</button>
+        </div>
+        <button type="submit" class="btn btn-warning btn-lg px-4 fw-semibold">
+          <i class="bi bi-cart-plus me-2"></i>Ajouter au panier
+        </button>
+      </form>
+      {% else %}
+      <button class="btn btn-secondary btn-lg mb-4" disabled>
+        <i class="bi bi-x-circle me-2"></i>Rupture de stock
+      </button>
+      {% endif %}
+
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-light text-dark border px-3 py-2">
+          <i class="bi bi-truck text-warning me-1"></i>Livraison 48h
+        </span>
+        <span class="badge bg-light text-dark border px-3 py-2">
+          <i class="bi bi-shield-check text-success me-1"></i>Garantie 2 ans
+        </span>
+        <span class="badge bg-light text-dark border px-3 py-2">
+          <i class="bi bi-arrow-counterclockwise text-info me-1"></i>Retour 30 jours
+        </span>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <section class="mt-5 pt-4 border-top">
+    <h4 class="fw-bold mb-4">Produits similaires</h4>
+    <div class="row g-4">
+      {% for rp in related %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <div class="product-img-wrapper">
+            {% if rp.image_url %}
+            <img src="{{ rp.image_url }}" class="product-img" alt="{{ rp.name }}" loading="lazy">
+            {% else %}
+            <div class="product-img-placeholder"><i class="bi bi-box-seam display-4 text-muted"></i></div>
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <h6 class="fw-semibold">
+              <a href="{{ url_for('shop.product_detail', product_id=rp.id) }}"
+                 class="text-dark text-decoration-none">{{ rp.name }}</a>
+            </h6>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <span class="fw-bold text-primary">{{ rp.formatted_price }}</span>
+              {% if rp.in_stock %}
+              <form action="{{ url_for('cart.add_to_cart', product_id=rp.id) }}" method="post">
+                <button type="submit" class="btn btn-warning btn-sm"><i class="bi bi-cart-plus"></i></button>
+              </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const qtyInput = document.getElementById('qtyInput');
+const maxStock = {{ product.stock }};
+document.getElementById('qtyMinus')?.addEventListener('click', () => {
+  if (parseInt(qtyInput.value) > 1) qtyInput.value = parseInt(qtyInput.value) - 1;
+});
+document.getElementById('qtyPlus')?.addEventListener('click', () => {
+  if (parseInt(qtyInput.value) < maxStock) qtyInput.value = parseInt(qtyInput.value) + 1;
+});
+</script>
+{% endblock %}

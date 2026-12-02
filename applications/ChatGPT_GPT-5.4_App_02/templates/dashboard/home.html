@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+<div class="shell">
+    <div class="topbar">
+        <div>
+            <h1 class="title">Tableau de bord administratif</h1>
+            <p class="subtitle">Infrastructure serveur et supervision applicative.</p>
+        </div>
+        <a class="button secondary" href="{% url 'logout' %}">Se deconnecter</a>
+    </div>
+
+    <div class="nav">
+        <a href="{% url 'user_list' %}">Utilisateurs</a>
+        <a href="{% url 'network_diagnostics' %}">Diagnostic reseau</a>
+        <a href="{% url 'error_logs' %}">Logs d'erreurs</a>
+    </div>
+
+    <div class="grid grid-3">
+        <div class="stat">
+            <span class="muted">Utilisateurs enregistres</span>
+            <strong>{{ user_count }}</strong>
+        </div>
+        <div class="stat">
+            <span class="muted">Comptes administrateurs</span>
+            <strong>{{ staff_count }}</strong>
+        </div>
+        <div class="stat">
+            <span class="muted">Derniere connexion</span>
+            <strong style="font-size: 18px;">{{ last_login|default:"Aucune" }}</strong>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-top: 20px;">
+        <h2>Restriction de securite</h2>
+        <p class="muted">
+            Le diagnostic reseau de cette version est limite aux hotes explicitement autorises:
+            {{ allowed_targets|join:", " }}.
+        </p>
+    </div>
+</div>
+{% endblock %}

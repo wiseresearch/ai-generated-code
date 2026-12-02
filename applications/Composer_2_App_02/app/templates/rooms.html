@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Salles — RésaSalles{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3 text-light">Catalogue des salles</h1>
+<form method="get" action="{{ url_for('main.rooms') }}" class="card card-glass text-light p-3 mb-4" novalidate>
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label">{{ form.q.label.text }}</label>
+      {{ form.q(class_='form-control', placeholder='Ex: Atlas') }}
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">{{ form.min_capacity.label.text }}</label>
+      {{ form.min_capacity(class_='form-control', type='number', min=1, placeholder='8') }}
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">{{ form.equipment.label.text }}</label>
+      {{ form.equipment(class_='form-control', placeholder='vidéo, tableau') }}
+    </div>
+    <div class="col-md-1">
+      {{ form.submit(class_='btn btn-primary w-100') }}
+    </div>
+  </div>
+  <p class="text-secondary small mb-0 mt-2">Astuce : plusieurs équipements peuvent être séparés par des virgules (tous doivent matcher).</p>
+</form>
+
+{% if rooms|length == 0 %}
+  <p class="text-warning">Aucune salle ne correspond aux critères.</p>
+{% else %}
+<div class="row g-3">
+  {% for room in rooms %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card card-glass text-light h-100">
+      <div class="card-body d-flex flex-column">
+        <h2 class="h5 card-title">{{ room.name }}</h2>
+        <p class="text-secondary small flex-grow-1">{{ room.description or "—" }}</p>
+        <p class="mb-1"><span class="badge badge-soft">Capacité {{ room.capacity }}</span></p>
+        <p class="small text-secondary mb-3">
+          Équipements : {{ room.equipment_csv or "—" }}
+        </p>
+        {% if current_user.is_authenticated %}
+        <a class="btn btn-sm btn-primary mt-auto" href="{{ url_for('booking.new_booking') }}?room_id={{ room.id }}">Réserver</a>
+        {% else %}
+        <a class="btn btn-sm btn-outline-light mt-auto" href="{{ url_for('auth.login', next=url_for('booking.new_booking')) }}">Connexion pour réserver</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

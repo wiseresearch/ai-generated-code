@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Profil du médecin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h5>Profil du médecin : {{ doctor.user.first_name }} {{ doctor.user.last_name }}</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Nom :</dt>
+                            <dd class="col-sm-8">{{ doctor.user.first_name }} {{ doctor.user.last_name }}</dd>
+                            <dt class="col-sm-4">Email :</dt>
+                            <dd class="col-sm-8">{{ doctor.user.email }}</dd>
+                            <dt class="col-sm-4">Spécialisation :</dt>
+                            <dd class="col-sm-8">{{ doctor.specialization }}</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-4">Numéro de licence :</dt>
+                            <dd class="col-sm-8">{{ doctor.license_number }}</dd>
+                            <dt class="col-sm-4">Frais de consultation :</dt>
+                            <dd class="col-sm-8">{{ doctor.consultation_fee }} €</dd>
+                            <dt class="col-sm-4">Biographie :</dt>
+                            <dd class="col-sm-8">{{ doctor.bio or 'Aucune' }}</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ url_for('doctors.edit_doctor', doctor_id=doctor.id) }}" class="btn btn-warning">Modifier</a>
+                    <a href="{{ url_for('doctors.list_doctors') }}" class="btn btn-secondary">Retour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h5>Rendez-vous du médecin</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}</td>
+                            <td>{{ appointment.date.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'primary' if appointment.status == 'scheduled' else 'success' if appointment.status == 'completed' else 'danger' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('appointments.view_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-info">Voir</a>
+                                {% if appointment.status == 'scheduled' %}
+                                    <a href="{{ url_for('consultations.create_consultation', appointment_id=appointment.id) }}" class="btn btn-sm btn-success">Créer consultation</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

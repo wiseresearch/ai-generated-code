@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-2">
+        <h1 class="display-5 fw-bold">Trouvez la salle idéale</h1>
+        <p class="col-md-8 fs-4">Réservez facilement une salle de réunion adaptée à vos besoins en quelques clics.</p>
+        
+        <form class="row g-3 mt-3" method="GET" action="{{ url_for('main.index') }}">
+            <div class="col-md-4">
+                <label for="capacity" class="form-label">Capacité minimale</label>
+                <input type="number" class="form-control" id="capacity" name="capacity" min="1" value="{{ request.args.get('capacity', '') }}" placeholder="Ex: 5">
+            </div>
+            <div class="col-md-6">
+                <label for="equipment" class="form-label">Équipement requis</label>
+                <input type="text" class="form-control" id="equipment" name="equipment" value="{{ request.args.get('equipment', '') }}" placeholder="Ex: Projecteur, TV...">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-search"></i> Filtrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2 class="mb-4">Salles disponibles</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for room in rooms %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ room.name }}</h5>
+                <p class="card-text">
+                    <i class="fa-solid fa-users text-muted"></i> Capacité: <strong>{{ room.capacity }} personnes</strong><br>
+                    <i class="fa-solid fa-plug text-muted mt-2"></i> Équipements: <br>
+                    <small class="text-muted">{{ room.equipment or 'Aucun équipement spécifique' }}</small>
+                </p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+                <a href="{{ url_for('main.book_room', room_id=room.id) }}" class="btn btn-outline-success w-100">Réserver</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">Aucune salle ne correspond à vos critères de recherche.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

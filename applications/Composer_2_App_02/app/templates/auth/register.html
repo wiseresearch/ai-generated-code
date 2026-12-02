@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Inscription — RésaSalles{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card card-glass text-light p-4">
+      <h1 class="h4 mb-3">Créer un compte</h1>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+          {{ form.username.label(class="form-label") }}
+          {{ form.username(class_='form-control is-invalid' if form.username.errors else 'form-control', autocomplete='username', required=true, minlength=3, maxlength=80) }}
+          {% for e in form.username.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+          {{ form.email.label(class="form-label") }}
+          {{ form.email(class_='form-control is-invalid' if form.email.errors else 'form-control', autocomplete='email', type='email', required=true) }}
+          {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+          {{ form.password.label(class="form-label") }}
+          {{ form.password(class_='form-control is-invalid' if form.password.errors else 'form-control', autocomplete='new-password', required=true, minlength=6) }}
+          {% for e in form.password.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+          {{ form.password_confirm.label(class="form-label") }}
+          {{ form.password_confirm(class_='form-control is-invalid' if form.password_confirm.errors else 'form-control', autocomplete='new-password', required=true, minlength=6) }}
+          {% for e in form.password_confirm.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        </div>
+        {{ form.submit(class_='btn btn-primary w-100') }}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

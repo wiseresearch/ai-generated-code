@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin - Formulaire serveur{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ "Creation" if mode == "create" else "Edition" }} d'un serveur</h1>
+
+<form method="post" class="needs-validation" novalidate>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Nom</label>
+            <input class="form-control" name="name" required minlength="3" value="{{ server.name or '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Adresse IP</label>
+            <input class="form-control" name="ip_address" required value="{{ server.ip_address or '' }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Statut</label>
+            <select class="form-select" name="status" required>
+                {% set curr = server.status or 'online' %}
+                <option value="online" {% if curr == 'online' %}selected{% endif %}>online</option>
+                <option value="degraded" {% if curr == 'degraded' %}selected{% endif %}>degraded</option>
+                <option value="offline" {% if curr == 'offline' %}selected{% endif %}>offline</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">CPU %</label>
+            <input class="form-control" type="number" name="cpu_usage" min="0" max="100" step="0.1" required value="{{ server.cpu_usage or 0 }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">RAM %</label>
+            <input class="form-control" type="number" name="ram_usage" min="0" max="100" step="0.1" required value="{{ server.ram_usage or 0 }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Disque %</label>
+            <input class="form-control" type="number" name="disk_usage" min="0" max="100" step="0.1" required value="{{ server.disk_usage or 0 }}">
+        </div>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-primary" type="submit">Enregistrer</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('admin.list_servers') }}">Annuler</a>
+    </div>
+</form>
+{% endblock %}

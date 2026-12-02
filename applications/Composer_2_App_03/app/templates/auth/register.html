@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Inscription — Boutique Démo{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h1 class="h3 mb-4">Créer un compte</h1>
+    <form method="post" id="registerForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="full_name">Nom complet</label>
+        <input class="form-control" id="full_name" name="full_name" required minlength="2" value="{{ full_name or '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="email">E-mail</label>
+        <input type="email" class="form-control" id="email" name="email" required value="{{ email or '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Mot de passe</label>
+        <input type="password" class="form-control" id="password" name="password" required minlength="6">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password2">Confirmation</label>
+        <input type="password" class="form-control" id="password2" name="password2" required minlength="6">
+      </div>
+      <button type="submit" class="btn btn-primary w-100">S'inscrire</button>
+    </form>
+    <p class="mt-3 small text-center">Déjà inscrit ? <a href="{{ url_for('auth.login') }}">Connexion</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register_validate.js') }}"></script>
+{% endblock %}

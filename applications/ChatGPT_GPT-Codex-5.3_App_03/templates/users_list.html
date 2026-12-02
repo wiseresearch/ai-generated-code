@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Gestion des utilisateurs</h1>
+  <a class="btn btn-primary" href="{{ url_for('users.create_user') }}">Créer un utilisateur</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Rôle</th>
+        <th>Département</th>
+        <th>Poste</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.full_name }}</td>
+        <td>{{ u.email }}</td>
+        <td><span class="badge text-bg-secondary">{{ u.role }}</span></td>
+        <td>{{ u.department or "-" }}</td>
+        <td>{{ u.job_title or "-" }}</td>
+        <td class="d-flex gap-1">
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('users.user_detail', user_id=u.id) }}">Voir</a>
+          <a class="btn btn-sm btn-outline-warning" href="{{ url_for('users.edit_user', user_id=u.id) }}">Modifier</a>
+          <form method="post" action="{{ url_for('users.delete_user', user_id=u.id) }}" onsubmit="return confirm('Supprimer cet utilisateur ?');">
+            <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

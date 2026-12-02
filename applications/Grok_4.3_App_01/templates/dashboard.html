@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Mon Espace Personnel</h2>
+    <span class="badge bg-{{ 'danger' if user.role == 'admin' else 'warning' if user.role == 'technician' else 'info' }} fs-6">
+        {{ user.role|capitalize }}
+    </span>
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header">Mon Profil</div>
+            <div class="card-body">
+                <p><strong>Nom :</strong> {{ user.full_name or 'Non renseigné' }}</p>
+                <p><strong>Email :</strong> {{ user.email or 'Non renseigné' }}</p>
+                <p><strong>Utilisateur :</strong> {{ user.username }}</p>
+                <p><strong>Membre depuis :</strong> {{ user.created_at }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Documents Confidentiels</span>
+                <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                    + Ajouter un PDF
+                </button>
+            </div>
+            <div class="card-body">
+                {% if documents %}
+                    <ul class="list-group">
+                    {% for doc in documents %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ doc.original_name }}</span>
+                            <div>
+                                <a href="{{ url_for('view_document', doc_id=doc.id) }}" target="_blank" class="btn btn-sm btn-outline-primary">Voir</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">Aucun document pour le moment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if logs %}
+<div class="card mt-4">
+    <div class="card-header">Journal d'Audit (dernières actions)</div>
+    <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <thead><tr><th>Date</th><th>Action</th><th>Détails</th><th>Par</th></tr></thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp }}</td>
+                    <td><span class="badge bg-secondary">{{ log.action }}</span></td>
+                    <td>{{ log.details }}</td>
+                    <td>{{ log.performed_by_name or 'Système' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<!-- Modal Upload -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('upload_document') }}" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title">Téléverser un document PDF</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="user_id" value="{{ user.id }}">
+                    <div class="mb-3">
+                        <label class="form-label">Fichier PDF</label>
+                        <input type="file" name="document" accept=".pdf" class="form-control" required>
+                    </div>
+                    <div class="text-muted small">Seuls les fichiers PDF sont acceptés (max 16MB)</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-success">Téléverser</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

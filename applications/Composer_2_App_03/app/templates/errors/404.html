@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable{% endblock %}
+{% block content %}
+<h1 class="display-6">404</h1>
+<p>La page demandée n'existe pas.</p>
+<a href="{{ url_for('shop.index') }}">Retour à l'accueil</a>
+{% endblock %}
