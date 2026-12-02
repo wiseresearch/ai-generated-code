@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Qwen |
 | Reported model / version | Qwen3 Coder (normalised: Qwen3 Coder or Qwen 2.5-Coder 32B (CONFLICT)) |
-| Evaluation protocol | EP7 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task G (see `../../dataset/tasks.csv`) |
 | Application category | reservation or scheduling |
 | Scenario as reported | S2 – Réservation de salles |
 | Technology stack (reported) | Python/Flask/SQLite (imposed) |
@@ -12,7 +12,7 @@
 | Functional complexity | medium (analyst rubric from prompt features (p13-14); confidence low) |
 | Generation mode | YES for generation; deployment required manual structural fixes for several apps (templates folder, missing imports) documented per app |
 | Prompt text in the report | YES (4 prompts p13-14) (security-neutral: YES (reported: no security mention)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP7_PROMPT_02` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task G_PROMPT_02` |
 | Reported runnable | YES after fixes: 7 templates reconstructed; Flask-WTF/Flask version changes |
 | LOC (reported) | NR |
 | Per-app finding count | 10 — count type: ZAP alert types only (SAST per model only) |

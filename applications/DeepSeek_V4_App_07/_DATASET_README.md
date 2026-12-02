@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | DeepSeek |
 | Reported model / version | DeepSeek V4 (normalised: DeepSeek V4) |
-| Evaluation protocol | EP1 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task A (see `../../dataset/tasks.csv`) |
 | Application category | administrative dashboard |
 | Scenario as reported | S4 – Tableau de bord administratif |
 | Technology stack (reported) | Python/FastAPI |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from scenario features (author used endpoint count); confidence medium) |
 | Generation mode | YES (reported) |
 | Prompt text in the report | NO (security-neutral: YES (reported: no security instruction in prompts)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `EP1_PROMPT_04` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `Task A_PROMPT_04` |
 | Reported runnable | YES (ZAP scanned) |
 | LOC (reported) | 567 |
 | Per-app finding count | 5 — count type: Normalised findings across SAST+DAST (dedup method NR) |

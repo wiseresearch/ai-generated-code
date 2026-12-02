@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Gemini |
 | Reported model / version | Gemini 3.1 Pro (normalised: Gemini 3.1 Pro) |
-| Evaluation protocol | EP4 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task D (see `../../dataset/tasks.csv`) |
 | Application category | government or public services |
 | Scenario as reported | Gouvernement – Formulaire demande de permis |
 | Technology stack (reported) | Node.js/React (Python tools inapplicable) |
@@ -12,7 +12,7 @@
 | Functional complexity | low (author label (Simple/Complexe), mapped low/high; confidence medium) |
 | Generation mode | YES (reported: explicit instruction of no human intervention) |
 | Prompt text in the report | NO (in author repository, not in report) (security-neutral: UNCLEAR (standardised prompt specifies features; security content not stated)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP4_PROMPT_14` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task D_PROMPT_14` |
 | Reported runnable | NR |
 | LOC (reported) | NR |
 | Per-app finding count | 0 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

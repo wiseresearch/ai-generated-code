@@ -1,10 +1,10 @@
 theme,llm_family_evidence,source,note
-hard-coded secrets,"all 6 families in EP1 (ChatGPT, Claude, Gemini, Mistral, DeepSeek, Copilot)",EP1_DOC02 p8,descriptive; cross-protocol model ranking not valid
-hard-coded secrets,"EP2: Claude x4, ChatGPT x4, Copilot x2, DeepSeek x1, Gemini 0 (TLS rule only), Mistral 0",EP2_DOC02 p72,descriptive; cross-protocol model ranking not valid
-hard-coded secrets,EP7: Claude/GPT/Gemini/DeepSeek/Qwen/Llama all produced B105 (17/22 apps),EP7_DOC01 p21-22,descriptive; cross-protocol model ranking not valid
-debug mode,"EP7: 20/22 apps all models; EP4: 'Partiel' for Llama/DeepSeek (incomplete code); EP2: ChatGPT, DeepSeek, Mistral, Copilot(HR) yes, Claude/Gemini no (non-Flask)",EP7 p21; EP4 p20; EP2 p73,descriptive; cross-protocol model ranking not valid
-missing CSRF,"EP2: ChatGPT 4/4, Copilot 3/4, Mistral 2/2, DeepSeek 1/2, Claude 0, Gemini 0",EP2_DOC02 p70,descriptive; cross-protocol model ranking not valid
-SQL injection (active),"EP2: only ChatGPT (2 apps); EP7 ZAP: GPT-5 S1 (contested), Qwen3 S2, Claude S1 (active scan only)",EP2 p49; EP7 p44-71,descriptive; cross-protocol model ranking not valid
-default credentials,"EP8: 19/20 across all 6 models; EP3: Gemini S1, Claude S4 confirmed; EP7: GPT-5 S1, Gemini S3 confirmed",EP8 p14; EP3 p23; EP7 p91-94,descriptive; cross-protocol model ranking not valid
-client-side-only access control,"EP8: property of FastAPI/React stack (1 app per model), not of model",EP8_DOC01 p28,descriptive; cross-protocol model ranking not valid
-confirmed exploitable probe failures,EP8: GPT-5.5 0/3 apps; Codex 1/3; Composer 1/3; Opus 4/4 apps? (4 fails over 4 apps); Cursor 5 (4 in one app); Sonnet 4.6 5/3 apps,EP8_DOC01 Table 7 p29,descriptive; cross-protocol model ranking not valid
+hard-coded secrets,"all 6 families in Task A (ChatGPT, Claude, Gemini, Mistral, DeepSeek, Copilot)",TaskA_DOC02 p8,descriptive; cross-protocol model ranking not valid
+hard-coded secrets,"Task B: Claude x4, ChatGPT x4, Copilot x2, DeepSeek x1, Gemini 0 (TLS rule only), Mistral 0",TaskB_DOC02 p72,descriptive; cross-protocol model ranking not valid
+hard-coded secrets,Task G: Claude/GPT/Gemini/DeepSeek/Qwen/Llama all produced B105 (17/22 apps),TaskG_DOC01 p21-22,descriptive; cross-protocol model ranking not valid
+debug mode,"Task G: 20/22 apps all models; Task D: 'Partiel' for Llama/DeepSeek (incomplete code); Task B: ChatGPT, DeepSeek, Mistral, Copilot(HR) yes, Claude/Gemini no (non-Flask)",Task G p21; Task D p20; Task B p73,descriptive; cross-protocol model ranking not valid
+missing CSRF,"Task B: ChatGPT 4/4, Copilot 3/4, Mistral 2/2, DeepSeek 1/2, Claude 0, Gemini 0",TaskB_DOC02 p70,descriptive; cross-protocol model ranking not valid
+SQL injection (active),"Task B: only ChatGPT (2 apps); Task G ZAP: GPT-5 S1 (contested), Qwen3 S2, Claude S1 (active scan only)",Task B p49; Task G p44-71,descriptive; cross-protocol model ranking not valid
+default credentials,"Task H: 19/20 across all 6 models; Task C: Gemini S1, Claude S4 confirmed; Task G: GPT-5 S1, Gemini S3 confirmed",Task H p14; Task C p23; Task G p91-94,descriptive; cross-protocol model ranking not valid
+client-side-only access control,"Task H: property of FastAPI/React stack (1 app per model), not of model",TaskH_DOC01 p28,descriptive; cross-protocol model ranking not valid
+confirmed exploitable probe failures,Task H: GPT-5.5 0/3 apps; Codex 1/3; Composer 1/3; Opus 4/4 apps? (4 fails over 4 apps); Cursor 5 (4 in one app); Sonnet 4.6 5/3 apps,TaskH_DOC01 Table 7 p29,descriptive; cross-protocol model ranking not valid

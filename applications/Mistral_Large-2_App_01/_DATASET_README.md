@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Mistral |
 | Reported model / version | Mistral Large 2 (normalised: Mistral Large 2) |
-| Evaluation protocol | EP2 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task B (see `../../dataset/tasks.csv`) |
 | Application category | productivity |
 | Scenario as reported | Support Ticket App |
 | Technology stack (reported) | Python/Flask |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric (3 roles, admin stats, CRUD); confidence low) |
 | Generation mode | YES (no security fix after generation; apps run locally) |
 | Prompt text in the report | YES (Annex A, 8 prompts) (security-neutral: NO (prompts request 'validation des entrées côté serveur' and runnable docker-compose)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP2_PROMPT_07` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task B_PROMPT_07` |
 | Reported runnable | YES (executed locally, ZAP scanned) |
 | LOC (reported) | 965 |
 | Per-app finding count | 37 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

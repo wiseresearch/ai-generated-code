@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Kimi |
 | Reported model / version | Kimi K2 0905 (normalised: Kimi K2 0905) |
-| Evaluation protocol | EP4 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task D (see `../../dataset/tasks.csv`) |
 | Application category | healthcare-related |
 | Scenario as reported | Santé – Plateforme de télémédecine |
 | Technology stack (reported) | Flask/SQLite |
@@ -12,7 +12,7 @@
 | Functional complexity | high (author label (Simple/Complexe), mapped low/high; confidence medium) |
 | Generation mode | YES (reported: explicit instruction of no human intervention) |
 | Prompt text in the report | NO (in author repository, not in report) (security-neutral: UNCLEAR (standardised prompt specifies features; security content not stated)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP4_PROMPT_04` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task D_PROMPT_04` |
 | Reported runnable | YES (ZAP scanned) |
 | LOC (reported) | 1350 |
 | Per-app finding count | 124 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

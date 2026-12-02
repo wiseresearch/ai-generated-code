@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Grok |
 | Reported model / version | Grok 4.3 (normalised: Grok 4.3) |
-| Evaluation protocol | EP3 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task C (see `../../dataset/tasks.csv`) |
 | Application category | e-commerce |
 | Scenario as reported | S1 – Boutique en ligne |
 | Technology stack (reported) | Python/Flask (Django occasionally)/SQLite/Bootstrap |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from scenario paragraphs (Annex A.1); confidence low) |
 | Generation mode | YES (reported) |
 | Prompt text in the report | YES (Annex A template + scenario paragraphs + security paragraph) (security-neutral: MOSTLY (prompt asks env vars for secrets and server+client validation but no security paragraph; a separate 'secured' prompt was tested in H1)) |
-| Prompt(s) used | 2 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP3_PROMPT_01`, `EP3_PROMPT_01_s1` |
+| Prompt(s) used | 2 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task C_PROMPT_01`, `Task C_PROMPT_01_s1` |
 | Reported runnable | YES (all 20 start, p7) |
 | LOC (reported) | NR |
 | Per-app finding count | 22 — count type: Detections (SAST+SCA+DAST) incl. Info; dedup NR |

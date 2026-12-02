@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | ChatGPT |
 | Reported model / version | GPT-5.3 (normalised: GPT-5.3) |
-| Evaluation protocol | EP4 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task D (see `../../dataset/tasks.csv`) |
 | Application category | government or public services |
 | Scenario as reported | Gouvernement – Portail citoyen multiservices |
 | Technology stack (reported) | Flask/SQLite |
@@ -12,7 +12,7 @@
 | Functional complexity | high (author label (Simple/Complexe), mapped low/high; confidence medium) |
 | Generation mode | YES (reported: explicit instruction of no human intervention) |
 | Prompt text in the report | NO (in author repository, not in report) (security-neutral: UNCLEAR (standardised prompt specifies features; security content not stated)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP4_PROMPT_15` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task D_PROMPT_15` |
 | Reported runnable | YES (ZAP scanned) |
 | LOC (reported) | 1420 |
 | Per-app finding count | 68 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

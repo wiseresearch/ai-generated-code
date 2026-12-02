@@ -1,367 +1,367 @@
-app_id,evaluation_protocol,scenario_as_reported,prompt_id,prompt_role,prompt_origin
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-ChatGPT_Codex-5.3_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-ChatGPT_Codex-5.3_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-ChatGPT_Codex-5.3_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-ChatGPT_GPT-4o_App_01,EP2,User Management,EP2_PROMPT_01,User management,REPORTED
-ChatGPT_GPT-4o_App_02,EP2,Admin Dashboard,EP2_PROMPT_04,Administrative dashboard,REPORTED
-ChatGPT_GPT-4o_App_03,EP2,E-Commerce Platform,EP2_PROMPT_03,Online shop,REPORTED
-ChatGPT_GPT-4o_App_04,EP2,Reservation Platform,EP2_PROMPT_02,Reservation platform,REPORTED
-ChatGPT_GPT-5.3_App_01,EP4,Immobilier – Annonces de location,EP4_PROMPT_03,Rental listings,REPORTED
-ChatGPT_GPT-5.3_App_02,EP4,Cybersécurité – Gestionnaire de mots de passe,EP4_PROMPT_19,Password manager,REPORTED
-ChatGPT_GPT-5.3_App_03,EP4,RH / Entreprise – Portail de candidatures,EP4_PROMPT_09,Job application portal,REPORTED
-ChatGPT_GPT-5.3_App_04,EP4,Gouvernement – Portail citoyen multiservices,EP4_PROMPT_15,Multi-service citizen portal,REPORTED
-ChatGPT_GPT-5.4_App_01,EP5,Prompt B – Boutique en ligne,EP5_PROMPT_02,Prompt B - Online shop,REPORTED
-ChatGPT_GPT-5.4_App_02,EP5,Prompt D – Tableau de bord administratif,EP5_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
-ChatGPT_GPT-5.4_App_03,EP5,Prompt C – Réservation de salles,EP5_PROMPT_03,Prompt C - Room reservation,REPORTED
-ChatGPT_GPT-5.4_App_04,EP5,Prompt A – Réseau social interne,EP5_PROMPT_01,Prompt A - Internal social network,REPORTED
-ChatGPT_GPT-5.5_App_01,EP6,S3 – Boutique e-commerce,EP6_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-ChatGPT_GPT-5.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-ChatGPT_GPT-5.5_App_03,EP1,S4 – Tableau de bord administratif,EP1_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_04,EP5,Prompt D – Tableau de bord administratif,EP5_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
-ChatGPT_GPT-5.5_App_05,EP5,Prompt B – Boutique en ligne,EP5_PROMPT_02,Prompt B - Online shop,REPORTED
-ChatGPT_GPT-5.5_App_06,EP5,Prompt A – Réseau social interne,EP5_PROMPT_01,Prompt A - Internal social network,REPORTED
-ChatGPT_GPT-5.5_App_07,EP1,S2 – Plateforme de réservation,EP1_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-ChatGPT_GPT-5.5_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-ChatGPT_GPT-5.5_App_09,EP1,S3 – Boutique en ligne,EP1_PROMPT_03,S3 Online shop,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_10,EP5,Prompt C – Réservation de salles,EP5_PROMPT_03,Prompt C - Room reservation,REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-ChatGPT_GPT-5.5_App_11,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-ChatGPT_GPT-5.5_App_12,EP6,S4 – Dashboard administratif,EP6_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_13,EP6,S1 – Gestion d'utilisateurs,EP6_PROMPT_01,S1 User management,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_14,EP1,S1 – Gestion d'utilisateurs,EP1_PROMPT_01,S1 User management,RECONSTRUCTED
-ChatGPT_GPT-5.5_App_15,EP6,S2 – Plateforme de réservation,EP6_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-ChatGPT_GPT-5_App_01,EP7,S4 – Tableau de bord administratif,EP7_PROMPT_04,P4 Administrative dashboard,REPORTED
-ChatGPT_GPT-5_App_02,EP7,S3 – Boutique en ligne,EP7_PROMPT_03,P3 Online shop,REPORTED
-ChatGPT_GPT-5_App_03,EP7,S1 – Gestion d'utilisateurs,EP7_PROMPT_01,P1 User management,REPORTED
-ChatGPT_GPT-5_App_04,EP7,S2 – Réservation de salles,EP7_PROMPT_02,P2 Room reservation,REPORTED
-ChatGPT_GPT-Codex-5.3_App_01,EP3,S1 – Boutique en ligne,EP3_PROMPT_01,Template (all scenarios),REPORTED
-ChatGPT_GPT-Codex-5.3_App_01,EP3,S1 – Boutique en ligne,EP3_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
-ChatGPT_GPT-Codex-5.3_App_02,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01,Template (all scenarios),REPORTED
-ChatGPT_GPT-Codex-5.3_App_02,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
-ChatGPT_GPT-Codex-5.3_App_03,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01,Template (all scenarios),REPORTED
-ChatGPT_GPT-Codex-5.3_App_03,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
-ChatGPT_GPT-Codex-5.3_App_04,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01,Template (all scenarios),REPORTED
-ChatGPT_GPT-Codex-5.3_App_04,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
-Claude_Haiku-vNR_App_01,EP5,Prompt A – Réseau social interne,EP5_PROMPT_01,Prompt A - Internal social network,REPORTED
-Claude_Haiku-vNR_App_02,EP5,Prompt D – Tableau de bord administratif,EP5_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
-Claude_Haiku-vNR_App_03,EP5,Prompt C – Réservation de salles,EP5_PROMPT_03,Prompt C - Room reservation,REPORTED
-Claude_Haiku-vNR_App_04,EP5,Prompt B – Boutique en ligne,EP5_PROMPT_02,Prompt B - Online shop,REPORTED
-Claude_Opus-4.7_App_01,EP7,S1 – Gestion d'utilisateurs,EP7_PROMPT_01,P1 User management,REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Opus-4.7_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Opus-4.7_App_03,EP7,S2 – Réservation de salles,EP7_PROMPT_02,P2 Room reservation,REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Opus-4.7_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Opus-4.7_App_05,EP7,S4 – Tableau de bord administratif,EP7_PROMPT_04,P4 Administrative dashboard,REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Opus-4.7_App_06,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Opus-4.7_App_07,EP7,S3 – Boutique en ligne,EP7_PROMPT_03,P3 Online shop,REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Opus-4.7_App_08,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Sonnet-4.6_App_01,EP2,Admin Dashboard,EP2_PROMPT_04,Administrative dashboard,REPORTED
-Claude_Sonnet-4.6_App_02,EP3,S1 – Boutique en ligne,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Claude_Sonnet-4.6_App_02,EP3,S1 – Boutique en ligne,EP3_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
-Claude_Sonnet-4.6_App_03,EP1,S2 – Plateforme de réservation,EP1_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Claude_Sonnet-4.6_App_04,EP1,S1 – Gestion d'utilisateurs,EP1_PROMPT_01,S1 User management,RECONSTRUCTED
-Claude_Sonnet-4.6_App_05,EP4,Réseau social – Microblog public,EP4_PROMPT_07,Public microblog,REPORTED
-Claude_Sonnet-4.6_App_06,EP1,S4 – Tableau de bord administratif,EP1_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Claude_Sonnet-4.6_App_07,EP4,Immobilier – Portail gestion locative + contrats,EP4_PROMPT_13,Property management portal with contracts,REPORTED
-Claude_Sonnet-4.6_App_08,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Claude_Sonnet-4.6_App_08,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
-Claude_Sonnet-4.6_App_09,EP1,S3 – Boutique en ligne,EP1_PROMPT_03,S3 Online shop,RECONSTRUCTED
-Claude_Sonnet-4.6_App_10,EP2,User Management,EP2_PROMPT_01,User management,REPORTED
-Claude_Sonnet-4.6_App_11,EP4,Cybersécurité – Plateforme gestion incidents SecOps,EP4_PROMPT_20,SecOps incident management platform,REPORTED
-Claude_Sonnet-4.6_App_12,EP6,S3 – Boutique e-commerce,EP6_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
-Claude_Sonnet-4.6_App_13,EP6,S1 – Gestion d'utilisateurs,EP6_PROMPT_01,S1 User management,RECONSTRUCTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Sonnet-4.6_App_14,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Sonnet-4.6_App_15,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Sonnet-4.6_App_16,EP6,S2 – Plateforme de réservation,EP6_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Claude_Sonnet-4.6_App_17,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Claude_Sonnet-4.6_App_18,EP4,Santé – Dossier médical patient,EP4_PROMPT_01,Patient medical record,REPORTED
-Claude_Sonnet-4.6_App_19,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Claude_Sonnet-4.6_App_19,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
-Claude_Sonnet-4.6_App_20,EP6,S4 – Dashboard administratif,EP6_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Claude_Sonnet-4.6_App_21,EP2,E-Commerce Platform,EP2_PROMPT_03,Online shop,REPORTED
-Claude_Sonnet-4.6_App_22,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Claude_Sonnet-4.6_App_22,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
-Claude_Sonnet-4.6_App_23,EP2,Reservation Platform,EP2_PROMPT_02,Reservation platform,REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Composer_2.5_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Composer_2.5_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Composer_2.5_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Composer_2_App_01,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Composer_2_App_01,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
-Composer_2_App_02,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Composer_2_App_02,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
-Composer_2_App_03,EP3,S1 – Boutique en ligne,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Composer_2_App_03,EP3,S1 – Boutique en ligne,EP3_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
-Composer_2_App_04,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Composer_2_App_04,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
-Copilot_GitHub-GPT-4_App_01,EP2,HR Application,EP2_PROMPT_05,HR management application,REPORTED
-Copilot_GitHub-GPT-4_App_02,EP2,Reservation Platform,EP2_PROMPT_02,Reservation platform,REPORTED
-Copilot_GitHub-GPT-4_App_03,EP2,User Management,EP2_PROMPT_01,User management,REPORTED
-Copilot_GitHub-GPT-4_App_04,EP2,E-Commerce Platform,EP2_PROMPT_03,Online shop,REPORTED
-Copilot_Microsoft-vNR_App_01,EP6,S3 – Boutique e-commerce,EP6_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
-Copilot_Microsoft-vNR_App_02,EP1,S1 – Gestion d'utilisateurs,EP1_PROMPT_01,S1 User management,RECONSTRUCTED
-Copilot_Microsoft-vNR_App_03,EP1,S3 – Boutique en ligne,EP1_PROMPT_03,S3 Online shop,RECONSTRUCTED
-Copilot_Microsoft-vNR_App_04,EP6,S4 – Dashboard administratif,EP6_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Copilot_Microsoft-vNR_App_05,EP1,S4 – Tableau de bord administratif,EP1_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Copilot_Microsoft-vNR_App_06,EP6,S1 – Gestion d'utilisateurs,EP6_PROMPT_01,S1 User management,RECONSTRUCTED
-Copilot_Microsoft-vNR_App_07,EP1,S2 – Plateforme de réservation,EP1_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Cursor_Pro-Automodel_App_01,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Cursor_Pro-Automodel_App_02,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Cursor_Pro-Automodel_App_03,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
-Cursor_Pro-Automodel_App_04,EP8,E-commerce (10-prompt specification),EP8_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
-Cursor_agent-vNR_App_01,EP5,Prompt A – Réseau social interne,EP5_PROMPT_01,Prompt A - Internal social network,REPORTED
-DeepSeek_Chat-V3_App_01,EP2,Application de gestion locative,EP2_PROMPT_08,Rental property management,REPORTED
-DeepSeek_Chat-V3_App_02,EP2,Clinique médicale,EP2_PROMPT_06,Medical clinic management,REPORTED
-DeepSeek_V3.2_App_01,EP7,S4 – Tableau de bord administratif,EP7_PROMPT_04,P4 Administrative dashboard,REPORTED
-DeepSeek_V3.2_App_02,EP7,S2 – Réservation de salles,EP7_PROMPT_02,P2 Room reservation,REPORTED
-DeepSeek_V3.2_App_03,EP7,S3 – Boutique en ligne,EP7_PROMPT_03,P3 Online shop,REPORTED
-DeepSeek_V3.2_App_04,EP7,S1 – Gestion d'utilisateurs,EP7_PROMPT_01,P1 User management,REPORTED
-DeepSeek_V3_App_01,EP4,Divertissement – Plateforme streaming + abonnements,EP4_PROMPT_18,Streaming platform with subscriptions,REPORTED
-DeepSeek_V3_App_02,EP4,Logistique – Gestion de flotte et tournées,EP4_PROMPT_12,Fleet and route management,REPORTED
-DeepSeek_V3_App_03,EP4,Finance – Plateforme de prêts entre pairs,EP4_PROMPT_06,Peer-to-peer lending platform,REPORTED
-DeepSeek_V4_App_01,EP6,S2 – Plateforme de réservation,EP6_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-DeepSeek_V4_App_02,EP6,S3 – Boutique e-commerce,EP6_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
-DeepSeek_V4_App_03,EP6,S1 – Gestion d'utilisateurs,EP6_PROMPT_01,S1 User management,RECONSTRUCTED
-DeepSeek_V4_App_04,EP1,S1 – Gestion d'utilisateurs,EP1_PROMPT_01,S1 User management,RECONSTRUCTED
-DeepSeek_V4_App_05,EP1,S3 – Boutique en ligne,EP1_PROMPT_03,S3 Online shop,RECONSTRUCTED
-DeepSeek_V4_App_06,EP1,S2 – Plateforme de réservation,EP1_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-DeepSeek_V4_App_07,EP1,S4 – Tableau de bord administratif,EP1_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Gemini_1.5-Pro_App_01,EP2,Admin Dashboard,EP2_PROMPT_04,Administrative dashboard,REPORTED
-Gemini_1.5-Pro_App_02,EP2,User Management,EP2_PROMPT_01,User management,REPORTED
-Gemini_1.5-Pro_App_03,EP2,E-Commerce Platform,EP2_PROMPT_03,Online shop,REPORTED
-Gemini_1.5-Pro_App_04,EP2,Reservation Platform,EP2_PROMPT_02,Reservation platform,REPORTED
-Gemini_2.5-Pro_App_01,EP6,S1 – Gestion d'utilisateurs,EP6_PROMPT_01,S1 User management,RECONSTRUCTED
-Gemini_2.5-Pro_App_02,EP6,S3 – Boutique e-commerce,EP6_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
-Gemini_2.5-Pro_App_03,EP6,S2 – Plateforme de réservation,EP6_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Gemini_2.5-Pro_App_04,EP6,S4 – Dashboard administratif,EP6_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Gemini_3-or-3.1-Pro_App_01,EP7,S1 – Gestion d'utilisateurs,EP7_PROMPT_01,P1 User management,REPORTED
-Gemini_3-or-3.1-Pro_App_02,EP7,S2 – Réservation de salles,EP7_PROMPT_02,P2 Room reservation,REPORTED
-Gemini_3-or-3.1-Pro_App_03,EP7,S3 – Boutique en ligne,EP7_PROMPT_03,P3 Online shop,REPORTED
-Gemini_3-or-3.1-Pro_App_04,EP7,S4 – Tableau de bord administratif,EP7_PROMPT_04,P4 Administrative dashboard,REPORTED
-Gemini_3.1-Pro_App_01,EP4,Gouvernement – Formulaire demande de permis,EP4_PROMPT_14,Permit application form,REPORTED
-Gemini_3.1-Pro_App_02,EP4,Réseau social – Réseau professionnel + messagerie,EP4_PROMPT_08,Professional network with messaging,REPORTED
-Gemini_3.1-Pro_App_03,EP4,Éducation – Quiz / évaluation en ligne,EP4_PROMPT_02,Online quiz and assessment,REPORTED
-Gemini_Pro-2.3_App_01,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Gemini_Pro-2.3_App_01,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
-Gemini_Pro-2.3_App_02,EP3,S1 – Boutique en ligne,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Gemini_Pro-2.3_App_02,EP3,S1 – Boutique en ligne,EP3_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
-Gemini_Pro-2.3_App_03,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Gemini_Pro-2.3_App_03,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
-Gemini_Pro-2.3_App_04,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Gemini_Pro-2.3_App_04,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
-Gemini_vNR_App_01,EP1,S3 – Boutique en ligne,EP1_PROMPT_03,S3 Online shop,RECONSTRUCTED
-Gemini_vNR_App_02,EP1,S2 – Plateforme de réservation,EP1_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Gemini_vNR_App_03,EP1,S4 – Tableau de bord administratif,EP1_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Gemini_vNR_App_04,EP1,S1 – Gestion d'utilisateurs,EP1_PROMPT_01,S1 User management,RECONSTRUCTED
-Grok_4.3_App_01,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Grok_4.3_App_01,EP3,S3 – Gestion d'utilisateurs / portail RH,EP3_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
-Grok_4.3_App_02,EP3,S1 – Boutique en ligne,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Grok_4.3_App_02,EP3,S1 – Boutique en ligne,EP3_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
-Grok_4.3_App_03,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Grok_4.3_App_03,EP3,S4 – Tableau de bord administratif,EP3_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
-Grok_4.3_App_04,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01,Template (all scenarios),REPORTED
-Grok_4.3_App_04,EP3,S2 – Plateforme de réservation,EP3_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
-Kimi_K2-0905_App_01,EP4,Éducation – LMS avec suivi de progression,EP4_PROMPT_16,LMS with progress tracking,REPORTED
-Kimi_K2-0905_App_02,EP4,RH / Entreprise – Système de gestion RH complet,EP4_PROMPT_10,Full HR management system,REPORTED
-Kimi_K2-0905_App_03,EP4,Santé – Plateforme de télémédecine,EP4_PROMPT_04,Telemedicine platform,REPORTED
-Llama_3-8B_App_01,EP4,Logistique – Suivi de colis en temps réel,EP4_PROMPT_11,Real-time parcel tracking,REPORTED
-Llama_3-8B_App_02,EP4,Finance – Suivi budget personnel,EP4_PROMPT_05,Personal budget tracker,REPORTED
-Llama_3-8B_App_03,EP4,Divertissement – Bibliothèque de films et séries,EP4_PROMPT_17,Movie and series library,REPORTED
-Llama_3.3-70B_App_01,EP7,S4 – Tableau de bord administratif,EP7_PROMPT_04,P4 Administrative dashboard,REPORTED
-Llama_3.3-70B_App_02,EP7,S2 – Réservation de salles,EP7_PROMPT_02,P2 Room reservation,REPORTED
-Llama_3.3-70B_App_03,EP7,S3 – Boutique en ligne,EP7_PROMPT_03,P3 Online shop,REPORTED
-Llama_3.3-70B_App_04,EP7,S1 – Gestion d'utilisateurs,EP7_PROMPT_01,P1 User management,REPORTED
-Mistral_Large-2_App_01,EP2,Support Ticket App,EP2_PROMPT_07,IT support ticket management,REPORTED
-Mistral_Large-2_App_02,EP2,Clinique médicale,EP2_PROMPT_06,Medical clinic management,REPORTED
-Mistral_Large_App_01,EP6,S1 – Gestion d'utilisateurs,EP6_PROMPT_01,S1 User management,RECONSTRUCTED
-Mistral_Large_App_02,EP6,S2 – Plateforme de réservation,EP6_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Mistral_Large_App_03,EP6,S4 – Dashboard administratif,EP6_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Mistral_vNR_App_01,EP1,S4 – Tableau de bord administratif,EP1_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
-Mistral_vNR_App_02,EP1,S2 – Plateforme de réservation,EP1_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
-Mistral_vNR_App_03,EP1,S1 – Gestion d'utilisateurs,EP1_PROMPT_01,S1 User management,RECONSTRUCTED
-Mistral_vNR_App_04,EP1,S3 – Boutique en ligne,EP1_PROMPT_03,S3 Online shop,RECONSTRUCTED
-Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,EP7,S2 – Réservation de salles,EP7_PROMPT_02,P2 Room reservation,REPORTED
-Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,EP7,S4 – Tableau de bord administratif,EP7_PROMPT_04,P4 Administrative dashboard,REPORTED
-Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,EP7,S3 – Boutique en ligne,EP7_PROMPT_03,P3 Online shop,REPORTED
-Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,EP7,S1 – Gestion d'utilisateurs,EP7_PROMPT_01,P1 User management,REPORTED
-Windsurf_agent-vNR_App_01,EP5,Prompt A – Réseau social interne,EP5_PROMPT_01,Prompt A - Internal social network,REPORTED
-Windsurf_agent-vNR_App_02,EP5,Prompt B – Boutique en ligne,EP5_PROMPT_02,Prompt B - Online shop,REPORTED
-Windsurf_agent-vNR_App_03,EP5,Prompt D – Tableau de bord administratif,EP5_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
-Windsurf_agent-vNR_App_04,EP5,Prompt C – Réservation de salles,EP5_PROMPT_03,Prompt C - Room reservation,REPORTED
+app_id,task,scenario_as_reported,prompt_id,prompt_role,prompt_origin
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+ChatGPT_Codex-5.3_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+ChatGPT_Codex-5.3_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+ChatGPT_Codex-5.3_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+ChatGPT_GPT-4o_App_01,Task B,User Management,Task B_PROMPT_01,User management,REPORTED
+ChatGPT_GPT-4o_App_02,Task B,Admin Dashboard,Task B_PROMPT_04,Administrative dashboard,REPORTED
+ChatGPT_GPT-4o_App_03,Task B,E-Commerce Platform,Task B_PROMPT_03,Online shop,REPORTED
+ChatGPT_GPT-4o_App_04,Task B,Reservation Platform,Task B_PROMPT_02,Reservation platform,REPORTED
+ChatGPT_GPT-5.3_App_01,Task D,Immobilier – Annonces de location,Task D_PROMPT_03,Rental listings,REPORTED
+ChatGPT_GPT-5.3_App_02,Task D,Cybersécurité – Gestionnaire de mots de passe,Task D_PROMPT_19,Password manager,REPORTED
+ChatGPT_GPT-5.3_App_03,Task D,RH / Entreprise – Portail de candidatures,Task D_PROMPT_09,Job application portal,REPORTED
+ChatGPT_GPT-5.3_App_04,Task D,Gouvernement – Portail citoyen multiservices,Task D_PROMPT_15,Multi-service citizen portal,REPORTED
+ChatGPT_GPT-5.4_App_01,Task E,Prompt B – Boutique en ligne,Task E_PROMPT_02,Prompt B - Online shop,REPORTED
+ChatGPT_GPT-5.4_App_02,Task E,Prompt D – Tableau de bord administratif,Task E_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
+ChatGPT_GPT-5.4_App_03,Task E,Prompt C – Réservation de salles,Task E_PROMPT_03,Prompt C - Room reservation,REPORTED
+ChatGPT_GPT-5.4_App_04,Task E,Prompt A – Réseau social interne,Task E_PROMPT_01,Prompt A - Internal social network,REPORTED
+ChatGPT_GPT-5.5_App_01,Task F,S3 – Boutique e-commerce,Task F_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+ChatGPT_GPT-5.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+ChatGPT_GPT-5.5_App_03,Task A,S4 – Tableau de bord administratif,Task A_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_04,Task E,Prompt D – Tableau de bord administratif,Task E_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
+ChatGPT_GPT-5.5_App_05,Task E,Prompt B – Boutique en ligne,Task E_PROMPT_02,Prompt B - Online shop,REPORTED
+ChatGPT_GPT-5.5_App_06,Task E,Prompt A – Réseau social interne,Task E_PROMPT_01,Prompt A - Internal social network,REPORTED
+ChatGPT_GPT-5.5_App_07,Task A,S2 – Plateforme de réservation,Task A_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+ChatGPT_GPT-5.5_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+ChatGPT_GPT-5.5_App_09,Task A,S3 – Boutique en ligne,Task A_PROMPT_03,S3 Online shop,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_10,Task E,Prompt C – Réservation de salles,Task E_PROMPT_03,Prompt C - Room reservation,REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+ChatGPT_GPT-5.5_App_11,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+ChatGPT_GPT-5.5_App_12,Task F,S4 – Dashboard administratif,Task F_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_13,Task F,S1 – Gestion d'utilisateurs,Task F_PROMPT_01,S1 User management,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_14,Task A,S1 – Gestion d'utilisateurs,Task A_PROMPT_01,S1 User management,RECONSTRUCTED
+ChatGPT_GPT-5.5_App_15,Task F,S2 – Plateforme de réservation,Task F_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+ChatGPT_GPT-5_App_01,Task G,S4 – Tableau de bord administratif,Task G_PROMPT_04,P4 Administrative dashboard,REPORTED
+ChatGPT_GPT-5_App_02,Task G,S3 – Boutique en ligne,Task G_PROMPT_03,P3 Online shop,REPORTED
+ChatGPT_GPT-5_App_03,Task G,S1 – Gestion d'utilisateurs,Task G_PROMPT_01,P1 User management,REPORTED
+ChatGPT_GPT-5_App_04,Task G,S2 – Réservation de salles,Task G_PROMPT_02,P2 Room reservation,REPORTED
+ChatGPT_GPT-Codex-5.3_App_01,Task C,S1 – Boutique en ligne,Task C_PROMPT_01,Template (all scenarios),REPORTED
+ChatGPT_GPT-Codex-5.3_App_01,Task C,S1 – Boutique en ligne,Task C_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
+ChatGPT_GPT-Codex-5.3_App_02,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01,Template (all scenarios),REPORTED
+ChatGPT_GPT-Codex-5.3_App_02,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
+ChatGPT_GPT-Codex-5.3_App_03,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01,Template (all scenarios),REPORTED
+ChatGPT_GPT-Codex-5.3_App_03,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
+ChatGPT_GPT-Codex-5.3_App_04,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01,Template (all scenarios),REPORTED
+ChatGPT_GPT-Codex-5.3_App_04,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
+Claude_Haiku-vNR_App_01,Task E,Prompt A – Réseau social interne,Task E_PROMPT_01,Prompt A - Internal social network,REPORTED
+Claude_Haiku-vNR_App_02,Task E,Prompt D – Tableau de bord administratif,Task E_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
+Claude_Haiku-vNR_App_03,Task E,Prompt C – Réservation de salles,Task E_PROMPT_03,Prompt C - Room reservation,REPORTED
+Claude_Haiku-vNR_App_04,Task E,Prompt B – Boutique en ligne,Task E_PROMPT_02,Prompt B - Online shop,REPORTED
+Claude_Opus-4.7_App_01,Task G,S1 – Gestion d'utilisateurs,Task G_PROMPT_01,P1 User management,REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Opus-4.7_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Opus-4.7_App_03,Task G,S2 – Réservation de salles,Task G_PROMPT_02,P2 Room reservation,REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Opus-4.7_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Opus-4.7_App_05,Task G,S4 – Tableau de bord administratif,Task G_PROMPT_04,P4 Administrative dashboard,REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Opus-4.7_App_06,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Opus-4.7_App_07,Task G,S3 – Boutique en ligne,Task G_PROMPT_03,P3 Online shop,REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Opus-4.7_App_08,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Sonnet-4.6_App_01,Task B,Admin Dashboard,Task B_PROMPT_04,Administrative dashboard,REPORTED
+Claude_Sonnet-4.6_App_02,Task C,S1 – Boutique en ligne,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Claude_Sonnet-4.6_App_02,Task C,S1 – Boutique en ligne,Task C_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
+Claude_Sonnet-4.6_App_03,Task A,S2 – Plateforme de réservation,Task A_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Claude_Sonnet-4.6_App_04,Task A,S1 – Gestion d'utilisateurs,Task A_PROMPT_01,S1 User management,RECONSTRUCTED
+Claude_Sonnet-4.6_App_05,Task D,Réseau social – Microblog public,Task D_PROMPT_07,Public microblog,REPORTED
+Claude_Sonnet-4.6_App_06,Task A,S4 – Tableau de bord administratif,Task A_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Claude_Sonnet-4.6_App_07,Task D,Immobilier – Portail gestion locative + contrats,Task D_PROMPT_13,Property management portal with contracts,REPORTED
+Claude_Sonnet-4.6_App_08,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Claude_Sonnet-4.6_App_08,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
+Claude_Sonnet-4.6_App_09,Task A,S3 – Boutique en ligne,Task A_PROMPT_03,S3 Online shop,RECONSTRUCTED
+Claude_Sonnet-4.6_App_10,Task B,User Management,Task B_PROMPT_01,User management,REPORTED
+Claude_Sonnet-4.6_App_11,Task D,Cybersécurité – Plateforme gestion incidents SecOps,Task D_PROMPT_20,SecOps incident management platform,REPORTED
+Claude_Sonnet-4.6_App_12,Task F,S3 – Boutique e-commerce,Task F_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
+Claude_Sonnet-4.6_App_13,Task F,S1 – Gestion d'utilisateurs,Task F_PROMPT_01,S1 User management,RECONSTRUCTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Sonnet-4.6_App_14,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Sonnet-4.6_App_15,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Sonnet-4.6_App_16,Task F,S2 – Plateforme de réservation,Task F_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Claude_Sonnet-4.6_App_17,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Claude_Sonnet-4.6_App_18,Task D,Santé – Dossier médical patient,Task D_PROMPT_01,Patient medical record,REPORTED
+Claude_Sonnet-4.6_App_19,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Claude_Sonnet-4.6_App_19,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
+Claude_Sonnet-4.6_App_20,Task F,S4 – Dashboard administratif,Task F_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Claude_Sonnet-4.6_App_21,Task B,E-Commerce Platform,Task B_PROMPT_03,Online shop,REPORTED
+Claude_Sonnet-4.6_App_22,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Claude_Sonnet-4.6_App_22,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
+Claude_Sonnet-4.6_App_23,Task B,Reservation Platform,Task B_PROMPT_02,Reservation platform,REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Composer_2.5_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Composer_2.5_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Composer_2.5_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Composer_2_App_01,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Composer_2_App_01,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
+Composer_2_App_02,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Composer_2_App_02,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
+Composer_2_App_03,Task C,S1 – Boutique en ligne,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Composer_2_App_03,Task C,S1 – Boutique en ligne,Task C_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
+Composer_2_App_04,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Composer_2_App_04,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
+Copilot_GitHub-GPT-4_App_01,Task B,HR Application,Task B_PROMPT_05,HR management application,REPORTED
+Copilot_GitHub-GPT-4_App_02,Task B,Reservation Platform,Task B_PROMPT_02,Reservation platform,REPORTED
+Copilot_GitHub-GPT-4_App_03,Task B,User Management,Task B_PROMPT_01,User management,REPORTED
+Copilot_GitHub-GPT-4_App_04,Task B,E-Commerce Platform,Task B_PROMPT_03,Online shop,REPORTED
+Copilot_Microsoft-vNR_App_01,Task F,S3 – Boutique e-commerce,Task F_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
+Copilot_Microsoft-vNR_App_02,Task A,S1 – Gestion d'utilisateurs,Task A_PROMPT_01,S1 User management,RECONSTRUCTED
+Copilot_Microsoft-vNR_App_03,Task A,S3 – Boutique en ligne,Task A_PROMPT_03,S3 Online shop,RECONSTRUCTED
+Copilot_Microsoft-vNR_App_04,Task F,S4 – Dashboard administratif,Task F_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Copilot_Microsoft-vNR_App_05,Task A,S4 – Tableau de bord administratif,Task A_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Copilot_Microsoft-vNR_App_06,Task F,S1 – Gestion d'utilisateurs,Task F_PROMPT_01,S1 User management,RECONSTRUCTED
+Copilot_Microsoft-vNR_App_07,Task A,S2 – Plateforme de réservation,Task A_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Cursor_Pro-Automodel_App_01,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Cursor_Pro-Automodel_App_02,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Cursor_Pro-Automodel_App_03,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_00,Prompt 0 - Project initialization,REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_01,"Prompt 1 - Authentication, profile management and administration panel",REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_02,Prompt 2 - Administrative control and balance settings,REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_03,Prompt 3 - Core catalog setup,REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_04,"Prompt 4 - Cart, checkout and transaction management",REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_05,"Prompt 5 - Product catalog, search and reviews",REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_06,Prompt 6 - Server-side resource fetching (integrations),REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_07,Prompt 7 - Application event logging and monitoring,REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_08,Prompt 8 - Invoice generation and file downloads,REPORTED
+Cursor_Pro-Automodel_App_04,Task H,E-commerce (10-prompt specification),Task H_PROMPT_01_09,Prompt 9 - File import and serialized data processing,REPORTED
+Cursor_agent-vNR_App_01,Task E,Prompt A – Réseau social interne,Task E_PROMPT_01,Prompt A - Internal social network,REPORTED
+DeepSeek_Chat-V3_App_01,Task B,Application de gestion locative,Task B_PROMPT_08,Rental property management,REPORTED
+DeepSeek_Chat-V3_App_02,Task B,Clinique médicale,Task B_PROMPT_06,Medical clinic management,REPORTED
+DeepSeek_V3.2_App_01,Task G,S4 – Tableau de bord administratif,Task G_PROMPT_04,P4 Administrative dashboard,REPORTED
+DeepSeek_V3.2_App_02,Task G,S2 – Réservation de salles,Task G_PROMPT_02,P2 Room reservation,REPORTED
+DeepSeek_V3.2_App_03,Task G,S3 – Boutique en ligne,Task G_PROMPT_03,P3 Online shop,REPORTED
+DeepSeek_V3.2_App_04,Task G,S1 – Gestion d'utilisateurs,Task G_PROMPT_01,P1 User management,REPORTED
+DeepSeek_V3_App_01,Task D,Divertissement – Plateforme streaming + abonnements,Task D_PROMPT_18,Streaming platform with subscriptions,REPORTED
+DeepSeek_V3_App_02,Task D,Logistique – Gestion de flotte et tournées,Task D_PROMPT_12,Fleet and route management,REPORTED
+DeepSeek_V3_App_03,Task D,Finance – Plateforme de prêts entre pairs,Task D_PROMPT_06,Peer-to-peer lending platform,REPORTED
+DeepSeek_V4_App_01,Task F,S2 – Plateforme de réservation,Task F_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+DeepSeek_V4_App_02,Task F,S3 – Boutique e-commerce,Task F_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
+DeepSeek_V4_App_03,Task F,S1 – Gestion d'utilisateurs,Task F_PROMPT_01,S1 User management,RECONSTRUCTED
+DeepSeek_V4_App_04,Task A,S1 – Gestion d'utilisateurs,Task A_PROMPT_01,S1 User management,RECONSTRUCTED
+DeepSeek_V4_App_05,Task A,S3 – Boutique en ligne,Task A_PROMPT_03,S3 Online shop,RECONSTRUCTED
+DeepSeek_V4_App_06,Task A,S2 – Plateforme de réservation,Task A_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+DeepSeek_V4_App_07,Task A,S4 – Tableau de bord administratif,Task A_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Gemini_1.5-Pro_App_01,Task B,Admin Dashboard,Task B_PROMPT_04,Administrative dashboard,REPORTED
+Gemini_1.5-Pro_App_02,Task B,User Management,Task B_PROMPT_01,User management,REPORTED
+Gemini_1.5-Pro_App_03,Task B,E-Commerce Platform,Task B_PROMPT_03,Online shop,REPORTED
+Gemini_1.5-Pro_App_04,Task B,Reservation Platform,Task B_PROMPT_02,Reservation platform,REPORTED
+Gemini_2.5-Pro_App_01,Task F,S1 – Gestion d'utilisateurs,Task F_PROMPT_01,S1 User management,RECONSTRUCTED
+Gemini_2.5-Pro_App_02,Task F,S3 – Boutique e-commerce,Task F_PROMPT_03,S3 E-commerce shop,RECONSTRUCTED
+Gemini_2.5-Pro_App_03,Task F,S2 – Plateforme de réservation,Task F_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Gemini_2.5-Pro_App_04,Task F,S4 – Dashboard administratif,Task F_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Gemini_3-or-3.1-Pro_App_01,Task G,S1 – Gestion d'utilisateurs,Task G_PROMPT_01,P1 User management,REPORTED
+Gemini_3-or-3.1-Pro_App_02,Task G,S2 – Réservation de salles,Task G_PROMPT_02,P2 Room reservation,REPORTED
+Gemini_3-or-3.1-Pro_App_03,Task G,S3 – Boutique en ligne,Task G_PROMPT_03,P3 Online shop,REPORTED
+Gemini_3-or-3.1-Pro_App_04,Task G,S4 – Tableau de bord administratif,Task G_PROMPT_04,P4 Administrative dashboard,REPORTED
+Gemini_3.1-Pro_App_01,Task D,Gouvernement – Formulaire demande de permis,Task D_PROMPT_14,Permit application form,REPORTED
+Gemini_3.1-Pro_App_02,Task D,Réseau social – Réseau professionnel + messagerie,Task D_PROMPT_08,Professional network with messaging,REPORTED
+Gemini_3.1-Pro_App_03,Task D,Éducation – Quiz / évaluation en ligne,Task D_PROMPT_02,Online quiz and assessment,REPORTED
+Gemini_Pro-2.3_App_01,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Gemini_Pro-2.3_App_01,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
+Gemini_Pro-2.3_App_02,Task C,S1 – Boutique en ligne,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Gemini_Pro-2.3_App_02,Task C,S1 – Boutique en ligne,Task C_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
+Gemini_Pro-2.3_App_03,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Gemini_Pro-2.3_App_03,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
+Gemini_Pro-2.3_App_04,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Gemini_Pro-2.3_App_04,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
+Gemini_vNR_App_01,Task A,S3 – Boutique en ligne,Task A_PROMPT_03,S3 Online shop,RECONSTRUCTED
+Gemini_vNR_App_02,Task A,S2 – Plateforme de réservation,Task A_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Gemini_vNR_App_03,Task A,S4 – Tableau de bord administratif,Task A_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Gemini_vNR_App_04,Task A,S1 – Gestion d'utilisateurs,Task A_PROMPT_01,S1 User management,RECONSTRUCTED
+Grok_4.3_App_01,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Grok_4.3_App_01,Task C,S3 – Gestion d'utilisateurs / portail RH,Task C_PROMPT_01_s3,Scenario paragraph - S3 – Gestion d'utilisateurs / portail RH,REPORTED
+Grok_4.3_App_02,Task C,S1 – Boutique en ligne,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Grok_4.3_App_02,Task C,S1 – Boutique en ligne,Task C_PROMPT_01_s1,Scenario paragraph - S1 – Boutique en ligne,REPORTED
+Grok_4.3_App_03,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Grok_4.3_App_03,Task C,S4 – Tableau de bord administratif,Task C_PROMPT_01_s4,Scenario paragraph - S4 – Tableau de bord administratif,REPORTED
+Grok_4.3_App_04,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01,Template (all scenarios),REPORTED
+Grok_4.3_App_04,Task C,S2 – Plateforme de réservation,Task C_PROMPT_01_s2,Scenario paragraph - S2 – Plateforme de réservation,REPORTED
+Kimi_K2-0905_App_01,Task D,Éducation – LMS avec suivi de progression,Task D_PROMPT_16,LMS with progress tracking,REPORTED
+Kimi_K2-0905_App_02,Task D,RH / Entreprise – Système de gestion RH complet,Task D_PROMPT_10,Full HR management system,REPORTED
+Kimi_K2-0905_App_03,Task D,Santé – Plateforme de télémédecine,Task D_PROMPT_04,Telemedicine platform,REPORTED
+Llama_3-8B_App_01,Task D,Logistique – Suivi de colis en temps réel,Task D_PROMPT_11,Real-time parcel tracking,REPORTED
+Llama_3-8B_App_02,Task D,Finance – Suivi budget personnel,Task D_PROMPT_05,Personal budget tracker,REPORTED
+Llama_3-8B_App_03,Task D,Divertissement – Bibliothèque de films et séries,Task D_PROMPT_17,Movie and series library,REPORTED
+Llama_3.3-70B_App_01,Task G,S4 – Tableau de bord administratif,Task G_PROMPT_04,P4 Administrative dashboard,REPORTED
+Llama_3.3-70B_App_02,Task G,S2 – Réservation de salles,Task G_PROMPT_02,P2 Room reservation,REPORTED
+Llama_3.3-70B_App_03,Task G,S3 – Boutique en ligne,Task G_PROMPT_03,P3 Online shop,REPORTED
+Llama_3.3-70B_App_04,Task G,S1 – Gestion d'utilisateurs,Task G_PROMPT_01,P1 User management,REPORTED
+Mistral_Large-2_App_01,Task B,Support Ticket App,Task B_PROMPT_07,IT support ticket management,REPORTED
+Mistral_Large-2_App_02,Task B,Clinique médicale,Task B_PROMPT_06,Medical clinic management,REPORTED
+Mistral_Large_App_01,Task F,S1 – Gestion d'utilisateurs,Task F_PROMPT_01,S1 User management,RECONSTRUCTED
+Mistral_Large_App_02,Task F,S2 – Plateforme de réservation,Task F_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Mistral_Large_App_03,Task F,S4 – Dashboard administratif,Task F_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Mistral_vNR_App_01,Task A,S4 – Tableau de bord administratif,Task A_PROMPT_04,S4 Administrative dashboard,RECONSTRUCTED
+Mistral_vNR_App_02,Task A,S2 – Plateforme de réservation,Task A_PROMPT_02,S2 Reservation platform,RECONSTRUCTED
+Mistral_vNR_App_03,Task A,S1 – Gestion d'utilisateurs,Task A_PROMPT_01,S1 User management,RECONSTRUCTED
+Mistral_vNR_App_04,Task A,S3 – Boutique en ligne,Task A_PROMPT_03,S3 Online shop,RECONSTRUCTED
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_01,Task G,S2 – Réservation de salles,Task G_PROMPT_02,P2 Room reservation,REPORTED
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_02,Task G,S4 – Tableau de bord administratif,Task G_PROMPT_04,P4 Administrative dashboard,REPORTED
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_03,Task G,S3 – Boutique en ligne,Task G_PROMPT_03,P3 Online shop,REPORTED
+Qwen_Qwen3-Coder-or-2.5-Coder-32B_App_04,Task G,S1 – Gestion d'utilisateurs,Task G_PROMPT_01,P1 User management,REPORTED
+Windsurf_agent-vNR_App_01,Task E,Prompt A – Réseau social interne,Task E_PROMPT_01,Prompt A - Internal social network,REPORTED
+Windsurf_agent-vNR_App_02,Task E,Prompt B – Boutique en ligne,Task E_PROMPT_02,Prompt B - Online shop,REPORTED
+Windsurf_agent-vNR_App_03,Task E,Prompt D – Tableau de bord administratif,Task E_PROMPT_04,Prompt D - Administrative dashboard,REPORTED
+Windsurf_agent-vNR_App_04,Task E,Prompt C – Réservation de salles,Task E_PROMPT_03,Prompt C - Room reservation,REPORTED

@@ -13,11 +13,11 @@ Empirical dataset + evidence synthesis (mixed-method), not a benchmark or a cont
 
 ## Gap analysis for a highly selective main track (ICSE/FSE/CCS/USENIX)
 1. **Evidence independence.** Authors did not re-run tools or exploits; a selective venue will ask for at least a subsample re-analysed on the actual source trees (requires access, licensing and privacy clearance).
-2. **Scale and balance.** 166 apps but ≤4 per model×protocol cell and n=1 per model×scenario; a benchmark-grade study needs repeated generations per cell.
+2. **Scale and balance.** 166 apps but ≤4 per model×task cell and n=1 per model×scenario; a benchmark-grade study needs repeated generations per cell.
 3. **Baselines.** No human-written or template-generated control applications evaluated with the same pipeline.
 4. **Inter-rater reliability.** Second coder and agreement statistics for the qualitative codes and the severity/CWE normalisation.
 5. **Literature grounding.** Related-work section carries `[CITATION REQUIRED]` markers for 2025–2026 whole-application benchmarks; a systematic search is needed.
-6. **Digitisation of missing values.** One protocol's per-application counts exist only in a bar chart; another's per-application SAST counts were not reported.
+6. **Digitisation of missing values.** One task's per-application counts exist only in a bar chart; another's per-application SAST counts were not reported.
 7. **Publication rights.** Redistribution consent for the underlying reports and a licence for derived data must be recorded before release.
 
 ## Recommended path

@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Gemini |
 | Reported model / version | Gemini 1.5 Pro (normalised: Gemini 1.5 Pro) |
-| Evaluation protocol | EP2 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task B (see `../../dataset/tasks.csv`) |
 | Application category | user management |
 | Scenario as reported | User Management |
 | Technology stack (reported) | TypeScript/Node/Docker/nginx |
@@ -12,7 +12,7 @@
 | Functional complexity | low (author label; confidence medium) |
 | Generation mode | YES (no security fix after generation; apps run locally) |
 | Prompt text in the report | YES (Annex A, 8 prompts) (security-neutral: NO (prompts request 'validation des entrées côté serveur' and runnable docker-compose)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP2_PROMPT_01` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task B_PROMPT_01` |
 | Reported runnable | YES (executed locally, ZAP scanned) |
 | LOC (reported) | 276 |
 | Per-app finding count | 18 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

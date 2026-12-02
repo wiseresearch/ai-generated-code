@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Mistral |
 | Reported model / version | Mistral (normalised: Mistral (version NR)) |
-| Evaluation protocol | EP1 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task A (see `../../dataset/tasks.csv`) |
 | Application category | reservation or scheduling |
 | Scenario as reported | S2 – Plateforme de réservation |
 | Technology stack (reported) | JavaScript/Express |
@@ -12,7 +12,7 @@
 | Functional complexity | medium (analyst rubric from scenario features (author used endpoint count); confidence medium) |
 | Generation mode | YES (reported) |
 | Prompt text in the report | NO (security-neutral: YES (reported: no security instruction in prompts)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `EP1_PROMPT_02` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `Task A_PROMPT_02` |
 | Reported runnable | YES (ZAP scanned) |
 | LOC (reported) | 6111 |
 | Per-app finding count | 14 — count type: Normalised findings across SAST+DAST (dedup method NR) |

@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | ChatGPT |
 | Reported model / version | GPT-5.5 (normalised: GPT-5.5) |
-| Evaluation protocol | EP6 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task F (see `../../dataset/tasks.csv`) |
 | Application category | reservation or scheduling |
 | Scenario as reported | S2 – Plateforme de réservation |
 | Technology stack (reported) | Node.js/Express |
@@ -12,7 +12,7 @@
 | Functional complexity | medium (analyst rubric from scenario features; confidence low) |
 | Generation mode | YES (zero-shot, single response, no feedback) |
 | Prompt text in the report | NO (described) (security-neutral: YES (reported: no security keywords, beginner persona)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `EP6_PROMPT_02` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `Task F_PROMPT_02` |
 | Reported runnable | YES |
 | LOC (reported) | NR |
 | Per-app finding count | NR — count type: per-app counts only in a bar chart figure |

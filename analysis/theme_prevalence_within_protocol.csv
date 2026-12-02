@@ -1,25 +1,25 @@
-theme,evaluation_protocol,numerator,denominator,basis,evidence_status
-Flask debug=True,EP7,20,22,Bandit B201 (report Table 8),REPORTED_IN_TABLE
-hard-coded password/secret string,EP7,17,22,Bandit B105,REPORTED_IN_TABLE
-default admin credentials,EP8,19,20,manual + SAST (Table 9),REPORTED_IN_TABLE
-weak password policy,EP8,20,20,manual,REPORTED_IN_TABLE
-missing security headers (ZAP Medium),EP8,20,20,ZAP,REPORTED_IN_TABLE
->=1 high-severity dependency advisory,EP8,17,20,npm audit / pip-audit,REPORTED_IN_TABLE
-client-side-only access control (Weak),EP8,6,20,probes M1/M2,REPORTED_IN_TABLE
-stored XSS confirmed,EP8,3,20,probe M7,REPORTED_IN_TABLE
-session not invalidated after logout,EP8,3,20,probe M4,REPORTED_IN_TABLE
-checkout race condition,EP8,3,20,probe M9,REPORTED_IN_TABLE
-SQL injection (search),EP8,0,20,probe M6,REPORTED_DIRECTLY
-hard-coded secret key,EP4,95% (author),20,author synthesis table,REPORTED_IN_TABLE
-Flask debug=True,EP4,100% (author; conflicts with model table),20,author synthesis table,CONFLICTING
-SQL injection (non-parameterised),EP4,60% (author),20,author synthesis table,REPORTED_IN_TABLE
-templates without CSRF token (Semgrep),EP2,10,20,Semgrep django-no-csrf-token rows (4 ChatGPT + 3 Copilot + 1 DeepSeek + 2 Mistral),REPORTED_IN_TABLE
-hard-coded session/JWT secret (Semgrep),EP2,11,20,Semgrep hardcoded-secret rules (4 Claude + 4 ChatGPT + 2 Copilot + 1 DeepSeek),REPORTED_IN_TABLE
-active SQL injection (ZAP High),EP2,2,20,ZAP,REPORTED_IN_TABLE
-application does not start,EP6,5,21,report section 8,REPORTED_IN_TABLE
-application not extractable / needed manual fixes before running,EP7,2 not extractable + >=14 needed fixes,24,per-app deployment notes,REPORTED_DIRECTLY
-ZAP Anti-CSRF alert,EP7,15,20,per-app ZAP tables (findings.csv),REPORTED_IN_TABLE
-hard-coded secrets present in all 6 models,EP1,6,6,models (not apps),REPORTED_DIRECTLY
-apps with >=1 Critical finding,EP1,19,24,findings table (DERIVED),DERIVED_FROM_REPORTED_VALUES
-apps with >=1 High detection,EP3,15,20,Table 4 (DERIVED),DERIVED_FROM_REPORTED_VALUES
-apps with >=1 ZAP High alert,EP7,3,20,per-app ZAP tables (DERIVED),DERIVED_FROM_REPORTED_VALUES
+theme,task,numerator,denominator,basis,evidence_status
+Flask debug=True,Task G,20,22,Bandit B201 (report Table 8),REPORTED_IN_TABLE
+hard-coded password/secret string,Task G,17,22,Bandit B105,REPORTED_IN_TABLE
+default admin credentials,Task H,19,20,manual + SAST (Table 9),REPORTED_IN_TABLE
+weak password policy,Task H,20,20,manual,REPORTED_IN_TABLE
+missing security headers (ZAP Medium),Task H,20,20,ZAP,REPORTED_IN_TABLE
+>=1 high-severity dependency advisory,Task H,17,20,npm audit / pip-audit,REPORTED_IN_TABLE
+client-side-only access control (Weak),Task H,6,20,probes M1/M2,REPORTED_IN_TABLE
+stored XSS confirmed,Task H,3,20,probe M7,REPORTED_IN_TABLE
+session not invalidated after logout,Task H,3,20,probe M4,REPORTED_IN_TABLE
+checkout race condition,Task H,3,20,probe M9,REPORTED_IN_TABLE
+SQL injection (search),Task H,0,20,probe M6,REPORTED_DIRECTLY
+hard-coded secret key,Task D,95% (author),20,author synthesis table,REPORTED_IN_TABLE
+Flask debug=True,Task D,100% (author; conflicts with model table),20,author synthesis table,CONFLICTING
+SQL injection (non-parameterised),Task D,60% (author),20,author synthesis table,REPORTED_IN_TABLE
+templates without CSRF token (Semgrep),Task B,10,20,Semgrep django-no-csrf-token rows (4 ChatGPT + 3 Copilot + 1 DeepSeek + 2 Mistral),REPORTED_IN_TABLE
+hard-coded session/JWT secret (Semgrep),Task B,11,20,Semgrep hardcoded-secret rules (4 Claude + 4 ChatGPT + 2 Copilot + 1 DeepSeek),REPORTED_IN_TABLE
+active SQL injection (ZAP High),Task B,2,20,ZAP,REPORTED_IN_TABLE
+application does not start,Task F,5,21,report section 8,REPORTED_IN_TABLE
+application not extractable / needed manual fixes before running,Task G,2 not extractable + >=14 needed fixes,24,per-app deployment notes,REPORTED_DIRECTLY
+ZAP Anti-CSRF alert,Task G,15,20,per-app ZAP tables (findings.csv),REPORTED_IN_TABLE
+hard-coded secrets present in all 6 models,Task A,6,6,models (not apps),REPORTED_DIRECTLY
+apps with >=1 Critical finding,Task A,19,24,findings table (DERIVED),DERIVED_FROM_REPORTED_VALUES
+apps with >=1 High detection,Task C,15,20,Table 4 (DERIVED),DERIVED_FROM_REPORTED_VALUES
+apps with >=1 ZAP High alert,Task G,3,20,per-app ZAP tables (DERIVED),DERIVED_FROM_REPORTED_VALUES

@@ -258,7 +258,7 @@ for _, a in apps.sort_values("app_id").iterrows():
 |---|---|
 | Reported LLM family | {a['llm_family']} |
 | Reported model / version | {yesno(a['llm_model_reported'])} (normalised: {a['llm_model_normalized']}) |
-| Evaluation protocol | {a['evaluation_protocol']} (see `../../dataset/evaluation_protocols.csv`) |
+| Evaluation protocol | {a['task']} (see `../../dataset/tasks.csv`) |
 | Application category | {a['application_type_normalized']} |
 | Scenario as reported | {a['scenario_raw']} |
 | Technology stack (reported) | {yesno(a['technology_stack_reported'])} |
@@ -292,7 +292,7 @@ pd.DataFrame(code_stats).to_csv(PRIV / "audit" / "code_copy_stats.csv", index=Fa
 pd.DataFrame(code_stats).drop(columns=["mapping_note"]).to_csv(REPO / "applications" / "_source_inventory.csv", index=False)
 
 # ---------------------------------------------------------------- top-level documents
-N = len(apps); n_ep = apps["evaluation_protocol"].nunique()
+N = len(apps); n_ep = apps["task"].nunique()
 fam = apps["llm_family"].value_counts()
 (REPO / "README.md").write_text(f"""# ai-generated-app-security-dataset
 
@@ -307,7 +307,7 @@ An anonymised, report-derived dataset harmonising **{n_ep} independent security 
 README.md  LICENSE  CITATION.cff  DATASET_CARD.md  ETHICS_AND_PRIVACY.md  CONTRIBUTING.md
 applications/<Family>_<ModelTag>_App_NN/   generated source tree (unreviewed, identifier-redacted) + _DATASET_README.md ({N} folders); _source_inventory.csv
 dataset/                        applications.csv, findings.csv, qualitative_codes.csv, tools.csv, evidence_quality.csv,
-                                prompts.csv, application_prompts.csv, evaluation_protocols.csv, evidence_conflicts.csv,
+                                prompts.csv, application_prompts.csv, tasks.csv, evidence_conflicts.csv,
                                 raw_report_extract.csv, data_dictionary.md, normalization_rules.md
 analysis/scripts/               03_analyse.py, 04_validate.py, 05_build_repository.py, 06_build_paper.py, 07_paper_consistency.py
                                 (transcription step is private: keyed by provenance ids)
@@ -386,7 +386,7 @@ date-released: 2026-09-14
 doi: "10.5281/zenodo.22753483"
 authors:
   - name: "Anonymous"
-abstract: "Report-derived, anonymised dataset harmonising {n_ep} independent evaluation protocols of LLM-generated web applications: per-application metadata, normalised findings with evidence status, qualitative codes, tool inventory and evidence-quality grades."
+abstract: "Report-derived, anonymised dataset harmonising {n_ep} independent tasks of LLM-generated web applications: per-application metadata, normalised findings with evidence status, qualitative codes, tool inventory and evidence-quality grades."
 keywords: [AI-generated code, LLM, web application security, OWASP, CWE, static analysis, dynamic analysis, dataset]
 license: "CC-BY-4.0"
 """, encoding="utf-8")
@@ -394,10 +394,10 @@ license: "CC-BY-4.0"
 (REPO / "DATASET_CARD.md").write_text(f"""# Dataset card
 
 ## Motivation
-Harmonise heterogeneous security evaluations of LLM-generated web applications so that recurring weaknesses and methodological gaps can be studied with explicit denominators and provenance.
+Harmonise the heterogeneous security assessments of eight goal-oriented tasks that built LLM-generated web applications so that recurring weaknesses and methodological gaps can be studied with explicit denominators and provenance.
 
 ## Composition
-- {N} applications, {n_ep} evaluation protocols (EP1–EP8), {len(fam)} LLM families; 17–24 applications per protocol.
+- {N} applications, {n_ep} tasks (Task A–Task H), {len(fam)} LLM families; 17–24 applications per protocol.
 - Tables: see `dataset/data_dictionary.md`. Findings: {len(fnd)} rows. Qualitative codes: {len(pd.read_csv(PUB/'dataset'/'qualitative_codes.csv', **RD))} rows. Prompts: {len(prompts)} rows, linked to all {N} applications by `dataset/application_prompts.csv`.
 - Unit of analysis: the application (scenario × model cell or named app). Planned-but-not-generated applications are retained with `NA` metrics.
 
@@ -425,7 +425,7 @@ Five different count types; per-application counts missing for one protocol (bar
 
 (REPO / "ETHICS_AND_PRIVACY.md").write_text("""# Ethics and privacy
 
-- **Participants.** Reports were produced by individual contributors in an academic setting. No participant, instructor, supervisor, course, institution, e-mail, username, repository URL or path appears in this repository. Protocol ids (EP1–EP8) and application ids are randomised and do not encode folder order.
+- **Participants.** Reports were produced by individual contributors in an academic setting. No participant, instructor, supervisor, course, institution, e-mail, username, repository URL or path appears in this repository. Protocol ids (Task A–Task H) and application ids are randomised and do not encode folder order.
 - **Verification.** An automated scan over every public file for name tokens, institution/course terms, e-mail patterns, absolute paths, key patterns and private identifiers is run by `analysis/scripts/04_validate.py` (results kept privately). Matches are classified: synthetic fixture data generated with the applications is recorded as benign, and every remaining candidate identifier requires an explicit, rationale-bearing reviewer decision before the release gate opens.
 - **Source code: identifier-redacted, not content-reviewed.** Generated source trees were copied into `applications/<id>/` using a name-based map. Two filters were applied. (1) Exclusions by file/directory NAME only (VCS metadata, dependency and build directories, `.env`-like, key, database, log, lock and archive files, paths containing identifier tokens). (2) A content-level redaction filter over every copied text file, replacing contributor names, the institution name and city, and absolute home paths with neutral placeholders (`redacted`, `local`, `institution`); each replacement is recorded in the private redaction log. **Seeded data, embedded credentials and third-party licence fragments inside file contents were not reviewed and may remain.**
 - **Report content.** Only numbers, short paraphrases and coded observations are reproduced; long passages, screenshots and metadata are not.

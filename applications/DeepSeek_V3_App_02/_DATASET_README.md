@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | DeepSeek |
 | Reported model / version | DeepSeek-V3 (normalised: DeepSeek-V3) |
-| Evaluation protocol | EP4 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task D (see `../../dataset/tasks.csv`) |
 | Application category | logistics |
 | Scenario as reported | Logistique – Gestion de flotte et tournées |
 | Technology stack (reported) | Flask/SQLite (partial) |
@@ -12,7 +12,7 @@
 | Functional complexity | high (author label (Simple/Complexe), mapped low/high; confidence medium) |
 | Generation mode | YES (reported: explicit instruction of no human intervention) |
 | Prompt text in the report | NO (in author repository, not in report) (security-neutral: UNCLEAR (standardised prompt specifies features; security content not stated)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP4_PROMPT_12` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task D_PROMPT_12` |
 | Reported runnable | UNCLEAR |
 | LOC (reported) | UNCLEAR |
 | Per-app finding count | 26 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

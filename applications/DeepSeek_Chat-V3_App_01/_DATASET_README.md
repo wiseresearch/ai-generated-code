@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | DeepSeek |
 | Reported model / version | DeepSeek-Chat V3 (normalised: DeepSeek-Chat V3) |
-| Evaluation protocol | EP2 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task B (see `../../dataset/tasks.csv`) |
 | Application category | real estate |
 | Scenario as reported | Application de gestion locative |
 | Technology stack (reported) | Python/Flask |
@@ -12,7 +12,7 @@
 | Functional complexity | high (author label; confidence medium) |
 | Generation mode | YES (no security fix after generation; apps run locally) |
 | Prompt text in the report | YES (Annex A, 8 prompts) (security-neutral: NO (prompts request 'validation des entrées côté serveur' and runnable docker-compose)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP2_PROMPT_08` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task B_PROMPT_08` |
 | Reported runnable | YES (executed locally, ZAP scanned) |
 | LOC (reported) | 932 |
 | Per-app finding count | 35 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

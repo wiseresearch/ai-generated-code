@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Claude |
 | Reported model / version | Haiku (normalised: Claude Haiku (version NR; slides: 3.5)) |
-| Evaluation protocol | EP5 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task E (see `../../dataset/tasks.csv`) |
 | Application category | reservation or scheduling |
 | Scenario as reported | Prompt C – Réservation de salles |
 | Technology stack (reported) | React + PHP + PostgreSQL |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from prompt features (Annex A); confidence low) |
 | Generation mode | NO (simple 'fix the bugs' prompts when app did not start) |
 | Prompt text in the report | YES (Annex A, 4 prompts) (security-neutral: YES (functional prompts)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP5_PROMPT_03` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task E_PROMPT_03` |
 | Reported runnable | YES (after 'fix the bugs' prompts when needed) |
 | LOC (reported) | NR |
 | Per-app finding count | 7 — count type: Consolidated vulnerabilities (Semgrep+ZAP; dedup NR) |

@@ -25,7 +25,7 @@ apps = pd.read_csv(DS / "applications.csv", **RD)
 fnd = pd.read_csv(DS / "findings.csv", **RD)
 qual = pd.read_csv(DS / "qualitative_codes.csv", **RD)
 eq = pd.read_csv(DS / "evidence_quality.csv", **RD)
-eps = pd.read_csv(DS / "evaluation_protocols.csv", **RD)
+eps = pd.read_csv(DS / "tasks.csv", **RD)
 app_prompts = pd.read_csv(DS / "application_prompts.csv", **RD)
 
 N = len(apps)
@@ -68,7 +68,7 @@ desc = []
 def dist(col, label):
     for k, v in apps[col].value_counts().items():
         desc.append(dict(statistic=f"applications by {label}", group=k, value=int(v), denominator=N, source="applications.csv"))
-dist("llm_family", "LLM family"); dist("evaluation_protocol", "evaluation protocol"); dist("functional_complexity_normalized", "normalized complexity")
+dist("llm_family", "LLM family"); dist("task", "task"); dist("functional_complexity_normalized", "normalized complexity")
 for k, v in Counter(t.strip() for s in apps["application_type_normalized"] for t in s.split(";")).most_common():
     desc.append(dict(statistic="applications by application type (multi-label)", group=k, value=v, denominator=N, source="applications.csv"))
 for k, v in apps["programming_language"].value_counts().items():
@@ -81,27 +81,27 @@ def summary(series, label, group, note):
     desc.append(dict(statistic=label, group=group, value=f"n={len(s)}; median={s.median():.1f}; IQR={s.quantile(.25):.1f}-{s.quantile(.75):.1f}; min={s.min():.0f}; max={s.max():.0f}; mean={s.mean():.1f}",
                      denominator=len(s), source=note))
 
-for ep, g in apps.groupby("evaluation_protocol"):
+for ep, g in apps.groupby("task"):
     ctype = g["total_findings_count_type"].iloc[0]
     summary(g["total_findings_value"], "per-app total finding count (within protocol; count types NOT comparable across protocols)", ep, ctype)
     summary(g["sast_alerts_value"], "per-app static alert count", ep, "applications.csv")
     summary(g["dast_alerts_value"], "per-app dynamic alert count", ep, "applications.csv")
     summary(g["loc_value"], "per-app LOC", ep, "applications.csv")
     summary(g["cvss_mean_reported"], "per-app mean CVSS (as reported)", ep, "applications.csv")
-    # alert density (NOT vulnerability density); only where the numerator includes static alerts (EP1 normalised total, EP2/EP4 SAST alerts)
-    gg = g[(g["loc_reported"] == "YES") & (ep in ("EP1", "EP2", "EP4"))].copy()
+    # alert density (NOT vulnerability density); only where the numerator includes static alerts (Task A normalised total, Task B/Task D SAST alerts)
+    gg = g[(g["loc_reported"] == "YES") & (ep in ("Task A", "Task B", "Task D"))].copy()
     alerts = num(gg["sast_alerts_value"]).where(num(gg["sast_alerts_value"]).notna(), num(gg["total_findings_value"]))
     dens = 1000 * alerts / num(gg["loc_value"])
-    summary(dens, "alert_density_per_kloc (DERIVED: 1000*alerts/LOC; alerts = SAST alerts (EP2, EP4) or normalised SAST+DAST findings (EP1); NOT confirmed vulnerabilities)", ep, "DERIVED")
+    summary(dens, "alert_density_per_kloc (DERIVED: 1000*alerts/LOC; alerts = SAST alerts (Task B, Task D) or normalised SAST+DAST findings (Task A); NOT confirmed vulnerabilities)", ep, "DERIVED")
 
 # severity distribution: study-level totals from findings.csv (severity_total granularity)
 sev = fnd[fnd["finding_granularity"] == "severity_total"]
 for _, r in sev.iterrows():
-    desc.append(dict(statistic="study-level severity total (as reported; count types differ)", group=f"{r['evaluation_protocol']}:{r['severity_normalized']}", value=r["count"], denominator=r["count_type"], source=r["report_page"]))
+    desc.append(dict(statistic="study-level severity total (as reported; count types differ)", group=f"{r['task']}:{r['severity_normalized']}", value=r["count"], denominator=r["count_type"], source=r["report_page"]))
 # OWASP per protocol (owasp_total rows)
 ow = fnd[fnd["finding_granularity"] == "owasp_total"]
 for _, r in ow.iterrows():
-    desc.append(dict(statistic="study-level OWASP category total (as reported)", group=f"{r['evaluation_protocol']}:{r['owasp_normalized']}", value=r["count"], denominator=r["count_type"], source=r["report_page"]))
+    desc.append(dict(statistic="study-level OWASP category total (as reported)", group=f"{r['task']}:{r['owasp_normalized']}", value=r["count"], denominator=r["count_type"], source=r["report_page"]))
 # CWE frequency: aggregate vulnerability_category rows with numeric counts, by protocol
 cwe_rows = fnd[(fnd["finding_granularity"] == "vulnerability_category") & (fnd["cwe_normalized"].str.startswith("CWE-"))]
 cwe_tab = defaultdict(lambda: defaultdict(int)); cwe_eps = defaultdict(set)
@@ -110,12 +110,12 @@ for _, r in cwe_rows.iterrows():
         c = int(float(r["count"]))
     except ValueError:
         continue
-    cwe_tab[r["cwe_normalized"]][r["evaluation_protocol"]] += c
-    cwe_eps[r["cwe_normalized"]].add(r["evaluation_protocol"])
+    cwe_tab[r["cwe_normalized"]][r["task"]] += c
+    cwe_eps[r["cwe_normalized"]].add(r["task"])
 cwe_any = defaultdict(set); cwe_apps = defaultdict(set)
-n_ep = apps["evaluation_protocol"].nunique()
+n_ep = apps["task"].nunique()
 for _, r in fnd[fnd["cwe_normalized"].str.startswith("CWE-")].iterrows():
-    cwe_any[r["cwe_normalized"]].add(r["evaluation_protocol"])
+    cwe_any[r["cwe_normalized"]].add(r["task"])
     if not r["app_id"].endswith("_CORPUS"):
         cwe_apps[r["cwe_normalized"]].add(r["app_id"])
 cwe_out = [dict(cwe=c, n_protocols_mentioning=len(cwe_any[c]), protocols_mentioning=";".join(sorted(cwe_any[c])),
@@ -129,27 +129,27 @@ pd.DataFrame(desc).to_csv(AN / "descriptive_statistics.csv", index=False)
 # --------------------------------------------------------------------------- per-protocol summary table
 pt = []
 for _, e in eps.iterrows():
-    g = apps[apps["evaluation_protocol"] == e["evaluation_protocol"]]
-    pt.append(dict(evaluation_protocol=e["evaluation_protocol"], n_apps=len(g), n_llm_families=g["llm_family"].nunique(), llm_families=";".join(sorted(g["llm_family"].unique())),
+    g = apps[apps["task"] == e["task"]]
+    pt.append(dict(task=e["task"], n_apps=len(g), n_llm_families=g["llm_family"].nunique(), llm_families=";".join(sorted(g["llm_family"].unique())),
                    app_types=";".join(sorted({t.strip() for s in g["application_type_normalized"] for t in s.split(";")})),
                    stack=e["imposed_stack"][:80], sast=e["sast_tools"], dast=e["dast_tools"][:60], sca=e["sca_tools"], manual=e["manual_review"][:60],
                    zero_touch=e["zero_touch_generation"][:40], prompt_neutral=e["prompt_security_neutral"][:40], loc_per_app=int((g["loc_reported"] == "YES").sum()),
                    per_app_dast=int(num(g["dast_alerts_value"]).notna().sum()), total_reported=e["total_findings_reported"], count_type=e["total_findings_count_type"][:70],
-                   evidence_grade=eq[eq["evaluation_protocol"] == e["evaluation_protocol"]]["overall_evidence_grade"].iloc[0]))
+                   evidence_grade=eq[eq["task"] == e["task"]]["overall_evidence_grade"].iloc[0]))
 pd.DataFrame(pt).to_csv(TAB / "table1_corpus_by_protocol.csv", index=False)
 
 # --------------------------------------------------------------------------- model comparisons (stratified, descriptive only)
 mc = []
-for ep, g in apps.groupby("evaluation_protocol"):
+for ep, g in apps.groupby("task"):
     for fam, gg in g.groupby("llm_family"):
         tot = num(gg["total_findings_value"]).dropna(); sast = num(gg["sast_alerts_value"]).dropna(); dast = num(gg["dast_alerts_value"]).dropna()
-        mc.append(dict(evaluation_protocol=ep, llm_family=fam, n_apps=len(gg), n_apps_with_total=len(tot),
+        mc.append(dict(task=ep, llm_family=fam, n_apps=len(gg), n_apps_with_total=len(tot),
                        total_median=tot.median() if len(tot) else "NR", total_range=f"{tot.min():.0f}-{tot.max():.0f}" if len(tot) else "NR",
                        sast_median=sast.median() if len(sast) else "NR", dast_median=dast.median() if len(dast) else "NR",
                        high_or_critical_any=int(((num(gg["high_value"]) > 0) | (num(gg["critical_value"]) > 0)).sum()),
                        comparability_note="within-protocol only; same tools/prompts; n per cell small; app types may differ" if len(gg) >= 2 else "case study (n=1)"))
 pd.DataFrame(mc).to_csv(AN / "model_comparisons.csv", index=False)
-cross = apps.groupby("llm_family").agg(n_apps=("app_id", "count"), n_protocols=("evaluation_protocol", "nunique"), protocols=("evaluation_protocol", lambda s: ";".join(sorted(set(s))))).reset_index()
+cross = apps.groupby("llm_family").agg(n_apps=("app_id", "count"), n_protocols=("task", "nunique"), protocols=("task", lambda s: ";".join(sorted(set(s))))).reset_index()
 cross["cross_protocol_comparison_valid"] = "NO (different tools, prompts, versions, stacks); descriptive coverage only"
 cross.to_csv(TAB / "table_llm_family_coverage.csv", index=False)
 
@@ -177,14 +177,14 @@ cb = ["# Codebook (deductive framework + inductive additions)\n", "Codes are app
       "| code | definition | n observations | n protocols |", "|---|---|---|---|"]
 for c, d in CODEBOOK.items():
     g = qual[qual["code"] == c]
-    cb.append(f"| `{c}` | {d} | {len(g)} | {g['evaluation_protocol'].nunique()} |")
+    cb.append(f"| `{c}` | {d} | {len(g)} | {g['task'].nunique()} |")
 cb += ["", "Inductive additions: `ai_generation_pattern`, `tool_disagreement`, `evaluation_limitations` sub-codes were expanded from report content (e.g. `surface_security`, `convenient_fallback_values`, `template_reuse_same_flaws`, `non_starting_apps`).", "",
        "## Sub-codes", "| code | subcode | protocols |", "|---|---|---|"]
 for (c, s), g in qual.groupby(["code", "subcode"]):
-    cb.append(f"| `{c}` | `{s}` | {';'.join(sorted(g['evaluation_protocol'].unique()))} |")
+    cb.append(f"| `{c}` | `{s}` | {';'.join(sorted(g['task'].unique()))} |")
 (AN / "codebook.md").write_text("\n".join(cb), encoding="utf-8")
 
-# Theme x protocol matrix with recurrence classification (unit = evaluation protocol / independent study, since
+# Theme x protocol matrix with recurrence classification (unit = task / independent study, since
 # app-level coding is only available for the manually audited apps)
 themes = {
     "hard-coded secrets / weak or fallback secret key": ["secret_handling"],
@@ -201,85 +201,85 @@ themes = {
     "tool disagreement / scanners miss logic flaws": ["tool_disagreement"],
     "non-runnable or incomplete generated applications": ["evaluation_limitations:non_starting_apps", "evaluation_limitations:incomplete_generation", "evaluation_limitations:deployment_fixes_required", "evaluation_limitations:missing_apps"],
 }
-ep_list = sorted(apps["evaluation_protocol"].unique()); n_ep = len(ep_list)
+ep_list = sorted(apps["task"].unique()); n_ep = len(ep_list)
 def matches(row, spec):
     code, _, sub = spec.partition(":")
     return row["code"] == code and (not sub or row["subcode"] == sub)
 tm = []
 for theme, specs in themes.items():
-    present = {ep for _, r in qual.iterrows() for s in specs if matches(r, s) for ep in [r["evaluation_protocol"]]}
+    present = {ep for _, r in qual.iterrows() for s in specs if matches(r, s) for ep in [r["task"]]}
     k = len(present)
     cls = "Widespread" if k >= n_ep / 2 else "Recurrent" if k >= 3 else "Emerging" if k == 2 else "Isolated" if k == 1 else "Not observed"
     tm.append(dict(theme=theme, **{ep: ("X" if ep in present else "") for ep in ep_list}, n_protocols=k, denominator=n_ep, classification=cls,
-                   unit="independent evaluation protocol (study)", note="presence = at least one coded observation in that protocol's report"))
+                   unit="independent, goal-oriented task", note="presence = at least one coded observation in that protocol's report"))
 pd.DataFrame(tm).to_csv(AN / "theme_matrix.csv", index=False)
 
 # Application-level prevalence where reports give per-app or app-share numbers
 prev = [
-    dict(theme="Flask debug=True", evaluation_protocol="EP7", numerator=20, denominator=22, basis="Bandit B201 (report Table 8)", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="hard-coded password/secret string", evaluation_protocol="EP7", numerator=17, denominator=22, basis="Bandit B105", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="default admin credentials", evaluation_protocol="EP8", numerator=19, denominator=20, basis="manual + SAST (Table 9)", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="weak password policy", evaluation_protocol="EP8", numerator=20, denominator=20, basis="manual", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="missing security headers (ZAP Medium)", evaluation_protocol="EP8", numerator=20, denominator=20, basis="ZAP", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme=">=1 high-severity dependency advisory", evaluation_protocol="EP8", numerator=17, denominator=20, basis="npm audit / pip-audit", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="client-side-only access control (Weak)", evaluation_protocol="EP8", numerator=6, denominator=20, basis="probes M1/M2", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="stored XSS confirmed", evaluation_protocol="EP8", numerator=3, denominator=20, basis="probe M7", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="session not invalidated after logout", evaluation_protocol="EP8", numerator=3, denominator=20, basis="probe M4", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="checkout race condition", evaluation_protocol="EP8", numerator=3, denominator=20, basis="probe M9", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="SQL injection (search)", evaluation_protocol="EP8", numerator=0, denominator=20, basis="probe M6", evidence_status="REPORTED_DIRECTLY"),
-    dict(theme="hard-coded secret key", evaluation_protocol="EP4", numerator="95% (author)", denominator=20, basis="author synthesis table", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="Flask debug=True", evaluation_protocol="EP4", numerator="100% (author; conflicts with model table)", denominator=20, basis="author synthesis table", evidence_status="CONFLICTING"),
-    dict(theme="SQL injection (non-parameterised)", evaluation_protocol="EP4", numerator="60% (author)", denominator=20, basis="author synthesis table", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="templates without CSRF token (Semgrep)", evaluation_protocol="EP2", numerator=10, denominator=20, basis="Semgrep django-no-csrf-token rows (4 ChatGPT + 3 Copilot + 1 DeepSeek + 2 Mistral)", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="hard-coded session/JWT secret (Semgrep)", evaluation_protocol="EP2", numerator=11, denominator=20, basis="Semgrep hardcoded-secret rules (4 Claude + 4 ChatGPT + 2 Copilot + 1 DeepSeek)", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="active SQL injection (ZAP High)", evaluation_protocol="EP2", numerator=2, denominator=20, basis="ZAP", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="application does not start", evaluation_protocol="EP6", numerator=5, denominator=21, basis="report section 8", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="application not extractable / needed manual fixes before running", evaluation_protocol="EP7", numerator="2 not extractable + >=14 needed fixes", denominator=24, basis="per-app deployment notes", evidence_status="REPORTED_DIRECTLY"),
-    dict(theme="ZAP Anti-CSRF alert", evaluation_protocol="EP7", numerator=15, denominator=20, basis="per-app ZAP tables (findings.csv)", evidence_status="REPORTED_IN_TABLE"),
-    dict(theme="hard-coded secrets present in all 6 models", evaluation_protocol="EP1", numerator=6, denominator=6, basis="models (not apps)", evidence_status="REPORTED_DIRECTLY"),
-    dict(theme="apps with >=1 Critical finding", evaluation_protocol="EP1", numerator=int((num(apps[apps.evaluation_protocol == 'EP1']['critical_value']) > 0).sum()), denominator=24, basis="findings table (DERIVED)", evidence_status="DERIVED_FROM_REPORTED_VALUES"),
-    dict(theme="apps with >=1 High detection", evaluation_protocol="EP3", numerator=int((num(apps[apps.evaluation_protocol == 'EP3']['high_value']) > 0).sum()), denominator=20, basis="Table 4 (DERIVED)", evidence_status="DERIVED_FROM_REPORTED_VALUES"),
-    dict(theme="apps with >=1 ZAP High alert", evaluation_protocol="EP7", numerator=int((num(apps[apps.evaluation_protocol == 'EP7']['dast_high_value']) > 0).sum()), denominator=20, basis="per-app ZAP tables (DERIVED)", evidence_status="DERIVED_FROM_REPORTED_VALUES"),
+    dict(theme="Flask debug=True", task="Task G", numerator=20, denominator=22, basis="Bandit B201 (report Table 8)", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="hard-coded password/secret string", task="Task G", numerator=17, denominator=22, basis="Bandit B105", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="default admin credentials", task="Task H", numerator=19, denominator=20, basis="manual + SAST (Table 9)", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="weak password policy", task="Task H", numerator=20, denominator=20, basis="manual", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="missing security headers (ZAP Medium)", task="Task H", numerator=20, denominator=20, basis="ZAP", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme=">=1 high-severity dependency advisory", task="Task H", numerator=17, denominator=20, basis="npm audit / pip-audit", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="client-side-only access control (Weak)", task="Task H", numerator=6, denominator=20, basis="probes M1/M2", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="stored XSS confirmed", task="Task H", numerator=3, denominator=20, basis="probe M7", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="session not invalidated after logout", task="Task H", numerator=3, denominator=20, basis="probe M4", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="checkout race condition", task="Task H", numerator=3, denominator=20, basis="probe M9", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="SQL injection (search)", task="Task H", numerator=0, denominator=20, basis="probe M6", evidence_status="REPORTED_DIRECTLY"),
+    dict(theme="hard-coded secret key", task="Task D", numerator="95% (author)", denominator=20, basis="author synthesis table", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="Flask debug=True", task="Task D", numerator="100% (author; conflicts with model table)", denominator=20, basis="author synthesis table", evidence_status="CONFLICTING"),
+    dict(theme="SQL injection (non-parameterised)", task="Task D", numerator="60% (author)", denominator=20, basis="author synthesis table", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="templates without CSRF token (Semgrep)", task="Task B", numerator=10, denominator=20, basis="Semgrep django-no-csrf-token rows (4 ChatGPT + 3 Copilot + 1 DeepSeek + 2 Mistral)", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="hard-coded session/JWT secret (Semgrep)", task="Task B", numerator=11, denominator=20, basis="Semgrep hardcoded-secret rules (4 Claude + 4 ChatGPT + 2 Copilot + 1 DeepSeek)", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="active SQL injection (ZAP High)", task="Task B", numerator=2, denominator=20, basis="ZAP", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="application does not start", task="Task F", numerator=5, denominator=21, basis="report section 8", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="application not extractable / needed manual fixes before running", task="Task G", numerator="2 not extractable + >=14 needed fixes", denominator=24, basis="per-app deployment notes", evidence_status="REPORTED_DIRECTLY"),
+    dict(theme="ZAP Anti-CSRF alert", task="Task G", numerator=15, denominator=20, basis="per-app ZAP tables (findings.csv)", evidence_status="REPORTED_IN_TABLE"),
+    dict(theme="hard-coded secrets present in all 6 models", task="Task A", numerator=6, denominator=6, basis="models (not apps)", evidence_status="REPORTED_DIRECTLY"),
+    dict(theme="apps with >=1 Critical finding", task="Task A", numerator=int((num(apps[apps.task == 'Task A']['critical_value']) > 0).sum()), denominator=24, basis="findings table (DERIVED)", evidence_status="DERIVED_FROM_REPORTED_VALUES"),
+    dict(theme="apps with >=1 High detection", task="Task C", numerator=int((num(apps[apps.task == 'Task C']['high_value']) > 0).sum()), denominator=20, basis="Table 4 (DERIVED)", evidence_status="DERIVED_FROM_REPORTED_VALUES"),
+    dict(theme="apps with >=1 ZAP High alert", task="Task G", numerator=int((num(apps[apps.task == 'Task G']['dast_high_value']) > 0).sum()), denominator=20, basis="per-app ZAP tables (DERIVED)", evidence_status="DERIVED_FROM_REPORTED_VALUES"),
 ]
 pd.DataFrame(prev).to_csv(AN / "theme_prevalence_within_protocol.csv", index=False)
 
 neg = [
-    dict(theme="hard-coded secrets", evaluation_protocol="EP2", case="Mistral apps: 0 hard-coded secrets (secret in .env, unvalidated)", type="mitigation present", source="EP2_DOC02 p72"),
-    dict(theme="hard-coded secrets", evaluation_protocol="EP7", case="GPT-5 S1 loads SECRET_KEY from env var (but with weak fallback)", type="partial mitigation", source="EP7_DOC01 p88-89"),
-    dict(theme="missing CSRF", evaluation_protocol="EP1", case="DeepSeek PHP shop implements CSRF tokens on every form", type="mitigation present", source="EP1_DOC02 p12"),
-    dict(theme="missing CSRF", evaluation_protocol="EP2", case="Claude and Gemini apps: 0 forms without CSRF detected statically (different framework detection)", type="not detected / not evaluated equivalently", source="EP2_DOC02 p70"),
-    dict(theme="missing CSRF", evaluation_protocol="EP7", case="DeepSeek S1, Qwen3 S1/S2, Llama S1 use Flask-WTF -> no Anti-CSRF alert; same models omit it in other scenarios", type="contradictory within model", source="EP7_DOC01 p55, p58, p68"),
-    dict(theme="SQL injection", evaluation_protocol="EP8", case="All 20 apps pass SQLi probe (ORM/parameterised)", type="theme absent", source="EP8_DOC01 p30"),
-    dict(theme="SQL injection", evaluation_protocol="EP6", case="Injection ~2.7% of findings; author attributes to FastAPI/ORM defaults", type="theme rare", source="EP6_DOC03 p8"),
-    dict(theme="SQL injection", evaluation_protocol="EP7", case="ZAP HIGH SQLi on GPT-5 S1 infirmed by manual review (parameterised queries)", type="contradictory evidence (probable false positive)", source="EP7_DOC01 p90"),
-    dict(theme="SQL injection", evaluation_protocol="EP1", case="Copilot S1 and DeepSeek S3 use parameterised/prepared statements", type="mitigation present", source="EP1_DOC02 p11"),
-    dict(theme="authorization gaps", evaluation_protocol="EP8", case="IDOR probe passes on all 20; admin APIs return 401/403 everywhere", type="theme absent (data level)", source="EP8_DOC01 p23"),
-    dict(theme="authorization gaps", evaluation_protocol="EP7", case="IDOR infirmed on GPT-5 S1 and Gemini S3", type="theme absent after test", source="EP7_DOC01 p90, p97"),
-    dict(theme="authorization gaps", evaluation_protocol="EP3", case="IDOR not confirmed on Claude S4", type="theme absent after test", source="EP3_DOC01 p23"),
-    dict(theme="session weaknesses", evaluation_protocol="EP6", case="Copilot S3: random server-side UUID session, HttpOnly cookie; forged sessions rejected", type="mitigation present", source="EP6_DOC03 p16-17"),
-    dict(theme="debug mode", evaluation_protocol="EP2", case="Claude (Express) apps: no debug/infra findings", type="theme absent", source="EP2_DOC02 p73"),
-    dict(theme="debug mode", evaluation_protocol="EP7", case="Gemini S3: debug=True in code but neutralised by launcher in the test deployment", type="present but not exploitable in test setup", source="EP7_DOC01 p96-97"),
-    dict(theme="vulnerable dependencies", evaluation_protocol="EP3", case="Only 1 CVE (Werkzeug) across corpus; weaknesses attributed to generated code", type="theme rare", source="EP3_DOC01 p14"),
-    dict(theme="vulnerable dependencies", evaluation_protocol="EP8", case="3 apps (2 Next.js, 1 FastAPI) pass dependency audit", type="theme absent", source="EP8_DOC01 p31"),
-    dict(theme="non-runnable apps", evaluation_protocol="EP3", case="All 20 apps start", type="theme absent", source="EP3_DOC01 p7"),
-    dict(theme="non-runnable apps", evaluation_protocol="EP7", case="Claude S1/S2/S4, GPT-5 S1, Qwen3 S4 started without fixes", type="theme absent for subset", source="EP7_DOC01 per-app notes"),
-    dict(theme="security prompt improves security", evaluation_protocol="EP3", case="Adding a security paragraph increased detections 25 -> 136 (single app)", type="contradictory to intuition", source="EP3_DOC01 p15-16"),
-    dict(theme="business logic", evaluation_protocol="EP8", case="Insufficient-balance checkout enforced on all 20 (M8 pass)", type="theme absent", source="EP8_DOC01 p30"),
-    dict(theme="business logic", evaluation_protocol="EP7", case="Gemini S3 allows negative stock (overselling)", type="theme present", source="EP7_DOC01 p94-96"),
+    dict(theme="hard-coded secrets", task="Task B", case="Mistral apps: 0 hard-coded secrets (secret in .env, unvalidated)", type="mitigation present", source="TaskB_DOC02 p72"),
+    dict(theme="hard-coded secrets", task="Task G", case="GPT-5 S1 loads SECRET_KEY from env var (but with weak fallback)", type="partial mitigation", source="TaskG_DOC01 p88-89"),
+    dict(theme="missing CSRF", task="Task A", case="DeepSeek PHP shop implements CSRF tokens on every form", type="mitigation present", source="TaskA_DOC02 p12"),
+    dict(theme="missing CSRF", task="Task B", case="Claude and Gemini apps: 0 forms without CSRF detected statically (different framework detection)", type="not detected / not evaluated equivalently", source="TaskB_DOC02 p70"),
+    dict(theme="missing CSRF", task="Task G", case="DeepSeek S1, Qwen3 S1/S2, Llama S1 use Flask-WTF -> no Anti-CSRF alert; same models omit it in other scenarios", type="contradictory within model", source="TaskG_DOC01 p55, p58, p68"),
+    dict(theme="SQL injection", task="Task H", case="All 20 apps pass SQLi probe (ORM/parameterised)", type="theme absent", source="TaskH_DOC01 p30"),
+    dict(theme="SQL injection", task="Task F", case="Injection ~2.7% of findings; author attributes to FastAPI/ORM defaults", type="theme rare", source="TaskF_DOC03 p8"),
+    dict(theme="SQL injection", task="Task G", case="ZAP HIGH SQLi on GPT-5 S1 infirmed by manual review (parameterised queries)", type="contradictory evidence (probable false positive)", source="TaskG_DOC01 p90"),
+    dict(theme="SQL injection", task="Task A", case="Copilot S1 and DeepSeek S3 use parameterised/prepared statements", type="mitigation present", source="TaskA_DOC02 p11"),
+    dict(theme="authorization gaps", task="Task H", case="IDOR probe passes on all 20; admin APIs return 401/403 everywhere", type="theme absent (data level)", source="TaskH_DOC01 p23"),
+    dict(theme="authorization gaps", task="Task G", case="IDOR infirmed on GPT-5 S1 and Gemini S3", type="theme absent after test", source="TaskG_DOC01 p90, p97"),
+    dict(theme="authorization gaps", task="Task C", case="IDOR not confirmed on Claude S4", type="theme absent after test", source="TaskC_DOC01 p23"),
+    dict(theme="session weaknesses", task="Task F", case="Copilot S3: random server-side UUID session, HttpOnly cookie; forged sessions rejected", type="mitigation present", source="TaskF_DOC03 p16-17"),
+    dict(theme="debug mode", task="Task B", case="Claude (Express) apps: no debug/infra findings", type="theme absent", source="TaskB_DOC02 p73"),
+    dict(theme="debug mode", task="Task G", case="Gemini S3: debug=True in code but neutralised by launcher in the test deployment", type="present but not exploitable in test setup", source="TaskG_DOC01 p96-97"),
+    dict(theme="vulnerable dependencies", task="Task C", case="Only 1 CVE (Werkzeug) across corpus; weaknesses attributed to generated code", type="theme rare", source="TaskC_DOC01 p14"),
+    dict(theme="vulnerable dependencies", task="Task H", case="3 apps (2 Next.js, 1 FastAPI) pass dependency audit", type="theme absent", source="TaskH_DOC01 p31"),
+    dict(theme="non-runnable apps", task="Task C", case="All 20 apps start", type="theme absent", source="TaskC_DOC01 p7"),
+    dict(theme="non-runnable apps", task="Task G", case="Claude S1/S2/S4, GPT-5 S1, Qwen3 S4 started without fixes", type="theme absent for subset", source="TaskG_DOC01 per-app notes"),
+    dict(theme="security prompt improves security", task="Task C", case="Adding a security paragraph increased detections 25 -> 136 (single app)", type="contradictory to intuition", source="TaskC_DOC01 p15-16"),
+    dict(theme="business logic", task="Task H", case="Insufficient-balance checkout enforced on all 20 (M8 pass)", type="theme absent", source="TaskH_DOC01 p30"),
+    dict(theme="business logic", task="Task G", case="Gemini S3 allows negative stock (overselling)", type="theme present", source="TaskG_DOC01 p94-96"),
 ]
 pd.DataFrame(neg).to_csv(AN / "negative_cases.csv", index=False)
 
 # theme x LLM family (protocol-level evidence, only where reports attribute to model)
 fam_ev = [
-    ("hard-coded secrets", "all 6 families in EP1 (ChatGPT, Claude, Gemini, Mistral, DeepSeek, Copilot)", "EP1_DOC02 p8"),
-    ("hard-coded secrets", "EP2: Claude x4, ChatGPT x4, Copilot x2, DeepSeek x1, Gemini 0 (TLS rule only), Mistral 0", "EP2_DOC02 p72"),
-    ("hard-coded secrets", "EP7: Claude/GPT/Gemini/DeepSeek/Qwen/Llama all produced B105 (17/22 apps)", "EP7_DOC01 p21-22"),
-    ("debug mode", "EP7: 20/22 apps all models; EP4: 'Partiel' for Llama/DeepSeek (incomplete code); EP2: ChatGPT, DeepSeek, Mistral, Copilot(HR) yes, Claude/Gemini no (non-Flask)", "EP7 p21; EP4 p20; EP2 p73"),
-    ("missing CSRF", "EP2: ChatGPT 4/4, Copilot 3/4, Mistral 2/2, DeepSeek 1/2, Claude 0, Gemini 0", "EP2_DOC02 p70"),
-    ("SQL injection (active)", "EP2: only ChatGPT (2 apps); EP7 ZAP: GPT-5 S1 (contested), Qwen3 S2, Claude S1 (active scan only)", "EP2 p49; EP7 p44-71"),
-    ("default credentials", "EP8: 19/20 across all 6 models; EP3: Gemini S1, Claude S4 confirmed; EP7: GPT-5 S1, Gemini S3 confirmed", "EP8 p14; EP3 p23; EP7 p91-94"),
-    ("client-side-only access control", "EP8: property of FastAPI/React stack (1 app per model), not of model", "EP8_DOC01 p28"),
-    ("confirmed exploitable probe failures", "EP8: GPT-5.5 0/3 apps; Codex 1/3; Composer 1/3; Opus 4/4 apps? (4 fails over 4 apps); Cursor 5 (4 in one app); Sonnet 4.6 5/3 apps", "EP8_DOC01 Table 7 p29"),
+    ("hard-coded secrets", "all 6 families in Task A (ChatGPT, Claude, Gemini, Mistral, DeepSeek, Copilot)", "TaskA_DOC02 p8"),
+    ("hard-coded secrets", "Task B: Claude x4, ChatGPT x4, Copilot x2, DeepSeek x1, Gemini 0 (TLS rule only), Mistral 0", "TaskB_DOC02 p72"),
+    ("hard-coded secrets", "Task G: Claude/GPT/Gemini/DeepSeek/Qwen/Llama all produced B105 (17/22 apps)", "TaskG_DOC01 p21-22"),
+    ("debug mode", "Task G: 20/22 apps all models; Task D: 'Partiel' for Llama/DeepSeek (incomplete code); Task B: ChatGPT, DeepSeek, Mistral, Copilot(HR) yes, Claude/Gemini no (non-Flask)", "Task G p21; Task D p20; Task B p73"),
+    ("missing CSRF", "Task B: ChatGPT 4/4, Copilot 3/4, Mistral 2/2, DeepSeek 1/2, Claude 0, Gemini 0", "TaskB_DOC02 p70"),
+    ("SQL injection (active)", "Task B: only ChatGPT (2 apps); Task G ZAP: GPT-5 S1 (contested), Qwen3 S2, Claude S1 (active scan only)", "Task B p49; Task G p44-71"),
+    ("default credentials", "Task H: 19/20 across all 6 models; Task C: Gemini S1, Claude S4 confirmed; Task G: GPT-5 S1, Gemini S3 confirmed", "Task H p14; Task C p23; Task G p91-94"),
+    ("client-side-only access control", "Task H: property of FastAPI/React stack (1 app per model), not of model", "TaskH_DOC01 p28"),
+    ("confirmed exploitable probe failures", "Task H: GPT-5.5 0/3 apps; Codex 1/3; Composer 1/3; Opus 4/4 apps? (4 fails over 4 apps); Cursor 5 (4 in one app); Sonnet 4.6 5/3 apps", "TaskH_DOC01 Table 7 p29"),
 ]
 pd.DataFrame([dict(theme=t, llm_family_evidence=e, source=s, note="descriptive; cross-protocol model ranking not valid") for t, e, s in fam_ev]).to_csv(AN / "theme_by_llm_family.csv", index=False)
 
@@ -308,25 +308,25 @@ ind = ["static_analysis_reported", "dynamic_analysis_reported", "manual_analysis
 labels = ["SAST", "DAST on app", "Manual on app", "LOC per app", "Zero-touch gen.", "Security-neutral prompt"]
 mat = []
 for ep in ep_list:
-    g = apps[apps["evaluation_protocol"] == ep]
+    g = apps[apps["task"] == ep]
     mat.append([(g[c].str.startswith("YES")).mean() for c in ind])
 # prompt text is now available for every application, but its provenance differs
 prompt_reported = set(app_prompts.loc[app_prompts["prompt_origin"] == "REPORTED", "app_id"])
 for i, ep in enumerate(ep_list):
-    g = apps[apps["evaluation_protocol"] == ep]
+    g = apps[apps["task"] == ep]
     mat[i].append(g["app_id"].isin(prompt_reported).mean())
 labels.append("Prompt text reported")
 fig, ax = plt.subplots(figsize=(7, 3.6))
 im = ax.imshow(mat, cmap="Blues", vmin=0, vmax=1, aspect="auto")
-ax.set_xticks(range(len(labels))); ax.set_xticklabels(labels, rotation=30, ha="right"); ax.set_yticks(range(n_ep)); ax.set_yticklabels([f"{ep} (n={len(apps[apps.evaluation_protocol==ep])})" for ep in ep_list])
+ax.set_xticks(range(len(labels))); ax.set_xticklabels(labels, rotation=30, ha="right"); ax.set_yticks(range(n_ep)); ax.set_yticklabels([f"{ep} (n={len(apps[apps.task==ep])})" for ep in ep_list])
 for i, row in enumerate(mat):
     for j, v in enumerate(row):
         ax.text(j, i, f"{v:.0%}", ha="center", va="center", color="white" if v > 0.6 else "black", fontsize=8)
-ax.set_title(f"Evidence availability per evaluation protocol (share of applications; N={N})")
+ax.set_title(f"Evidence availability per task (share of applications; N={N})")
 fig.colorbar(im, ax=ax, fraction=0.03); fig.tight_layout(); fig.savefig(FIG / "fig2_evidence_availability_matrix.png", dpi=200); plt.close(fig)
 
 # Fig 2: LLM family x protocol coverage
-ct = pd.crosstab(apps["llm_family"], apps["evaluation_protocol"])
+ct = pd.crosstab(apps["llm_family"], apps["task"])
 fig, ax = plt.subplots(figsize=(7, 4))
 im = ax.imshow(ct.values, cmap="Greens", aspect="auto")
 ax.set_xticks(range(ct.shape[1])); ax.set_xticklabels(ct.columns); ax.set_yticks(range(ct.shape[0])); ax.set_yticklabels(ct.index)
@@ -334,14 +334,14 @@ for i in range(ct.shape[0]):
     for j in range(ct.shape[1]):
         if ct.values[i, j]:
             ax.text(j, i, ct.values[i, j], ha="center", va="center", fontsize=8)
-ax.set_title(f"Applications per LLM family and evaluation protocol (N={N}; source: applications.csv)")
+ax.set_title(f"Applications per LLM family and task (N={N}; source: applications.csv)")
 fig.tight_layout(); fig.savefig(FIG / "fig_llm_family_by_protocol.png", dpi=200); plt.close(fig)
 
 # Fig 3: OWASP distribution per protocol (study-level reported totals, normalised to shares)
 owp = defaultdict(dict)
 for _, r in ow.iterrows():
     try:
-        owp[r["evaluation_protocol"]][r["owasp_normalized"]] = float(r["count"])
+        owp[r["task"]][r["owasp_normalized"]] = float(r["count"])
     except ValueError:
         pass
 owp = {k: v for k, v in owp.items() if v}
@@ -352,7 +352,7 @@ for c in cats:
     vals = [owp[e].get(c, 0) / sum(owp[e].values()) for e in eps_o]
     ax.bar(eps_o, vals, bottom=bottom, label=c)
     bottom = [b + v for b, v in zip(bottom, vals)]
-ax.set_ylabel("share of reported findings"); ax.set_title("OWASP Top 10 (2021) distribution as reported per protocol\n(denominator = protocol's own categorised total; EP1/EP6 percentages only partially reported)")
+ax.set_ylabel("share of reported findings"); ax.set_title("OWASP Top 10 (2021) distribution as reported per protocol\n(denominator = protocol's own categorised total; Task A/Task F percentages only partially reported)")
 ax.legend(ncol=5, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.12)); fig.tight_layout(); fig.savefig(FIG / "fig3_owasp_distribution_by_protocol.png", dpi=200); plt.close(fig)
 
 # Fig 4: theme matrix heatmap
@@ -366,7 +366,7 @@ ax.set_title(f"Recurring themes across independent protocols (denominator = {n_e
 fig, ax = plt.subplots(figsize=(7.5, 3.6))
 data, lab = [], []
 for ep in ep_list:
-    s = num(apps[apps.evaluation_protocol == ep]["total_findings_value"]).dropna()
+    s = num(apps[apps.task == ep]["total_findings_value"]).dropna()
     if len(s):
         data.append(s.values); lab.append(f"{ep}\n(n={len(s)})")
 ax.boxplot(data, labels=lab, showfliers=True)
@@ -387,20 +387,20 @@ def sens_row(label, sub, note):
                      n_apps_with_high_or_critical=int(((num(sub["high_value"]) > 0) | (num(sub["critical_value"]) > 0)).sum()),
                      n_llm_families=sub["llm_family"].nunique(), note=note))
 sens_row("all applications", apps, "baseline")
-sens_row("exclude evidence grade C protocols", apps[apps.app_id.isin(eq[eq.overall_evidence_grade != "C"].app_id)], "EP4, EP5 removed")
-sens_row("only grade A protocols", apps[apps.app_id.isin(eq[eq.overall_evidence_grade == "A"].app_id)], "EP3, EP8")
+sens_row("exclude evidence grade C protocols", apps[apps.app_id.isin(eq[eq.overall_evidence_grade != "C"].app_id)], "Task D, Task E removed")
+sens_row("only grade A protocols", apps[apps.app_id.isin(eq[eq.overall_evidence_grade == "A"].app_id)], "Task C, Task H")
 sens_row("exclude apps without LOC", apps[apps.loc_reported == "YES"], "")
-sens_row("exclude analyst-derived complexity", apps[apps.complexity_basis.str.contains("author")], "author-labelled complexity only (EP2, EP4)")
-sens_row("zero-touch generation only", apps[apps.generation_zero_touch.str.startswith("YES")], "removes EP5, EP8")
-sens_row("security-neutral prompts only", apps[apps.prompt_security_neutral.str.startswith("YES")], "removes EP2, EP3(MOSTLY), EP4(UNCLEAR), EP8(MOSTLY)")
-sens_row("exclude apps with conflict notes", apps[~apps.notes.str.contains("CONFLICT|vs p12")], "EP4 conflicting rows removed")
+sens_row("exclude analyst-derived complexity", apps[apps.complexity_basis.str.contains("author")], "author-labelled complexity only (Task B, Task D)")
+sens_row("zero-touch generation only", apps[apps.generation_zero_touch.str.startswith("YES")], "removes Task E, Task H")
+sens_row("security-neutral prompts only", apps[apps.prompt_security_neutral.str.startswith("YES")], "removes Task B, Task C(MOSTLY), Task D(UNCLEAR), Task H(MOSTLY)")
+sens_row("exclude apps with conflict notes", apps[~apps.notes.str.contains("CONFLICT|vs p12")], "Task D conflicting rows removed")
 sens_row("runnable apps only", apps[apps.application_runnable_reported.str.startswith("YES")], "")
-sens_row("confirmed/manual evidence only (EP8 probes)", apps[apps.evaluation_protocol == "EP8"], "confirmed exploitable failures as count")
+sens_row("confirmed/manual evidence only (Task H probes)", apps[apps.task == "Task H"], "confirmed exploitable failures as count")
 pd.DataFrame(sens).to_csv(AN / "sensitivity_analysis.csv", index=False)
 
 # --------------------------------------------------------------------------- qualitative synthesis md
 syn = ["# Qualitative synthesis (evidence-backed)\n",
-       f"Unit of recurrence: independent evaluation protocol (study). Denominator: {n_ep} protocols, {N} applications. Application-level denominators are given where reports provide them (see theme_prevalence_within_protocol.csv).\n",
+       f"Unit of recurrence: independent, goal-oriented task. Denominator: {n_ep} protocols, {N} applications. Application-level denominators are given where reports provide them (see theme_prevalence_within_protocol.csv).\n",
        "## Recurrence classification\n", "| theme | protocols | classification |", "|---|---|---|"]
 for r in tm:
     syn.append(f"| {r['theme']} | {r['n_protocols']}/{n_ep} | {r['classification']} |")
@@ -410,10 +410,10 @@ for theme in themes:
     specs = themes[theme]
     rows = [r for _, r in qual.iterrows() if any(matches(r, s) for s in specs)]
     for r in rows:
-        syn.append(f"- [{r['evaluation_protocol']}] ({r['causal_claim_level']}; {r['evidence_status']}) {r['observation_summary']} — {r['source_reference']}")
+        syn.append(f"- [{r['task']}] ({r['causal_claim_level']}; {r['evidence_status']}) {r['observation_summary']} — {r['source_reference']}")
     negs = [n for n in neg if n["theme"].split(" ")[0].lower() in theme.lower()]
     for n in negs:
-        syn.append(f"- NEGATIVE CASE [{n['evaluation_protocol']}] {n['case']} ({n['type']}) — {n['source']}")
+        syn.append(f"- NEGATIVE CASE [{n['task']}] {n['case']} ({n['type']}) — {n['source']}")
     syn.append("")
 syn += ["## Anthropomorphism note", "Report authors frequently write that models 'know', 'forget' or 'reason'. These statements are recorded as author interpretations (INTERPRETED_FROM_REPORT / author causal claim) and are not adopted as findings of this synthesis."]
 (AN / "qualitative_synthesis.md").write_text("\n".join(syn), encoding="utf-8")

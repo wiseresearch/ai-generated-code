@@ -1,11 +1,11 @@
 analysis,n_apps,n_with_total,median_total,n_apps_with_high_or_critical,n_llm_families,note
 all applications,166,141,10.0,43,13,baseline
-exclude evidence grade C protocols,129,104,11.5,43,11,"EP4, EP5 removed"
-only grade A protocols,40,40,3.5,15,6,"EP3, EP8"
+exclude evidence grade C protocols,129,104,11.5,43,11,"Task D, Task E removed"
+only grade A protocols,40,40,3.5,15,6,"Task C, Task H"
 exclude apps without LOC,61,60,22.0,26,9,
-exclude analyst-derived complexity,62,62,21.5,25,8,"author-labelled complexity only (EP2, EP4)"
-zero-touch generation only,129,104,17.0,43,11,"removes EP5, EP8"
-security-neutral prompts only,86,61,10.0,26,10,"removes EP2, EP3(MOSTLY), EP4(UNCLEAR), EP8(MOSTLY)"
-exclude apps with conflict notes,159,134,10.0,43,12,EP4 conflicting rows removed
+exclude analyst-derived complexity,62,62,21.5,25,8,"author-labelled complexity only (Task B, Task D)"
+zero-touch generation only,129,104,17.0,43,11,"removes Task E, Task H"
+security-neutral prompts only,86,61,10.0,26,10,"removes Task B, Task C(MOSTLY), Task D(UNCLEAR), Task H(MOSTLY)"
+exclude apps with conflict notes,159,134,10.0,43,12,Task D conflicting rows removed
 runnable apps only,147,131,11.0,43,13,
-confirmed/manual evidence only (EP8 probes),20,20,0.0,0,4,confirmed exploitable failures as count
+confirmed/manual evidence only (Task H probes),20,20,0.0,0,4,confirmed exploitable failures as count

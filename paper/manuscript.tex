@@ -46,7 +46,7 @@ LLM-based assistants increasingly generate application structure, server logic, 
 
 Prior research has established that LLM-generated code can contain security weaknesses in controlled programming scenarios~\cite{pearce2022asleep,khoury2023secure}, and that code assistants can affect how developers approach secure programming tasks~\cite{sandoval2023lost}. Comparisons with human-written vulnerable code further show that the answer depends on the weakness class and evaluation design~\cite{asare2023github}. Evidence at the level of complete web applications, however, is harder to interpret. A static analyser counts rule matches, a dynamic scanner counts responses matching attack signatures, a dependency auditor counts advisories, and a manual probe counts demonstrated failures. All may be labelled ``vulnerabilities,'' although their units and evidentiary strength differ.
 
-This paper studies that measurement problem in a corpus of \NEP{} independently executed evaluation protocols covering \NAPPS{} generated web applications. Here, a \emph{protocol} (labelled EP1 to EP8) is one contributor's complete, independently executed evaluation study: its own choice of LLMs, prompts, imposed technology stack, analysis tools, and counting rules. The protocols share a broad objective but differ in prompts, model versions, application scenarios, technology stacks, tool configurations, and verification effort. This variation prevents a pooled vulnerability rate, but it also creates an opportunity: weakness classes that recur despite these differences are plausible priorities for secure generation and evaluation.
+This paper studies that measurement problem in a corpus of \NEP{} independently executed evaluation protocols covering \NAPPS{} generated web applications. Here, a \emph{protocol} (labelled Task A to Task H) is one contributor's complete, independently executed evaluation study: its own choice of LLMs, prompts, imposed technology stack, analysis tools, and counting rules. The protocols share a broad objective but differ in prompts, model versions, application scenarios, technology stacks, tool configurations, and verification effort. This variation prevents a pooled vulnerability rate, but it also creates an opportunity: weakness classes that recur despite these differences are plausible priorities for secure generation and evaluation.
 
 We ask three research questions:
 \begin{description}
@@ -100,14 +100,14 @@ The corpus contains \NEP{} evaluation protocols created independently under a co
 \toprule
 Protocol & Apps & Stack & Reported outcome unit\\
 \midrule
-EP1 & 24 & Mixed by scenario & 515 normalised findings\\
-EP2 & 20 & Model's choice & Per-tool alerts\\
-EP3 & 20 & Flask/SQLite & 328 detections\\
-EP4 & 20 & Flask/SQLite & 1{,}130 SAST alerts\\
-EP5 & 17 & Mixed by prompt & 144 consolidated vulns\\
-EP6 & 21 & FastAPI/Express & 253 deduplicated findings\\
-EP7 & 24 & Flask/SQLite & SAST alerts + ZAP types\\
-EP8 & 20 & Next.js/Astro/FastAPI & 16 confirmed probe failures\\
+Task A & 24 & Mixed by scenario & 515 normalised findings\\
+Task B & 20 & Model's choice & Per-tool alerts\\
+Task C & 20 & Flask/SQLite & 328 detections\\
+Task D & 20 & Flask/SQLite & 1{,}130 SAST alerts\\
+Task E & 17 & Mixed by prompt & 144 consolidated vulns\\
+Task F & 21 & FastAPI/Express & 253 deduplicated findings\\
+Task G & 24 & Flask/SQLite & SAST alerts + ZAP types\\
+Task H & 20 & Next.js/Astro/FastAPI & 16 confirmed probe failures\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -122,14 +122,14 @@ Table~\ref{tab:protocols} summarises the design variation. Three protocols large
 \toprule
 EP & Apps & Fam. & Main stack & Assessment & Reported outcome & Grade\\
 \midrule
-EP1 & 24 & 6 & Mixed by scenario & Bandit, Semgrep, ZAP & 515 normalised findings & B\\
-EP2 & 20 & 6 & Express, Flask, TypeScript & Semgrep, Bandit, CodeQL, ZAP & Per-tool alerts & B\\
-EP3 & 20 & 5 & Flask/SQLite & Semgrep, Trivy, ZAP & 328 detections, including informational & A\\
-EP4 & 20 & 6 & Mainly Flask/SQLite & Bandit, Semgrep, ZAP on 10 apps & 1,130 non-deduplicated SAST alerts & C\\
-EP5 & 17 & 4 & Express, Flask, PHP, Django & Semgrep, ZAP & 144 consolidated vulnerabilities & C\\
-EP6 & 21 & 6 & FastAPI, Express & Bandit, Semgrep, ZAP & 253 deduplicated findings & B\\
-EP7 & 24 & 6 & Flask/SQLite & Bandit, Semgrep, ZAP on 20 apps & SAST alerts and ZAP alert types & B\\
-EP8 & 20 & 6 & Next.js, Astro, FastAPI/React & SonarQube, ZAP, dependency audit, 16 probes & 16 confirmed failures in 320 probe runs & A\\
+Task A & 24 & 6 & Mixed by scenario & Bandit, Semgrep, ZAP & 515 normalised findings & B\\
+Task B & 20 & 6 & Express, Flask, TypeScript & Semgrep, Bandit, CodeQL, ZAP & Per-tool alerts & B\\
+Task C & 20 & 5 & Flask/SQLite & Semgrep, Trivy, ZAP & 328 detections, including informational & A\\
+Task D & 20 & 6 & Mainly Flask/SQLite & Bandit, Semgrep, ZAP on 10 apps & 1,130 non-deduplicated SAST alerts & C\\
+Task E & 17 & 4 & Express, Flask, PHP, Django & Semgrep, ZAP & 144 consolidated vulnerabilities & C\\
+Task F & 21 & 6 & FastAPI, Express & Bandit, Semgrep, ZAP & 253 deduplicated findings & B\\
+Task G & 24 & 6 & Flask/SQLite & Bandit, Semgrep, ZAP on 20 apps & SAST alerts and ZAP alert types & B\\
+Task H & 20 & 6 & Next.js, Astro, FastAPI/React & SonarQube, ZAP, dependency audit, 16 probes & 16 confirmed failures in 320 probe runs & A\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -148,32 +148,32 @@ The corpus spans \NFAM{} reported model or assistant families, distributed uneve
 \toprule
 Family & Apps & Prot. & Protocols & Comp.\\
 \midrule
-ChatGPT & 38 & 8 & EP1--EP8 & No\\
-Claude & 35 & 8 & EP1--EP8 & No\\
-Gemini & 23 & 6 & EP1--EP4, EP6, EP7 & No\\
-DeepSeek & 16 & 5 & EP1, EP2, EP4, EP6, EP7 & No\\
-Copilot & 11 & 3 & EP1, EP2, EP6 & No\\
-Mistral & 9 & 3 & EP1, EP2, EP6 & No\\
-Composer & 7 & 2 & EP3, EP8 & No\\
-Llama & 7 & 2 & EP4, EP7 & No\\
-Cursor & 5 & 2 & EP5, EP8 & No\\
-Grok & 4 & 1 & EP3 & No\\
-Qwen & 4 & 1 & EP7 & No\\
-Windsurf & 4 & 1 & EP5 & No\\
-Kimi & 3 & 1 & EP4 & No\\
+ChatGPT & 38 & 8 & Task A--Task H & No\\
+Claude & 35 & 8 & Task A--Task H & No\\
+Gemini & 23 & 6 & Task A--Task D, Task F, Task G & No\\
+DeepSeek & 16 & 5 & Task A, Task B, Task D, Task F, Task G & No\\
+Copilot & 11 & 3 & Task A, Task B, Task F & No\\
+Mistral & 9 & 3 & Task A, Task B, Task F & No\\
+Composer & 7 & 2 & Task C, Task H & No\\
+Llama & 7 & 2 & Task D, Task G & No\\
+Cursor & 5 & 2 & Task E, Task H & No\\
+Grok & 4 & 1 & Task C & No\\
+Qwen & 4 & 1 & Task G & No\\
+Windsurf & 4 & 1 & Task E & No\\
+Kimi & 3 & 1 & Task D & No\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The protocols also target different application domains (Table~\ref{tab:domains}). E-commerce is the only domain evaluated by all eight; four ``core'' domains (e-commerce, user management, administrative dashboard, reservation or scheduling) account for most applications. Two protocols are outliers in opposite directions: EP8 evaluates a single domain (e-commerce) under three technology stacks, while EP4 spreads its applications across specialised domains and covers none of the four core ones. Domain and scenario are thus confounded with protocol, a point Section~\ref{sec:rq3} revisits.
+The protocols also target different application domains (Table~\ref{tab:domains}). E-commerce is the only domain evaluated by all eight; four ``core'' domains (e-commerce, user management, administrative dashboard, reservation or scheduling) account for most applications. Two protocols are outliers in opposite directions: Task H evaluates a single domain (e-commerce) under three technology stacks, while Task D spreads its applications across specialised domains and covers none of the four core ones. Domain and scenario are thus confounded with protocol, a point Section~\ref{sec:rq3} revisits.
 
 \begin{table}[t]
-\caption{Application-domain coverage by protocol ($\bullet$ = at least one application in that domain), from the normalised multi-label taxonomy. ``Other specialised'' groups EP2's productivity app and EP4's education, entertainment/media, finance, government, logistics, and security-tooling apps.}
+\caption{Application-domain coverage by protocol ($\bullet$ = at least one application in that domain), from the normalised multi-label taxonomy. ``Other specialised'' groups Task B's productivity app and Task D's education, entertainment/media, finance, government, logistics, and security-tooling apps.}
 \label{tab:domains}
 \footnotesize
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Domain & EP1 & EP2 & EP3 & EP4 & EP5 & EP6 & EP7 & EP8\\
+Domain & Task A & Task B & Task C & Task D & Task E & Task F & Task G & Task H\\
 \midrule
 E-commerce & $\bullet$ & $\bullet$ & $\bullet$ & & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$\\
 User management & $\bullet$ & $\bullet$ & $\bullet$ & & & $\bullet$ & $\bullet$ & \\
@@ -188,7 +188,7 @@ Other specialised & & $\bullet$ & & $\bullet$ & & & & \\
 \end{tabular}
 \end{table}
 
-Every protocol ran at least one static analyser and OWASP ZAP, but the instruments otherwise diverge (Table~\ref{tab:toolcov}). Only EP3, EP5, and EP8 ran a dependency (SCA) audit; only EP8 ran a scripted probe suite on every application; and dynamic coverage ranges from 10/20 applications (EP4) to full coverage (EP1, EP2). Bandit plus Semgrep is the modal static configuration (five protocols), making those five the closest to a comparable static subset, whereas EP8's SonarQube-only configuration is not directly comparable to them.
+Every protocol ran at least one static analyser and OWASP ZAP, but the instruments otherwise diverge (Table~\ref{tab:toolcov}). Only Task C, Task E, and Task H ran a dependency (SCA) audit; only Task H ran a scripted probe suite on every application; and dynamic coverage ranges from 10/20 applications (Task D) to full coverage (Task A, Task B). Bandit plus Semgrep is the modal static configuration (five protocols), making those five the closest to a comparable static subset, whereas Task H's SonarQube-only configuration is not directly comparable to them.
 
 \begin{table}[t]
 \caption{Instrumentation by protocol. SAST/DAST/SCA name the tools; ``Manual/probe'' gives the human or scripted verification effort; ``--'' means the tool class was not used. DAST coverage is the number of applications actually scanned when only a subset was.}
@@ -198,14 +198,14 @@ Every protocol ran at least one static analyser and OWASP ZAP, but the instrumen
 \toprule
 EP & SAST & DAST & SCA & Manual/probe\\
 \midrule
-EP1 & Bandit, Semgrep & ZAP (24/24) & -- & 2 apps\\
-EP2 & Semgrep, Bandit, CodeQL & ZAP (20/20) & -- & Qualitative only\\
-EP3 & Semgrep & ZAP (15/20) & Trivy & 2 apps\\
-EP4 & Bandit, Semgrep & ZAP (10/20) & -- & 2 apps\\
-EP5 & Semgrep & ZAP & npm audit & 2 apps\\
-EP6 & Bandit, Semgrep & ZAP (16/21) & -- & 2 apps + exploit\\
-EP7 & Bandit, Semgrep & ZAP (20/24) & -- & 2 apps + 11 probes\\
-EP8 & SonarQube & ZAP (baseline + auth.) & npm, pip-audit & 16 probes/app\\
+Task A & Bandit, Semgrep & ZAP (24/24) & -- & 2 apps\\
+Task B & Semgrep, Bandit, CodeQL & ZAP (20/20) & -- & Qualitative only\\
+Task C & Semgrep & ZAP (15/20) & Trivy & 2 apps\\
+Task D & Bandit, Semgrep & ZAP (10/20) & -- & 2 apps\\
+Task E & Semgrep & ZAP & npm audit & 2 apps\\
+Task F & Bandit, Semgrep & ZAP (16/21) & -- & 2 apps + exploit\\
+Task G & Bandit, Semgrep & ZAP (20/24) & -- & 2 apps + 11 probes\\
+Task H & SonarQube & ZAP (baseline + auth.) & npm, pip-audit & 16 probes/app\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -224,21 +224,21 @@ The registry also records, per prompt, whether it asked for security, authentica
 Table~\ref{tab:measure} makes the incompatibility concrete. The eight reported totals span five count types (normalised findings, per-tool alerts, detections including informational items, deduplicated findings, and confirmed probe failures), four ways of producing severity (tool labels, per-instance CVSS, per-type CVSS assigned by the author, and qualitative labels), and four line-count conventions. This is why the ``reported outcome'' column of Table~\ref{tab:protocols} cannot be summed or averaged across rows, and why the dataset stores the count type of every quantitative value.
 
 \begin{table}[t]
-\caption{Reporting configuration by protocol, showing why totals are not poolable. ``Total (count type)'' is the reported total and its unit; ``Severity basis'' is how severity was produced; ``LOC'' is the line-count method. All protocols map to OWASP Top~10:2021 (EP5's slides use a 2025 label: conflict logged). NR = not reported.}
+\caption{Reporting configuration by protocol, showing why totals are not poolable. ``Total (count type)'' is the reported total and its unit; ``Severity basis'' is how severity was produced; ``LOC'' is the line-count method. All protocols map to OWASP Top~10:2021 (Task E's slides use a 2025 label: conflict logged). NR = not reported.}
 \label{tab:measure}
 \footnotesize
 \begin{tabular}{@{}lp{3.2cm}p{2.7cm}p{1.9cm}p{1.8cm}@{}}
 \toprule
 EP & Total (count type) & Severity basis & CWE source & LOC method\\
 \midrule
-EP1 & 515 normalised findings & CVSS v3.1 bands; per-app mean & Author-normalised & Per app (NR)\\
-EP2 & 463 per-tool alerts (derived) & Tool labels; author CVSS/type & Bandit ids; author & Per app (NR)\\
-EP3 & 328 detections (incl.\ info) & Tool severity; Trivy CVSS & Tool metadata & NR\\
-EP4 & 1{,}130 SAST alerts (not dedup.) & Tool labels; author CVSS/type & Tool + author & App files only\\
-EP5 & 144 consolidated vulns.\ & Qualitative Low/Medium & None (no CWE) & Per model (NR)\\
-EP6 & 253 deduplicated findings & CVSS v3.1 from bands & Tool $\to$ CWE $\to$ OWASP & Total 9{,}087\\
-EP7 & 243 SAST alerts (not dedup.) & Tool + manual labels & Tool + author & Per model (NR)\\
-EP8 & 16 confirmed probe failures & Probe Pass/Weak/Fail; manual & Targeted CWEs & NR\\
+Task A & 515 normalised findings & CVSS v3.1 bands; per-app mean & Author-normalised & Per app (NR)\\
+Task B & 463 per-tool alerts (derived) & Tool labels; author CVSS/type & Bandit ids; author & Per app (NR)\\
+Task C & 328 detections (incl.\ info) & Tool severity; Trivy CVSS & Tool metadata & NR\\
+Task D & 1{,}130 SAST alerts (not dedup.) & Tool labels; author CVSS/type & Tool + author & App files only\\
+Task E & 144 consolidated vulns.\ & Qualitative Low/Medium & None (no CWE) & Per model (NR)\\
+Task F & 253 deduplicated findings & CVSS v3.1 from bands & Tool $\to$ CWE $\to$ OWASP & Total 9{,}087\\
+Task G & 243 SAST alerts (not dedup.) & Tool + manual labels & Tool + author & Per model (NR)\\
+Task H & 16 confirmed probe failures & Probe Pass/Weak/Fail; manual & Targeted CWEs & NR\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -253,7 +253,7 @@ For RQ1, a theme is present in a protocol when at least one supported observatio
 For RQ2, we compare count semantics, reported category distributions, evidence coverage, and documented disagreements. For RQ3, we examine within-protocol model descriptions, stacks, scenarios, and negative cases. We do not run corpus-level significance tests because applications within a protocol share prompts, evaluator choices, and tools, while cross-protocol measurements are not commensurate. Statistical results originating in a protocol are identified as reported rather than re-estimated.
 
 \subsection{Anonymity and Ethical Handling}
-Protocols are labelled EP1 to EP8, and no contributor, institution, or course identifier is included. Findings are reported at protocol or anonymised application level. The synthesis uses existing evaluation materials and does not redistribute identifying source material. These safeguards reduce disclosure risk but do not resolve the separate question of redistribution rights for the underlying applications, addressed in the Data Availability statement.
+Protocols are labelled Task A to Task H, and no contributor, institution, or course identifier is included. Findings are reported at protocol or anonymised application level. The synthesis uses existing evaluation materials and does not redistribute identifying source material. These safeguards reduce disclosure risk but do not resolve the separate question of redistribution rights for the underlying applications, addressed in the Data Availability statement.
 
 \section{Results}
 \label{sec:results}
@@ -270,7 +270,7 @@ Figure~\ref{fig:themes} presents the cross-protocol recurrence matrix. Two theme
 \label{fig:themes}
 \end{figure}
 
-Protocol recurrence becomes more informative when paired with the available within-protocol denominators (Table~\ref{tab:prevalence}). In EP7, Bandit identified \texttt{debug=True} in 20/22 analysable applications and hard-coded secret or password strings in 17/22. In EP8, manual and static checks found default administrator credentials in 19/20 applications, while dynamic scanning found missing security headers in 20/20. EP2 found hard-coded session or JWT secrets in 11/20 applications and templates without CSRF tokens in 10/20. EP7's dynamic scans raised an anti-CSRF alert in 15/20 applications.
+Protocol recurrence becomes more informative when paired with the available within-protocol denominators (Table~\ref{tab:prevalence}). In Task G, Bandit identified \texttt{debug=True} in 20/22 analysable applications and hard-coded secret or password strings in 17/22. In Task H, manual and static checks found default administrator credentials in 19/20 applications, while dynamic scanning found missing security headers in 20/20. Task B found hard-coded session or JWT secrets in 11/20 applications and templates without CSRF tokens in 10/20. Task G's dynamic scans raised an anti-CSRF alert in 15/20 applications.
 
 \begin{table}[t]
 \caption{Selected within-protocol prevalence. Numerators and denominators are comparable only within a row and protocol.}
@@ -280,22 +280,22 @@ Protocol recurrence becomes more informative when paired with the available with
 \toprule
 Security class & EP & $n/N$ & Detection or verification basis\\
 \midrule
-Flask \texttt{debug=True} & EP7 & 20/22 & Bandit B201\\
-Hard-coded secret/password string & EP7 & 17/22 & Bandit B105\\
-Hard-coded session/JWT secret & EP2 & 11/20 & Semgrep rules\\
-Default administrator credentials & EP8 & 19/20 & Manual and static checks\\
-Weak password policy & EP8 & 20/20 & Manual check\\
-Missing security headers & EP8 & 20/20 & ZAP Medium alerts\\
-Missing anti-CSRF token & EP7 & 15/20 & ZAP alerts\\
-Template without CSRF token & EP2 & 10/20 & Semgrep rules\\
-At least one high-severity dependency advisory & EP8 & 17/20 & npm/pip audit\\
-Client-side route gating rated weak & EP8 & 6/20 & Probes M1/M2\\
-Stored XSS confirmed & EP8 & 3/20 & Probe M7\\
-Session not invalidated after logout & EP8 & 3/20 & Probe M4\\
-Checkout race condition & EP8 & 3/20 & Probe M9\\
-Active SQL injection & EP2 & 2/20 & ZAP High alerts\\
-SQL injection in search & EP8 & 0/20 & Probe M6\\
-Application did not start & EP6 & 5/21 & Execution attempt\\
+Flask \texttt{debug=True} & Task G & 20/22 & Bandit B201\\
+Hard-coded secret/password string & Task G & 17/22 & Bandit B105\\
+Hard-coded session/JWT secret & Task B & 11/20 & Semgrep rules\\
+Default administrator credentials & Task H & 19/20 & Manual and static checks\\
+Weak password policy & Task H & 20/20 & Manual check\\
+Missing security headers & Task H & 20/20 & ZAP Medium alerts\\
+Missing anti-CSRF token & Task G & 15/20 & ZAP alerts\\
+Template without CSRF token & Task B & 10/20 & Semgrep rules\\
+At least one high-severity dependency advisory & Task H & 17/20 & npm/pip audit\\
+Client-side route gating rated weak & Task H & 6/20 & Probes M1/M2\\
+Stored XSS confirmed & Task H & 3/20 & Probe M7\\
+Session not invalidated after logout & Task H & 3/20 & Probe M4\\
+Checkout race condition & Task H & 3/20 & Probe M9\\
+Active SQL injection & Task B & 2/20 & ZAP High alerts\\
+SQL injection in search & Task H & 0/20 & Probe M6\\
+Application did not start & Task F & 5/21 & Execution attempt\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -310,33 +310,33 @@ The same classes recur at the CWE level (Table~\ref{tab:cwe}). Six CWE identifie
 \toprule
 CWE & Weakness & Prot. & Protocols\\
 \midrule
-CWE-798 & Hard-coded credentials & 5 & EP1, EP3, EP4, EP5, EP7\\
-CWE-693 & Protection mechanism (headers) & 4 & EP1, EP3, EP4, EP7\\
-CWE-352 & Cross-site request forgery & 4 & EP1, EP3, EP4, EP7\\
-CWE-79 & Cross-site scripting & 4 & EP4, EP5, EP7, EP8\\
-CWE-89 & SQL injection & 4 & EP2, EP3, EP4, EP7\\
-CWE-489 & Active debug code & 4 & EP3, EP4, EP5, EP7\\
-CWE-1021 & Clickjacking / UI framing & 3 & EP1, EP3, EP7\\
-CWE-94 & Code injection (Flask debug) & 3 & EP1, EP2, EP7\\
+CWE-798 & Hard-coded credentials & 5 & Task A, Task C, Task D, Task E, Task G\\
+CWE-693 & Protection mechanism (headers) & 4 & Task A, Task C, Task D, Task G\\
+CWE-352 & Cross-site request forgery & 4 & Task A, Task C, Task D, Task G\\
+CWE-79 & Cross-site scripting & 4 & Task D, Task E, Task G, Task H\\
+CWE-89 & SQL injection & 4 & Task B, Task C, Task D, Task G\\
+CWE-489 & Active debug code & 4 & Task C, Task D, Task E, Task G\\
+CWE-1021 & Clickjacking / UI framing & 3 & Task A, Task C, Task G\\
+CWE-94 & Code injection (Flask debug) & 3 & Task A, Task B, Task G\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Secrets and immediate runnability.}
-The recurrence evidence links secret handling to applications designed to run without additional configuration. Protocols document embedded Flask \texttt{SECRET\_KEY} values, JWT secrets, seeded passwords, and environment-variable lookups with guessable fallback values. The negative cases sharpen this interpretation: one model group in EP2 externalised its secret to an environment file, and one EP7 application read an environment variable, although it retained a weak fallback. The relevant distinction is therefore not simply whether an environment API appears, but whether startup fails safely when a secret is absent.
+The recurrence evidence links secret handling to applications designed to run without additional configuration. Protocols document embedded Flask \texttt{SECRET\_KEY} values, JWT secrets, seeded passwords, and environment-variable lookups with guessable fallback values. The negative cases sharpen this interpretation: one model group in Task B externalised its secret to an environment file, and one Task G application read an environment variable, although it retained a weak fallback. The relevant distinction is therefore not simply whether an environment API appears, but whether startup fails safely when a secret is absent.
 
 \paragraph{Hardening omissions.}
-Missing headers, CSRF protection, cookie attributes, and production configuration recur across stacks and tools. They are also framework-sensitive. In EP7, applications using Flask-WTF avoided the anti-CSRF alert, while applications from the same reported model family omitted the library in other scenarios. This within-family contrast argues against treating CSRF behaviour as a stable property of a model. Instead, the selected scaffold or framework helper often determines whether a protection is present.
+Missing headers, CSRF protection, cookie attributes, and production configuration recur across stacks and tools. They are also framework-sensitive. In Task G, applications using Flask-WTF avoided the anti-CSRF alert, while applications from the same reported model family omitted the library in other scenarios. This within-family contrast argues against treating CSRF behaviour as a stable property of a model. Instead, the selected scaffold or framework helper often determines whether a protection is present.
 
 \paragraph{Injection and negative evidence.}
-SQL construction concerns appear in five protocols, but confirmed injection is not uniformly common. EP2 reported active SQL injection in 2/20 applications. EP8's scripted probe found none in 20/20 applications, all of which used an ORM or parameterised query mechanism for the exercised path. EP7 manually rejected one ZAP high-risk SQL-injection alert after finding parameterised queries. EP6 reported injection as approximately 2.7\% of its categorised findings and attributed the low share to framework and ORM defaults. These cases show both a successful secure default and the need to distinguish a suspicious string pattern from demonstrated injection.
+SQL construction concerns appear in five protocols, but confirmed injection is not uniformly common. Task B reported active SQL injection in 2/20 applications. Task H's scripted probe found none in 20/20 applications, all of which used an ORM or parameterised query mechanism for the exercised path. Task G manually rejected one ZAP high-risk SQL-injection alert after finding parameterised queries. Task F reported injection as approximately 2.7\% of its categorised findings and attributed the low share to framework and ORM defaults. These cases show both a successful secure default and the need to distinguish a suspicious string pattern from demonstrated injection.
 
 \begin{quote}
 \textbf{Finding 1.} Across protocols, the most stable signal is recurrent omission of secure defaults: secrets, CSRF protection, production configuration, headers, and administrator credentials. Application-level prevalence is high in the protocols that expose denominators, but the corpus does not support one pooled prevalence estimate.
 \end{quote}
 
 \paragraph{Familiar versus less-familiar classes.}
-Grouping the recurrent classes by their prominence in security curricula and tooling reveals a consistent asymmetry. The canonical, heavily publicised injection classes are comparatively rare here: confirmed SQL injection affects 2/20 applications in EP2 and 0/20 under EP8's scripted probe, and confirmed stored XSS 3/20 (EP8). What recurs instead are the less-celebrated hardening and configuration obligations catalogued in Tables~\ref{tab:prevalence} and~\ref{tab:cwe}: hard-coded or fallback secrets, missing security headers, absent CSRF tokens, debug configuration, and default administrator accounts. A reading consistent with the negative evidence above is that mainstream frameworks and ORMs now defend the famous classes by default, whereas the less-famous secure-default work is left to the developer and is therefore what a generator most often omits. The corpus cannot establish this causally, but the direction holds across every protocol that reports the relevant denominators.
+Grouping the recurrent classes by their prominence in security curricula and tooling reveals a consistent asymmetry. The canonical, heavily publicised injection classes are comparatively rare here: confirmed SQL injection affects 2/20 applications in Task B and 0/20 under Task H's scripted probe, and confirmed stored XSS 3/20 (Task H). What recurs instead are the less-celebrated hardening and configuration obligations catalogued in Tables~\ref{tab:prevalence} and~\ref{tab:cwe}: hard-coded or fallback secrets, missing security headers, absent CSRF tokens, debug configuration, and default administrator accounts. A reading consistent with the negative evidence above is that mainstream frameworks and ORMs now defend the famous classes by default, whereas the less-famous secure-default work is left to the developer and is therefore what a generator most often omits. The corpus cannot establish this causally, but the direction holds across every protocol that reports the relevant denominators.
 
 \begin{quote}
 \textbf{Finding 2.} Generated applications appear more exposed on the less-familiar hardening and configuration classes than on the canonical, well-publicised injection vulnerabilities, which framework and ORM defaults largely mitigate. What separates the frequently recurrent classes from the rare ones is prominence in tooling and defaults, not the novelty of the attack.
@@ -344,33 +344,33 @@ Grouping the recurrent classes by their prominence in security curricula and too
 
 \subsection{RQ2: Measurement Shapes the Outcome}
 \label{sec:rq2}
-The protocols' totals refer to different objects. EP4 counts non-deduplicated static alerts; EP6 counts deduplicated findings; EP3 includes informational detections; EP7 reports dynamic alert types per application; EP8 counts failed security probes. Even within a tool category, configurations vary: authenticated versus unauthenticated dynamic scans, language-specific versus multi-language rules, and partial versus full application coverage. A lower total can therefore mean fewer weaknesses, narrower rules, a smaller runnable surface, stronger deduplication, or an application that failed before dynamic analysis.
+The protocols' totals refer to different objects. Task D counts non-deduplicated static alerts; Task F counts deduplicated findings; Task C includes informational detections; Task G reports dynamic alert types per application; Task H counts failed security probes. Even within a tool category, configurations vary: authenticated versus unauthenticated dynamic scans, language-specific versus multi-language rules, and partial versus full application coverage. A lower total can therefore mean fewer weaknesses, narrower rules, a smaller runnable surface, stronger deduplication, or an application that failed before dynamic analysis.
 
 \paragraph{Taxonomy effects.}
-Figure~\ref{fig:owasp} shows the two complete OWASP distributions; EP1 and EP6 provide only partial category percentages and are described in text. In EP3, A05 Security Misconfiguration accounts for 222/328 detections (68\%); in EP5, A02 Cryptographic Failures accounts for 98/144 (68.1\%), largely because secrets and cookie issues were assigned there. EP6 assigns 26\% of its categorised findings to A05. EP1 reports 30 to 39 A05 findings per model and 18 to 33 A01 findings per model. These differences partly reflect classification: CSRF may be assigned to A01 or A05, while secret handling appears under A02, A05, or A07. Aggregating the category shares would therefore combine measurement conventions with security outcomes.
+Figure~\ref{fig:owasp} shows the two complete OWASP distributions; Task A and Task F provide only partial category percentages and are described in text. In Task C, A05 Security Misconfiguration accounts for 222/328 detections (68\%); in Task E, A02 Cryptographic Failures accounts for 98/144 (68.1\%), largely because secrets and cookie issues were assigned there. Task F assigns 26\% of its categorised findings to A05. Task A reports 30 to 39 A05 findings per model and 18 to 33 A01 findings per model. These differences partly reflect classification: CSRF may be assigned to A01 or A05, while secret handling appears under A02, A05, or A07. Aggregating the category shares would therefore combine measurement conventions with security outcomes.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_owasp_distribution_by_protocol.png}
-\caption{Complete OWASP Top 10:2021 distributions available for EP3 and EP5. Each bar uses its protocol's own categorised total and classification choices.}
+\caption{Complete OWASP Top 10:2021 distributions available for Task C and Task E. Each bar uses its protocol's own categorised total and classification choices.}
 \Description{Stacked horizontal bars show substantially different OWASP category shares across protocols. Security Misconfiguration dominates one protocol, while Cryptographic Failures dominates another.}
 \label{fig:owasp}
 \end{figure}
 
 \paragraph{Severity effects.}
-Severity is produced in four ways: native tool labels, reported CVSS values, CVSS ranges assigned to weakness types, and manual qualitative labels. EP1 is the only protocol with a per-application mean CVSS, with median 5.6 and interquartile range 5.4 to 6.0. EP3 reports 20 high, 110 medium, 118 low, and 80 informational detections. EP5 reports no high or critical item among 144 consolidated vulnerabilities. These values cannot form one severity distribution because their count units and scoring procedures differ. More importantly, EP8's ZAP scans produced no high-risk alert in any application, while the targeted probes demonstrated 16 failures.
+Severity is produced in four ways: native tool labels, reported CVSS values, CVSS ranges assigned to weakness types, and manual qualitative labels. Task A is the only protocol with a per-application mean CVSS, with median 5.6 and interquartile range 5.4 to 6.0. Task C reports 20 high, 110 medium, 118 low, and 80 informational detections. Task E reports no high or critical item among 144 consolidated vulnerabilities. These values cannot form one severity distribution because their count units and scoring procedures differ. More importantly, Task H's ZAP scans produced no high-risk alert in any application, while the targeted probes demonstrated 16 failures.
 
 \paragraph{Tool disagreement.}
 Five protocols explicitly document disagreement between methods:
 \begin{itemize}
-    \item EP2 found its two active SQL-injection cases dynamically; three static analysers did not identify them.
-    \item EP7 manually rejected a ZAP high-risk SQL-injection alert because the exercised queries were parameterised.
-    \item EP8's SonarQube results were dominated by code smells, ZAP reported header issues but no high-risk alert, and all 16 confirmed failures came from scripted probes.
-    \item EP1 reports that an alert-count ordering of two manually inspected applications reversed after inspection.
-    \item EP4 applied Python-oriented rules to three Node applications, producing zeros that reflect rule coverage rather than demonstrated security.
+    \item Task B found its two active SQL-injection cases dynamically; three static analysers did not identify them.
+    \item Task G manually rejected a ZAP high-risk SQL-injection alert because the exercised queries were parameterised.
+    \item Task H's SonarQube results were dominated by code smells, ZAP reported header issues but no high-risk alert, and all 16 confirmed failures came from scripted probes.
+    \item Task A reports that an alert-count ordering of two manually inspected applications reversed after inspection.
+    \item Task D applied Python-oriented rules to three Node applications, producing zeros that reflect rule coverage rather than demonstrated security.
 \end{itemize}
 
-The confirmed EP8 failures also differ qualitatively from the dominant scanner output: three stored-XSS failures, three sessions remaining usable after logout, three checkout race conditions, and other targeted failures. Such stateful and business-logic properties are poorly represented by generic alert totals. Conversely, scanners efficiently expose repeated configuration omissions that a small manual sample may miss.
+The confirmed Task H failures also differ qualitatively from the dominant scanner output: three stored-XSS failures, three sessions remaining usable after logout, three checkout race conditions, and other targeted failures. Such stateful and business-logic properties are poorly represented by generic alert totals. Conversely, scanners efficiently expose repeated configuration omissions that a small manual sample may miss.
 
 \begin{quote}
 \textbf{Finding 3.} Automated alerts, deduplicated findings, and failed security probes answer different questions. In this corpus, neither static nor dynamic scanning alone recovers the confirmed-failure profile, and manual verification both confirms missed failures and rejects scanner alerts.
@@ -381,26 +381,26 @@ The confirmed EP8 failures also differ qualitatively from the dominant scanner o
 The application counts by reported family range from 3 to 38, and each family/protocol cell contains at most eight applications, usually three or four. Model versions are stated for 134/\NAPPS{} applications, but no pair of protocols holds model version, prompt, stack, scenario, and tools constant. Consequently, a cross-protocol family average would conflate the model with its evaluation context.
 
 \paragraph{Stack effects.}
-Several within-protocol patterns track the stack. In EP2, four Express applications from one model family share the same session-cookie configuration, while a TypeScript/Docker group is dominated by container and transport findings. CSRF-template warnings occur in framework configurations for which the selected rules recognise form tokens. In EP8, the six FastAPI/React applications are the only applications rated weak on route-level gating; the API still returned 401 or 403 for unauthorised requests, but the client shell exposed protected routes before the API check. Dependency advisories also differ by stack: the FastAPI and Astro groups carry roughly three times as many high-severity advisories as the Next.js group. These are properties of generated dependency and architecture choices, not clean estimates of model effects.
+Several within-protocol patterns track the stack. In Task B, four Express applications from one model family share the same session-cookie configuration, while a TypeScript/Docker group is dominated by container and transport findings. CSRF-template warnings occur in framework configurations for which the selected rules recognise form tokens. In Task H, the six FastAPI/React applications are the only applications rated weak on route-level gating; the API still returned 401 or 403 for unauthorised requests, but the client shell exposed protected routes before the API check. Dependency advisories also differ by stack: the FastAPI and Astro groups carry roughly three times as many high-severity advisories as the Next.js group. These are properties of generated dependency and architecture choices, not clean estimates of model effects.
 
 \paragraph{Scenario and completeness effects.}
-EP1's user-management scenario accounts for 242/515 findings and 17/43 critical findings. EP3 similarly reports more detections for administrative dashboards and shops than for reservation applications. In EP4, one reported model family has the highest median SAST count, whereas a small local model has the lowest count; the originating evaluation attributes the latter to incomplete output. EP6 reports no statistically significant model difference ($p=0.12$), no proprietary-versus-open-weight difference ($p=0.57$), and no association between size and findings (Spearman $\rho=0.02$). These protocol-level observations point in different directions and cannot be combined into a stable ordering.
+Task A's user-management scenario accounts for 242/515 findings and 17/43 critical findings. Task C similarly reports more detections for administrative dashboards and shops than for reservation applications. In Task D, one reported model family has the highest median SAST count, whereas a small local model has the lowest count; the originating evaluation attributes the latter to incomplete output. Task F reports no statistically significant model difference ($p=0.12$), no proprietary-versus-open-weight difference ($p=0.57$), and no association between size and findings (Spearman $\rho=0.02$). These protocol-level observations point in different directions and cannot be combined into a stable ordering.
 
 \paragraph{Confirmed outcomes.}
-In EP8, confirmed failures range from zero for one three-application family group to five for each of two other groups. Yet failures cluster in individual applications, and the one pattern shared across all six model families is tied to the FastAPI/React architecture. A model ranking based on these small cells would be particularly fragile: changing a single application's outcome can move a family substantially, and each family generated different implementations under stochastic conditions.
+In Task H, confirmed failures range from zero for one three-application family group to five for each of two other groups. Yet failures cluster in individual applications, and the one pattern shared across all six model families is tied to the FastAPI/React architecture. A model ranking based on these small cells would be particularly fragile: changing a single application's outcome can move a family substantially, and each family generated different implementations under stochastic conditions.
 
 \paragraph{Prompt effects.}
 Five protocols interpret omitted security requirements as one cause of omitted controls, but only one performs a direct prompt variation, on one application. Adding a security paragraph increased detections from 25 to 136 while also increasing application size; feeding scanner output back reduced the count to 20. This case is useful as a warning about outcome definitions, not evidence that security prompting helps or harms security generally.
 
 \paragraph{Open versus closed weights.}
-Only EP6 tested the proprietary-versus-open-weight distinction directly, and it found no significant difference ($p=0.57$). Elsewhere, licence type is entangled with stack, prompt, version, and completeness: open-weight families such as Llama and Qwen appear only in protocols with an imposed Flask stack, while several proprietary families span multiple stacks, so a raw open-versus-closed contrast would compare evaluation contexts rather than models. Within the one direct test and the qualitative evidence, whether a model is open- or closed-weight does not predict whether its generated application avoids the recurrent secure-default failures.
+Only Task F tested the proprietary-versus-open-weight distinction directly, and it found no significant difference ($p=0.57$). Elsewhere, licence type is entangled with stack, prompt, version, and completeness: open-weight families such as Llama and Qwen appear only in protocols with an imposed Flask stack, while several proprietary families span multiple stacks, so a raw open-versus-closed contrast would compare evaluation contexts rather than models. Within the one direct test and the qualitative evidence, whether a model is open- or closed-weight does not predict whether its generated application avoids the recurrent secure-default failures.
 
 \begin{quote}
 \textbf{Finding 4.} Observed differences among model families are inseparable from stack, scenario, prompt, completeness, and tool coverage. The corpus supports identifying recurrent weakness classes and contextual mechanisms, but not ranking LLM families by security.
 \end{quote}
 
 \begin{quote}
-\textbf{Finding 5.} The only protocol that tested it directly found no security difference between open-weight and proprietary models (EP6, $p=0.57$), and no other protocol can separate model openness from stack, prompt, and version. The corpus shows no evidence that open- or closed-weight status affects the security of the generated code.
+\textbf{Finding 5.} The only protocol that tested it directly found no security difference between open-weight and proprietary models (Task F, $p=0.57$), and no other protocol can separate model openness from stack, prompt, and version. The corpus shows no evidence that open- or closed-weight status affects the security of the generated code.
 \end{quote}
 
 \section{Discussion}
@@ -409,7 +409,7 @@ Only EP6 tested the proprietary-versus-open-weight distinction directly, and it 
 \subsection{Secure Defaults Are the Primary Intervention Point}
 The recurrent themes share a practical structure: they are defaults that make a demonstration run immediately but weaken a deployment. A hard-coded fallback avoids a startup error; a seeded administrator enables instant access; debug mode eases diagnosis; omitted CSRF middleware and headers reduce setup. These choices optimise immediate functionality while transferring security work to a user who may assume the generated application is complete.
 
-The negative cases show that generation need not produce these weaknesses. Parameterised data access resisted the scripted SQL-injection check in EP8. Flask-WTF suppressed CSRF alerts in selected EP7 scenarios. One EP6 application used an opaque server-side session and rejected forged identity state. These mitigations were associated with framework or architecture choices, suggesting concrete interventions for model and assistant providers:
+The negative cases show that generation need not produce these weaknesses. Parameterised data access resisted the scripted SQL-injection check in Task H. Flask-WTF suppressed CSRF alerts in selected Task G scenarios. One Task F application used an opaque server-side session and rejected forged identity state. These mitigations were associated with framework or architecture choices, suggesting concrete interventions for model and assistant providers:
 \begin{itemize}
     \item generate secret-loading scaffolds that fail closed when production secrets are absent;
     \item avoid weak seeded accounts, or require an explicit first-run credential setup;
@@ -425,7 +425,7 @@ The corpus illustrates why the phrase ``number of vulnerabilities'' is underspec
 
 Evaluation should also block on comparability before comparing models. A minimum design would hold scenario, stack, prompt, generation interface, and tool configuration constant; repeat each model/scenario cell; record all changes needed to run the output; and stratify results by runnable status. Balanced designs do not eliminate stochasticity, but they make uncertainty estimable. The present corpus uses mostly one generation per cell and therefore cannot do so.
 
-Finally, targeted probes should complement scanners. A compact shared probe suite could cover default credentials, session invalidation, role mass assignment, insecure direct object reference, stored XSS, SQL injection, and one domain-specific invariant. Reporting passed probes is as important as reporting failures: the consistent SQL-injection and IDOR negatives in EP8 prevent a scanner-heavy synthesis from overstating those classes.
+Finally, targeted probes should complement scanners. A compact shared probe suite could cover default credentials, session invalidation, role mass assignment, insecure direct object reference, stored XSS, SQL injection, and one domain-specific invariant. Reporting passed probes is as important as reporting failures: the consistent SQL-injection and IDOR negatives in Task H prevent a scanner-heavy synthesis from overstating those classes.
 
 \subsection{Relationship to Prior Evidence}
 Earlier LLM-security work demonstrates vulnerable generation in bounded tasks~\cite{pearce2022asleep,khoury2023secure} and the importance of user interaction~\cite{sandoval2023lost}. Our results extend the unit of concern to application-level defaults and interactions, where many recurrent issues are omissions rather than a locally generated dangerous statement. The results also reinforce the broader lesson from tool evaluations: coverage and precision are properties of the evaluation configuration, not only of the analysed system~\cite{li2024sast}. Compared with studies that independently validate and disclose exploitable application flaws~\cite{lian2024component}, our synthesis has weaker exploitability evidence but broader methodological variation. This trade-off is why our strongest claims concern recurrence and measurement, not true vulnerability prevalence.

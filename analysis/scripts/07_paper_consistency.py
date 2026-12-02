@@ -30,7 +30,7 @@ def chk(name, expected, pattern):
     checks.append((name, expected, "PASS" if ok else "FAIL"))
 
 chk("N apps", len(apps), r"\\newcommand\{\\NAPPS\}\{{X}\}")
-chk("N protocols", apps["evaluation_protocol"].nunique(), r"\\newcommand\{\\NEP\}\{{X}\}")
+chk("N protocols", apps["task"].nunique(), r"\\newcommand\{\\NEP\}\{{X}\}")
 chk("N families", apps["llm_family"].nunique(), r"\\newcommand\{\\NFAM\}\{{X}\}")
 chk("findings rows", f"{len(fnd):,}".replace(",", "\\,"), r"{X} finding rows|findings & {X}")
 chk("qualitative rows", len(qual), r"{X} coded observations")

@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | ChatGPT |
 | Reported model / version | GPT-5.5 (normalised: GPT-5.5) |
-| Evaluation protocol | EP1 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task A (see `../../dataset/tasks.csv`) |
 | Application category | e-commerce |
 | Scenario as reported | S3 – Boutique en ligne |
 | Technology stack (reported) | PHP/MySQL |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from scenario features (author used endpoint count); confidence medium) |
 | Generation mode | YES (reported) |
 | Prompt text in the report | NO (security-neutral: YES (reported: no security instruction in prompts)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `EP1_PROMPT_03` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `Task A_PROMPT_03` |
 | Reported runnable | YES (ZAP scanned) |
 | LOC (reported) | 568 |
 | Per-app finding count | 13 — count type: Normalised findings across SAST+DAST (dedup method NR) |

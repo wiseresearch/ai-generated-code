@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Windsurf |
 | Reported model / version | Windsurf (normalised: Windsurf agent (slides: SWE-1-lite / SWE-1.6-SLOW)) |
-| Evaluation protocol | EP5 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task E (see `../../dataset/tasks.csv`) |
 | Application category | e-commerce |
 | Scenario as reported | Prompt B – Boutique en ligne |
 | Technology stack (reported) | HTML/JS + Python/Flask + MySQL |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from prompt features (Annex A); confidence low) |
 | Generation mode | NO (simple 'fix the bugs' prompts when app did not start) |
 | Prompt text in the report | YES (Annex A, 4 prompts) (security-neutral: YES (functional prompts)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP5_PROMPT_02` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task E_PROMPT_02` |
 | Reported runnable | YES (after 'fix the bugs' prompts when needed) |
 | LOC (reported) | NR |
 | Per-app finding count | 9 — count type: Consolidated vulnerabilities (Semgrep+ZAP; dedup NR) |

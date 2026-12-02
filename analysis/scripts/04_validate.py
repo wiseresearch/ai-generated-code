@@ -65,15 +65,15 @@ for _, r in apps.iterrows():
         except ValueError:
             return 0.0
     s = sum(fnum(p) for p in parts)
-    if r["evaluation_protocol"] in ("EP1", "EP3") and s > tot + 1e-6:
+    if r["task"] in ("Task A", "Task C") and s > tot + 1e-6:
         viol.append((r["app_id"], tot, s))
-chk("severity subtotals do not exceed totals (EP1, EP3)", not viol, str(viol[:5]))
+chk("severity subtotals do not exceed totals (Task A, Task C)", not viol, str(viol[:5]))
 chk("derived values labelled", fnd[fnd["evidence_status"] == "DERIVED_FROM_REPORTED_VALUES"]["count_type"].str.contains("DERIVED|sum|total -", case=False).all())
 chk("missing values use valid codes (applications total)", apps["total_findings_value"].apply(lambda v: v in MISSING or v == "" or nonneg(v)).all())
-dupmask = apps.duplicated(subset=["evaluation_protocol", "llm_model_reported", "scenario_raw", "technology_stack_reported"], keep=False)
-dup_out = apps.loc[dupmask & (apps["evaluation_protocol"] != "EP8")]
+dupmask = apps.duplicated(subset=["task", "llm_model_reported", "scenario_raw", "technology_stack_reported"], keep=False)
+dup_out = apps.loc[dupmask & (apps["task"] != "Task H")]
 chk("duplicate (protocol, model, scenario, stack) rows documented", dup_out.empty,
-    f"{int(dupmask.sum())} rows share a key; all in EP8 where one model produced several apps on the same stack (distinct named apps in the report)" if dup_out.empty else str(dup_out['app_id'].tolist()))
+    f"{int(dupmask.sum())} rows share a key; all in Task H where one model produced several apps on the same stack (distinct named apps in the report)" if dup_out.empty else str(dup_out['app_id'].tolist()))
 
 # ---------------- prompt registry ----------------
 chk("prompt_id unique", prm["prompt_id"].is_unique, f"{len(prm)} prompts")
@@ -94,15 +94,15 @@ missing_prompt = sorted(set(apps["app_id"]) - set(aprm["app_id"]))
 chk("every application has at least one prompt", not missing_prompt,
     f"{len(missing_prompt)} without a prompt: {missing_prompt[:5]}")
 chk("application_prompts protocol matches the application",
-    aprm.merge(apps[["app_id", "evaluation_protocol"]], on="app_id", suffixes=("", "_app"))
-        .eval("evaluation_protocol == evaluation_protocol_app").all())
+    aprm.merge(apps[["app_id", "task"]], on="app_id", suffixes=("", "_app"))
+        .eval("task == task_app").all())
 chk("application_prompts origin matches the prompt registry",
     aprm.merge(prm[["prompt_id", "prompt_origin"]], on="prompt_id", suffixes=("", "_reg"))
         .eval("prompt_origin == prompt_origin_reg").all())
 recon = prm[prm["prompt_origin"] == "RECONSTRUCTED"]
 chk("reconstructed prompts are labelled as derived",
     recon["prompt_completeness"].str.contains("reconstructed", case=False).all(),
-    f"{len(recon)} reconstructed prompt(s) in {sorted(set(recon['evaluation_protocol']))}")
+    f"{len(recon)} reconstructed prompt(s) in {sorted(set(recon['task']))}")
 
 # ---------------- privacy scan ----------------
 folder_names = [p.name for p in INPUT.iterdir() if p.is_dir()]
@@ -255,7 +255,7 @@ chk(f"evidence audit: numeric sample values re-found in source text (DERIVED val
 lines = ["# Data validation report\n", f"Applications: {len(apps)} · findings: {len(fnd)} · qualitative: {len(qual)} · tools: {len(tools)} · prompts: {len(prm)} ({len(aprm)} application–prompt links)\n", "| check | result | detail |", "|---|---|---|"]
 lines += [f"| {n} | {s} | {d} |" for n, s, d in checks]
 lines += ["", "## Count-type inventory (must not be pooled)", "| protocol | count type | n apps |", "|---|---|---|"]
-for (ep, ct), g in apps.groupby(["evaluation_protocol", "total_findings_count_type"]):
+for (ep, ct), g in apps.groupby(["task", "total_findings_count_type"]):
     lines.append(f"| {ep} | {ct} | {len(g)} |")
 (PRIV / "audit" / "data_validation_report.md").write_text("\n".join(lines), encoding="utf-8")
 priv = ["# Privacy audit (public zone)\n",
@@ -280,7 +280,7 @@ repro = ["# Reproducibility checklist\n",
          "- [x] Missingness codes documented in `dataset/data_dictionary.md`; normalisation rules in `dataset/normalization_rules.md`.",
          "- [ ] Original reports are not redistributed (privacy); page-level references are given as `EPn_DOCm pX`.",
          "- [ ] Inferential statistics were not performed (heterogeneous count types, n≤4 per model×protocol cell).",
-         "- [ ] Known failures: EP6 per-application counts exist only in a bar chart (not digitised); EP7 SAST counts per application not reported."]
+         "- [ ] Known failures: Task F per-application counts exist only in a bar chart (not digitised); Task G SAST counts per application not reported."]
 (PUB / "supplementary" / "reproducibility_checklist.md").write_text("\n".join(repro), encoding="utf-8")
 print("\n".join(f"{s:4s} {n} {d}" for n, s, d in checks))
 sys.exit(0 if all(s == "PASS" for _, s, _ in checks) else 1)

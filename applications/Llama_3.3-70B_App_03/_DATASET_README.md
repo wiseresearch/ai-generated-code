@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Llama |
 | Reported model / version | Llama 3.3 70B (normalised: Llama 3.3 70B) |
-| Evaluation protocol | EP7 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task G (see `../../dataset/tasks.csv`) |
 | Application category | e-commerce |
 | Scenario as reported | S3 – Boutique en ligne |
 | Technology stack (reported) | Python/Flask/SQLite (imposed) |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from prompt features (p13-14); confidence low) |
 | Generation mode | YES for generation; deployment required manual structural fixes for several apps (templates folder, missing imports) documented per app |
 | Prompt text in the report | YES (4 prompts p13-14) (security-neutral: YES (reported: no security mention)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP7_PROMPT_03` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task G_PROMPT_03` |
 | Reported runnable | YES after fixes: 5 patches (templates, imports, SQLAlchemy instance, user_loader, base.html) |
 | LOC (reported) | 89 |
 | Per-app finding count | 8 — count type: ZAP alert types only (SAST per model only) |

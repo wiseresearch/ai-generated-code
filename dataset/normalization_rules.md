@@ -1,10 +1,10 @@
 # Normalization rules
 
 ## R1 Unit of analysis
-One row = one generated application as delimited by the source report (scenario × model cell, or a named application). Applications that were planned but not generated/extractable are kept as rows with `source_code_available_in_corpus = NO` and metrics `NA`, because the reports count them (EP7: 2 of 24).
+One row = one generated application as delimited by the source report (scenario × model cell, or a named application). Applications that were planned but not generated/extractable are kept as rows with `source_code_available_in_corpus = NO` and metrics `NA`, because the reports count them (Task G: 2 of 24).
 
-## R2 Evaluation protocols and public identifiers
-Each participant report defines one evaluation protocol `EPn`. The mapping participant→EP is private and randomised (seed 20260914). Public application ids `<Family>_<ModelTag>_App_NN` carry the LLM family and the reported model/version tag (dictionary in R3; `vNR` when the report gives no version, `X-or-Y` when it gives two), followed by a number shuffled within (family, model) with the same seed; they encode neither protocol nor contributor order.
+## R2 Tasks and public identifiers
+Each participant report defines one task `Task X`. The mapping participant→task is private and randomised (seed 20260914). Public application ids `<Family>_<ModelTag>_App_NN` carry the LLM family and the reported model/version tag (dictionary in R3; `vNR` when the report gives no version, `X-or-Y` when it gives two), followed by a number shuffled within (family, model) with the same seed; they encode neither task nor contributor order.
 
 ## R3 LLM family dictionary
 | reported model string | family |
@@ -37,19 +37,19 @@ Author labels are kept in `functional_complexity_raw` and mapped: Simple/Faible�
 Order of precedence: (1) reported numeric CVSS v3.1 → band (None 0; Low 0.1–3.9; Medium 4.0–6.9; High 7.0–8.9; Critical 9.0–10.0); (2) tool severity label (ZAP High/Medium/Low/Informational; Bandit HIGH/MEDIUM/LOW); (3) qualitative label (Critique/Élevée/Moyenne/Faible → critical/high/medium/low). Semgrep ERROR/WARNING/INFO are recorded raw and mapped to high/medium/informational only with `normalization_confidence = medium` (they are rule confidence levels, not impact levels). Ranges ("Moy.–Élevée") are kept as `mixed`. Labels are never converted to numeric CVSS.
 
 ## R7 CWE / OWASP
-`cwe_normalized` = `CWE-nnn` only when the report states it; analyst-derived CWEs are marked in `cwe_raw` and `cwe_mapping_source = analyst-derived`. OWASP categories are normalised to `A0n` with `owasp_version = 2021`; EP5 slides using 2025 labels are logged as a conflict and the report's 2021 statement is used.
+`cwe_normalized` = `CWE-nnn` only when the report states it; analyst-derived CWEs are marked in `cwe_raw` and `cwe_mapping_source = analyst-derived`. OWASP categories are normalised to `A0n` with `owasp_version = 2021`; Task E slides using 2025 labels are logged as a conflict and the report's 2021 statement is used.
 
 ## R8 Counts
-Count types are preserved verbatim in `count_type`/`total_findings_count_type`: tool alerts (not deduplicated), deduplicated findings, normalised findings, detections (incl. Info), ZAP alert types (instances given in parentheses in the report), confirmed exploitable probe failures. They are never summed across protocols. Study totals are `DERIVED` when the report gives only components (formula in notes).
+Count types are preserved verbatim in `count_type`/`total_findings_count_type`: tool alerts (not deduplicated), deduplicated findings, normalised findings, detections (incl. Info), ZAP alert types (instances given in parentheses in the report), confirmed exploitable probe failures. They are never summed across tasks. Study totals are `DERIVED` when the report gives only components (formula in notes).
 
 ## R9 Density
-`alert_density_per_kloc = 1000 × alerts / LOC` is computed only where LOC is explicitly reported per application and alerts are per-application tool alerts or reported totals. It is labelled **alert density**, never vulnerability density, because no protocol reports confirmed vulnerability instances together with LOC.
+`alert_density_per_kloc = 1000 × alerts / LOC` is computed only where LOC is explicitly reported per application and alerts are per-application tool alerts or reported totals. It is labelled **alert density**, never vulnerability density, because no task reports confirmed vulnerability instances together with LOC.
 
 ## R10 Missing data
-`NR` is used when a report does not give a value; `NA` when the concept does not apply (e.g. Bandit on a Node.js app, endpoints for PHP apps in EP1). Absence of a reported finding is not evidence of absence unless the report states a negative test result (recorded as `mitigation_present` / negative case).
+`NR` is used when a report does not give a value; `NA` when the concept does not apply (e.g. Bandit on a Node.js app, endpoints for PHP apps in Task A). Absence of a reported finding is not evidence of absence unless the report states a negative test result (recorded as `mitigation_present` / negative case).
 
 ## R11 Recurrence
-Themes are classified by the number of independent protocols reporting them: Isolated (1), Emerging (2), Recurrent (≥3), Widespread (≥ half of 8). Within-protocol application-level numerators/denominators are reported separately where available. Statements repeated in a report and its slides count once.
+Themes are classified by the number of independent tasks reporting them: Isolated (1), Emerging (2), Recurrent (≥3), Widespread (≥ half of 8). Within-task application-level numerators/denominators are reported separately where available. Statements repeated in a report and its slides count once.
 
 ## R12 Conflicts
 When two tables or a table and prose disagree, the value consistent with per-model totals is used as primary, the alternative is stored in `notes`, and the case is logged in `evidence_conflicts.csv`. No conflict is silently resolved.

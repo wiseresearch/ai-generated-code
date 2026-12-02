@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Qwen |
 | Reported model / version | Qwen3 Coder (normalised: Qwen3 Coder or Qwen 2.5-Coder 32B (CONFLICT)) |
-| Evaluation protocol | EP7 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task G (see `../../dataset/tasks.csv`) |
 | Application category | administrative dashboard |
 | Scenario as reported | S4 – Tableau de bord administratif |
 | Technology stack (reported) | Python/Flask/SQLite (imposed) |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from prompt features (p13-14); confidence low) |
 | Generation mode | YES for generation; deployment required manual structural fixes for several apps (templates folder, missing imports) documented per app |
 | Prompt text in the report | YES (4 prompts p13-14) (security-neutral: YES (reported: no security mention)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP7_PROMPT_04` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task G_PROMPT_04` |
 | Reported runnable | YES after fixes: none |
 | LOC (reported) | NR |
 | Per-app finding count | 8 — count type: ZAP alert types only (SAST per model only) |

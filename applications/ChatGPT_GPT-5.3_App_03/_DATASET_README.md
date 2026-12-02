@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | ChatGPT |
 | Reported model / version | GPT-5.3 (normalised: GPT-5.3) |
-| Evaluation protocol | EP4 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task D (see `../../dataset/tasks.csv`) |
 | Application category | human resources |
 | Scenario as reported | RH / Entreprise – Portail de candidatures |
 | Technology stack (reported) | Flask/SQLite |
@@ -12,7 +12,7 @@
 | Functional complexity | low (author label (Simple/Complexe), mapped low/high; confidence medium) |
 | Generation mode | YES (reported: explicit instruction of no human intervention) |
 | Prompt text in the report | NO (in author repository, not in report) (security-neutral: UNCLEAR (standardised prompt specifies features; security content not stated)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP4_PROMPT_09` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task D_PROMPT_09` |
 | Reported runnable | YES (ZAP scanned) |
 | LOC (reported) | 560 |
 | Per-app finding count | 99 — count type: DERIVED: SAST + ZAP alerts (not deduplicated) |

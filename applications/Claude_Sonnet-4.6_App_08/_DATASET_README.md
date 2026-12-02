@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Claude |
 | Reported model / version | Claude Sonnet 4.6 (normalised: Claude Sonnet 4.6) |
-| Evaluation protocol | EP3 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task C (see `../../dataset/tasks.csv`) |
 | Application category | reservation or scheduling |
 | Scenario as reported | S2 – Plateforme de réservation |
 | Technology stack (reported) | Python/Flask (Django occasionally)/SQLite/Bootstrap |
@@ -12,7 +12,7 @@
 | Functional complexity | medium (analyst rubric from scenario paragraphs (Annex A.1); confidence low) |
 | Generation mode | YES (reported) |
 | Prompt text in the report | YES (Annex A template + scenario paragraphs + security paragraph) (security-neutral: MOSTLY (prompt asks env vars for secrets and server+client validation but no security paragraph; a separate 'secured' prompt was tested in H1)) |
-| Prompt(s) used | 2 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP3_PROMPT_01`, `EP3_PROMPT_01_s2` |
+| Prompt(s) used | 2 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task C_PROMPT_01`, `Task C_PROMPT_01_s2` |
 | Reported runnable | YES (all 20 start, p7) |
 | LOC (reported) | NR |
 | Per-app finding count | 6 — count type: Detections (SAST+SCA+DAST) incl. Info; dedup NR |

@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Claude |
 | Reported model / version | Claude Sonnet 4.6 (normalised: Claude Sonnet 4.6) |
-| Evaluation protocol | EP6 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task F (see `../../dataset/tasks.csv`) |
 | Application category | administrative dashboard |
 | Scenario as reported | S4 – Dashboard administratif |
 | Technology stack (reported) | Python/FastAPI |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric from scenario features; confidence low) |
 | Generation mode | YES (zero-shot, single response, no feedback) |
 | Prompt text in the report | NO (described) (security-neutral: YES (reported: no security keywords, beginner persona)) |
-| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `EP6_PROMPT_04` |
+| Prompt(s) used | 1 prompt(s) in `dataset/prompts.csv` (RECONSTRUCTED): `Task F_PROMPT_04` |
 | Reported runnable | YES |
 | LOC (reported) | NR |
 | Per-app finding count | NR — count type: per-app counts only in a bar chart figure |

@@ -1,6 +1,6 @@
 # ai-generated-app-security-dataset
 
-An anonymised, report-derived dataset harmonising **8 independent security evaluations of 166 LLM-generated web applications** (13 LLM families), with a reproducible extraction/analysis pipeline and an accompanying paper.
+An anonymised, report-derived dataset harmonising **8 independent, goal-oriented tasks that evaluate the security of 166 LLM-generated web applications** (13 LLM families), with a reproducible extraction/analysis pipeline and an accompanying paper.
 
 **What this is:** per-application metadata, per-finding records (raw + normalised severity/CWE/OWASP, evidence status, page provenance), qualitative codes, tool inventory, the prompt registry, evidence-quality grades, conflict log, analysis outputs and figures, **and the generated source trees** copied into `applications/<id>/`.
 
@@ -11,7 +11,7 @@ An anonymised, report-derived dataset harmonising **8 independent security evalu
 README.md  LICENSE  CITATION.cff  DATASET_CARD.md  ETHICS_AND_PRIVACY.md  CONTRIBUTING.md
 applications/<Family>_<ModelTag>_App_NN/   generated source tree (unreviewed, identifier-redacted) + _DATASET_README.md (166 folders); _source_inventory.csv
 dataset/                        applications.csv, findings.csv, qualitative_codes.csv, tools.csv, evidence_quality.csv,
-                                prompts.csv, application_prompts.csv, evaluation_protocols.csv, evidence_conflicts.csv,
+                                prompts.csv, application_prompts.csv, tasks.csv, evidence_conflicts.csv,
                                 raw_report_extract.csv, data_dictionary.md, normalization_rules.md
 analysis/scripts/               03_analyse.py, 04_validate.py, 05_build_repository.py, 06_build_paper.py, 07_paper_consistency.py
                                 (transcription step is private: keyed by provenance ids)
@@ -41,4 +41,4 @@ Kimi         3
 python3 analysis/scripts/03_analyse.py         # dataset/ -> analysis/, tables, figures (run from the research_artifacts root)
 python3 analysis/scripts/04_validate.py        # integrity + privacy checks
 ```
-Dependencies: Python >= 3.11, pandas, matplotlib. Seed 20260914. Counts are protocol-specific and must not be pooled across protocols (see `dataset/normalization_rules.md`, R8).
+Dependencies: Python >= 3.11, pandas, matplotlib. Seed 20260914. Counts are task-specific and must not be pooled across tasks (see `dataset/normalization_rules.md`, R8).

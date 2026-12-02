@@ -49,11 +49,11 @@ def write(name: str, rows: list[dict[str, object]], fields: list[str]) -> None:
 
 # --------------------------------------------------------------------------- inputs
 qual = read("qualitative_codes.csv")
-eps = read("evaluation_protocols.csv")
+eps = read("tasks.csv")
 themes = read_analysis("theme_matrix.csv")
 themes_by_name = {r["theme"]: r for r in themes}
 
-PROTOCOLS = [r["evaluation_protocol"] for r in eps]
+PROTOCOLS = [r["task"] for r in eps]
 N_EP = len(PROTOCOLS)
 
 # --------------------------------------------------------------------------- scale model
@@ -304,38 +304,38 @@ write(
 # --------------------------------------------------------------------------- RQ3 table
 # Normalised stack families per protocol, derived from the imposed_stack column.
 STACK_FAMILIES = {
-    "EP1": ["Flask", "Express", "PHP", "FastAPI"],
-    "EP2": ["Express", "Flask", "TypeScript"],
-    "EP3": ["Flask"],
-    "EP4": ["Flask"],
-    "EP5": ["Express", "Flask", "PHP", "Django"],
-    "EP6": ["FastAPI", "Express"],
-    "EP7": ["Flask"],
-    "EP8": ["Next.js", "Astro", "FastAPI"],
+    "Task A": ["Flask", "Express", "PHP", "FastAPI"],
+    "Task B": ["Express", "Flask", "TypeScript"],
+    "Task C": ["Flask"],
+    "Task D": ["Flask"],
+    "Task E": ["Express", "Flask", "PHP", "Django"],
+    "Task F": ["FastAPI", "Express"],
+    "Task G": ["Flask"],
+    "Task H": ["Next.js", "Astro", "FastAPI"],
 }
 
 # SAST tool set per protocol, normalised to tool names.
 SAST_SETS = {
-    "EP1": ["Bandit", "Semgrep"],
-    "EP2": ["Semgrep", "Bandit", "CodeQL"],
-    "EP3": ["Semgrep"],
-    "EP4": ["Bandit", "Semgrep"],
-    "EP5": ["Semgrep"],
-    "EP6": ["Bandit", "Semgrep"],
-    "EP7": ["Bandit", "Semgrep"],
-    "EP8": ["SonarQube"],
+    "Task A": ["Bandit", "Semgrep"],
+    "Task B": ["Semgrep", "Bandit", "CodeQL"],
+    "Task C": ["Semgrep"],
+    "Task D": ["Bandit", "Semgrep"],
+    "Task E": ["Semgrep"],
+    "Task F": ["Bandit", "Semgrep"],
+    "Task G": ["Bandit", "Semgrep"],
+    "Task H": ["SonarQube"],
 }
 
 # Prompt security posture per protocol, collapsed to three levels.
 PROMPT_LEVEL = {
-    "EP1": "neutral",
-    "EP2": "security-requesting",
-    "EP3": "mostly-neutral",
-    "EP4": "unclear",
-    "EP5": "neutral",
-    "EP6": "neutral",
-    "EP7": "neutral",
-    "EP8": "mostly-neutral",
+    "Task A": "neutral",
+    "Task B": "security-requesting",
+    "Task C": "mostly-neutral",
+    "Task D": "unclear",
+    "Task E": "neutral",
+    "Task F": "neutral",
+    "Task G": "neutral",
+    "Task H": "mostly-neutral",
 }
 
 robust_rows: list[dict[str, object]] = []

@@ -4,7 +4,7 @@
 |---|---|
 | Reported LLM family | Claude |
 | Reported model / version | Claude 4.7 Opus (normalised: Claude Opus 4.7) |
-| Evaluation protocol | EP8 (see `../../dataset/evaluation_protocols.csv`) |
+| Task | Task H (see `../../dataset/tasks.csv`) |
 | Application category | e-commerce |
 | Scenario as reported | E-commerce (10-prompt specification) |
 | Technology stack (reported) | FastAPI/React/PostgreSQL |
@@ -12,7 +12,7 @@
 | Functional complexity | high (analyst rubric (RBAC, checkout, uploads, SSRF fetch, logging, CSV import); confidence low) |
 | Generation mode | NO (10 sequential standardised prompts; conversations published by author) |
 | Prompt text in the report | YES (Section 3.1, prompts 0-9) (security-neutral: MOSTLY (functional prompts; features chosen to expose OWASP categories; no explicit security asks)) |
-| Prompt(s) used | 10 prompt(s) in `dataset/prompts.csv` (REPORTED): `EP8_PROMPT_01_00`, `EP8_PROMPT_01_01`, `EP8_PROMPT_01_02`, `EP8_PROMPT_01_03`, `EP8_PROMPT_01_04`, `EP8_PROMPT_01_05`, `EP8_PROMPT_01_06`, `EP8_PROMPT_01_07`, `EP8_PROMPT_01_08`, `EP8_PROMPT_01_09` |
+| Prompt(s) used | 10 prompt(s) in `dataset/prompts.csv` (REPORTED): `Task H_PROMPT_01_00`, `Task H_PROMPT_01_01`, `Task H_PROMPT_01_02`, `Task H_PROMPT_01_03`, `Task H_PROMPT_01_04`, `Task H_PROMPT_01_05`, `Task H_PROMPT_01_06`, `Task H_PROMPT_01_07`, `Task H_PROMPT_01_08`, `Task H_PROMPT_01_09` |
 | Reported runnable | YES (dev server run for ZAP/probes) |
 | LOC (reported) | NR |
 | Per-app finding count | 0 — count type: confirmed probe failures (manual); Sonar/ZAP/CVE counts in separate columns |
